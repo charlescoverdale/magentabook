@@ -63,8 +63,9 @@ Sherman, L. W., Gottfredson, D. C., MacKenzie, D. L., Eck, J.,
 Reuter, P., Bushway, S. (1997). Preventing Crime: What Works,
 What Doesn't, What's Promising. Report to the US Congress.
 
-HM Treasury (2020). The Magenta Book: Central Government
-Guidance on Evaluation.
+HM Treasury (2026). The Magenta Book: Central Government Guidance
+on Evaluation. Chapter 3 on evaluation methods.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 \code{\link[=mb_sms_explain]{mb_sms_explain()}}, \code{\link[=mb_confidence]{mb_confidence()}}.

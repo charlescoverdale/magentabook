@@ -1,10 +1,10 @@
 Package: magentabook
 Title: HM Treasury Magenta Book Policy Evaluation Primitives
-Version: 0.1.0
+Version: 0.1.1
 Authors@R:
     person("Charles", "Coverdale", , "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Implements policy evaluation primitives from HM Treasury
-    Magenta Book guidance (HM Treasury, 2020): theory of change and
+    Magenta Book guidance (HM Treasury, 2026): theory of change and
     log-frame construction, evaluation planning and stakeholder mapping,
     power and minimum-detectable-effect calculations for randomised
     designs (including cluster and stepped-wedge designs following

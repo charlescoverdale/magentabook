@@ -6,8 +6,8 @@ authors:
     given-names: Charles
     email: charlesfcoverdale@gmail.com
 type: software
-version: 0.1.0
-date-released: 2026-04-27
+version: 0.1.1
+date-released: 2026-05-19
 license: MIT
 repository-code: "https://github.com/charlescoverdale/magentabook"
 url: "https://github.com/charlescoverdale/magentabook"

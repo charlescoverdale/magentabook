@@ -4,10 +4,12 @@
 
 Policy-evaluation primitives from the HM Treasury Magenta Book, in R.
 
+Aligned with the May 2026 republication of the Magenta Book. Coverage of new 2026 content (Test and Learn annex, value-for-money expansion including Four Es and SROI, place-based evaluation, AI in evaluation, research transparency / TIGER) is planned in subsequent releases.
+
 
 ## What is the Magenta Book?
 
-The [Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) is HM Treasury's guidance on how to evaluate policies, programmes, and projects funded by UK central government. It is the evaluation companion to the Green Book (which covers appraisal). Together they bookend the full ROAMEF cycle: rationale, objectives, appraisal, monitoring, evaluation, feedback. The current edition is the 2020 update.
+The [Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) is HM Treasury's guidance on how to evaluate policies, programmes, and projects funded by UK central government. It is the evaluation companion to the Green Book (which covers appraisal). Together they bookend the full ROAMEF cycle: rationale, objectives, appraisal, monitoring, evaluation, feedback. The current edition is the May 2026 republication, which moves the centre of gravity from "measuring what happened" to "learning how to improve in real-time".
 
 The guidance covers four core areas:
 
@@ -132,10 +134,10 @@ mb_data_versions()
 
 | Dataset | Source | Notes |
 |---|---|---|
-| Maryland SMS rubric | Sherman et al. (1997); Magenta Book (2020) | 1-5 rubric: design examples, causal inference, typical uses |
+| Maryland SMS rubric | Sherman et al. (1997); Magenta Book (2026, Chapter 3 and Annex A Section A2) | 1-5 rubric: design examples, causal inference, typical uses |
 | Confidence rubric | Synthesis across What Works Centre traditions | 3-level rubric: evidence strength, methodological quality, generalisability |
 | ICC reference values | Hedges & Hedberg (2007); Adams et al. (2004); Campbell et al. (2000); EEF / DfE / DWP / MHCLG / MoJ | Reference low / central / high ICCs across UK policy domains |
-| Question taxonomy | Magenta Book (2020) | 19 canonical evaluation questions tagged by type and method |
+| Question taxonomy | Magenta Book (2026, Chapter 1.8 and Chapter 2) | 19 canonical evaluation questions tagged by type and method |
 
 All datasets are refreshed via the scripts in `data-raw/`. Vintages are visible via `mb_data_versions()`.
 
@@ -147,9 +149,9 @@ Decision-grade use depends on knowing what is a direct quotation and what is a r
 | Bundled item | Status | What is verbatim | What is magentabook synthesis |
 |---|---|---|---|
 | **Maryland SMS levels 1-5** | Verbatim numeric scale | The five-level structure is direct from Sherman et al. (1997) | Word labels (Weakest / Weak / Moderate / Strong / Strongest) follow What Works UK / EEF convention. The design-examples and typical-use columns are practitioner-oriented synthesis. |
-| **Magenta Book confidence rubric** | Synthesis | The three-level high / medium / low structure aligns with the Magenta Book (2020) supplementary value-for-money framing | The full rubric is *not* a direct quotation from the Magenta Book. It is synthesised from EEF (5 padlocks), Early Intervention Foundation (Foundation Standards), College of Policing (1-5 scale), and Justice Data Lab (red / amber / green) confidence traditions. |
+| **Magenta Book confidence rubric** | Synthesis | The three-level high / medium / low structure aligns with the value-for-money framing of the Magenta Book (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3) | The full rubric is *not* a direct quotation from the Magenta Book. It is synthesised from EEF (5 padlocks), Early Intervention Foundation (Foundation Standards), College of Policing (1-5 scale), and Justice Data Lab (red / amber / green) confidence traditions. |
 | **ICC reference values** | Mixed | Each row carries a `value_source` flag: `"table_quote"` for direct extraction with table number, `"central_estimate"` for researcher synthesis within the published range. | At v0.1.0 every row is `central_estimate`. Future versions will upgrade individual rows to `table_quote` as exact citations are added. Always compute domain-specific ICCs from baseline data before relying on these in a published power calculation. |
-| **Question taxonomy** | Verbatim structure | The four types (process, impact, economic, value-for-money) and their canonical questions are from Magenta Book (2020) chapters | Sub-types (e.g. "attribution", "fidelity") are conventional categories used across HMG evaluation practice. |
+| **Question taxonomy** | Verbatim structure | The four types (process, impact, economic, value-for-money) and their canonical questions are from Magenta Book (2026, Chapter 1.8 and Chapter 2) | Sub-types (e.g. "attribution", "fidelity") are conventional categories used across HMG evaluation practice. |
 
 Practitioner rule: use the *structure* of the bundled rubrics with confidence; substitute your project-specific *content* (rubric values, ICC estimates) where decision-grade reporting requires it.
 
@@ -229,7 +231,9 @@ See the vignette "Cost-effectiveness with magentabook and greenbook" for a worke
 
 ## References
 
-HM Treasury (2020). *The Magenta Book: Central Government Guidance on Evaluation.* London: HMSO.
+HM Treasury (2026). *The Magenta Book: Central Government Guidance on Evaluation.* London: Crown Copyright. Available at: <https://www.gov.uk/government/publications/the-magenta-book>.
+
+HM Treasury (2026). *The Magenta Book: Annex A, Analytical methods for use within an evaluation.* London: Crown Copyright. Available at: <https://www.gov.uk/government/publications/the-magenta-book>.
 
 Sherman, L. W., Gottfredson, D. C., MacKenzie, D. L., Eck, J., Reuter, P., Bushway, S. (1997). *Preventing Crime: What Works, What Doesn't, What's Promising.* Report to the US Congress.
 
@@ -242,8 +246,9 @@ Hemming, K., Haines, T. P., Chilton, P. J., Girling, A. J., Lilford, R. J. (2015
 
 ## Source documents
 
-- [HM Treasury Magenta Book (2020)](https://www.gov.uk/government/publications/the-magenta-book)
-- [Magenta Book supplementary guides (HMT, 2020)](https://www.gov.uk/government/publications/the-magenta-book) — feasibility, experimental, quasi-experimental, theory-based, value for money, qualitative, mixed methods
+- [HM Treasury Magenta Book (May 2026 republication)](https://www.gov.uk/government/publications/the-magenta-book)
+- [Magenta Book Annex A: Analytical methods for use within an evaluation (May 2026)](https://www.gov.uk/government/publications/the-magenta-book) — theory-based, experimental and quasi-experimental, value for money, synthesis, and generic research methods
+- [Test and Learn annex (May 2026)](https://www.gov.uk/government/publications/the-magenta-book) — iterative, system-aware approach to policy development with EXPLORE / CO-DESIGN / TEST / GROW phases
 - [Cabinet Office Evaluation Task Force](https://www.gov.uk/government/organisations/evaluation-task-force) — central HMG evaluation guidance
 - Sherman, Gottfredson, MacKenzie, Eck, Reuter, Bushway (1997). *Preventing Crime: What Works, What Doesn't, What's Promising.* Report to the US Congress. Original Maryland Scientific Methods Scale.
 - Hedges & Hedberg (2007). Intraclass Correlation Values for Planning Group-Randomized Trials in Education. *Educational Evaluation and Policy Analysis* 29(1). doi:10.3102/0162373707299706

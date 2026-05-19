@@ -10,7 +10,8 @@
 #
 # The three-level high / medium / low structure is designed for HMG
 # decision-grade reporting and aligns with the value-for-money
-# framing of the Magenta Book (2020) supplementary guidance.
+# framing of the Magenta Book (HM Treasury, 2026, Chapter 3.6 and
+# Annex A Section A3 on value-for-money evaluation methods).
 
 confidence_rubric <- data.frame(
   rating = c("high", "medium", "low"),

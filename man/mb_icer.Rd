@@ -47,7 +47,10 @@ mb_icer(cost_a = 1e6, effect_a = 200, cost_b = 1.5e6, effect_b = 300,
         label_a = "Status quo", label_b = "Enhanced")
 }
 \references{
-HM Treasury (2020). The Magenta Book, Annex A on cost-effectiveness.
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A3.3 on cost-effectiveness
+analysis and Section A3.4 on cost utility analysis.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 
 Drummond, M. F., Sculpher, M. J., Claxton, K., Stoddart, G. L.,
 Torrance, G. W. (2015). Methods for the Economic Evaluation of

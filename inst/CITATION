@@ -25,7 +25,7 @@ citFooter(
   "  Drummond et al. (2015) for cost-effectiveness analysis.",
   "  Cameron & Miller (2015) for cluster-robust inference.",
   "  Stuart (2010) for pre-treatment balance diagnostics.",
-  "  HM Treasury (2020). The Magenta Book.",
+  "  HM Treasury (2026). The Magenta Book.",
   "",
   "See the @references block of each function for the full citation."
 )

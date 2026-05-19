@@ -17,6 +17,12 @@ example: a hypothetical GBP 50m skills programme aimed at increasing employment
 among long-term unemployed claimants. We move from theory of change to evaluation
 plan to power calculation to confidence rating, all in one R session.
 
+The package is aligned with the May 2026 republication of the
+[Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) and
+the accompanying Annex A on analytical methods. Coverage of new 2026 content
+(Test and Learn, value-for-money expansion, place-based evaluation, AI in
+evaluation, research transparency) is planned in subsequent releases.
+
 ## Stage 1: theory of change
 
 The theory of change links inputs through to long-run impact. `mb_theory_of_change()`

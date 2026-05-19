@@ -34,12 +34,13 @@
 #' Data Lab (red / amber / green). The three-level high / medium /
 #' low structure is designed for HMG decision-grade reporting and
 #' aligns with the value-for-money framing of the Magenta Book
-#' (2020) supplementary guidance.
+#' (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3).
 #'
 #' @references
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation. Supplementary guidance on value for
-#' money.
+#' HM Treasury (2026). The Magenta Book: Central Government Guidance
+#' on Evaluation. Chapter 3.6 on value for money evaluation methods
+#' and Annex A Section A3.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' Education Endowment Foundation. Padlock evidence ratings.
 #'

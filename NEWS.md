@@ -1,3 +1,22 @@
+# magentabook 0.1.1
+
+* Aligned with the May 2026 republication of the HM Treasury Magenta
+  Book. Every `@references` block now cites the 2026 edition, with
+  pointers to the relevant chapter in the main book and section in
+  Annex A: Analytical methods for use within an evaluation. No API
+  changes.
+* `DESCRIPTION`, package-level documentation, and `inst/CITATION`
+  updated to the 2026 edition.
+* `README.md` updated: new alignment banner; "current edition" line
+  updated; Source documents section now points at the main Magenta
+  Book, Annex A, and the Test and Learn annex.
+* Vintage refreshed in `inst/extdata/data_versions.csv` (rebuilt from
+  `data-raw/data_versions.R`); `last_updated` now `2026-05-19`.
+* `CITATION.cff` bumped to 0.1.1 / `2026-05-19`.
+* Coverage of new 2026 content (Test and Learn annex, value-for-money
+  expansion, place-based evaluation, AI in evaluation, research
+  transparency / TIGER) is planned in subsequent releases.
+
 # magentabook 0.1.0
 
 * First release. UK HM Treasury Magenta Book policy-evaluation primitives.

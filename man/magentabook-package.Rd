@@ -7,11 +7,15 @@
 \title{magentabook: HM Treasury Magenta Book Policy Evaluation Primitives}
 \description{
 Implements the framework set out in HM Treasury's Magenta Book
-(2020): theory of change, evaluation planning, power analysis,
-Maryland SMS ratings, structured confidence ratings, light-weight
-difference-in-differences and interrupted-time-series estimators,
-and cost-effectiveness analysis. Designed as the evaluation
-companion to the appraisal package \code{greenbook}.
+(HM Treasury, 2026): theory of change, evaluation planning, power
+analysis, Maryland SMS ratings, structured confidence ratings,
+light-weight difference-in-differences and interrupted-time-series
+estimators, and cost-effectiveness analysis. Aligned with the May
+2026 republication of the Magenta Book. Coverage of new 2026
+content (Test and Learn, value-for-money expansion, place-based
+evaluation, AI in evaluation, research transparency) is planned in
+subsequent releases. Designed as the evaluation companion to the
+appraisal package \code{greenbook}.
 }
 \section{Function families}{
 
@@ -43,8 +47,13 @@ object records the package version it was produced under.
 }
 
 \references{
-HM Treasury (2020). The Magenta Book: Central Government Guidance
-on Evaluation. London: HMSO.
+HM Treasury (2026). The Magenta Book: Central Government Guidance
+on Evaluation. London: Crown Copyright.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
+
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 Useful links:

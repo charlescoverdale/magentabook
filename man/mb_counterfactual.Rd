@@ -38,9 +38,9 @@ mb_counterfactual(
 )
 }
 \references{
-HM Treasury (2020). The Magenta Book: Central Government
-Guidance on Evaluation, supplementary guidance on
-quasi-experimental and theory-based methods.
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A1 on theory-based methods
+and Section A2 on experimental and quasi-experimental methods.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

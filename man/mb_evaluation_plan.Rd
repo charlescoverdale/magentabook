@@ -53,9 +53,9 @@ mb_evaluation_plan(
 )
 }
 \references{
-HM Treasury (2020). The Magenta Book: Central Government
-Guidance on Evaluation, chapter on planning and managing an
-evaluation.
+HM Treasury (2026). The Magenta Book: Central Government Guidance
+on Evaluation. Chapter 2 on evaluation scoping and Chapter 5 on
+managing an evaluation.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

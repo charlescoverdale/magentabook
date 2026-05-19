@@ -34,9 +34,9 @@ mb_questions(
 )
 }
 \references{
-HM Treasury (2020). The Magenta Book: Central Government
-Guidance on Evaluation, chapters on process, impact, and
-economic evaluation.
+HM Treasury (2026). The Magenta Book: Central Government Guidance
+on Evaluation. Chapter 1.8 on types of evaluation (process, impact,
+value for money); Chapter 2 on evaluation scoping.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

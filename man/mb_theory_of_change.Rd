@@ -74,8 +74,9 @@ toc <- mb_theory_of_change(
 toc
 }
 \references{
-HM Treasury (2020). The Magenta Book: Central Government
-Guidance on Evaluation, chapter on theory-based evaluation.
+HM Treasury (2026). The Magenta Book: Central Government Guidance
+on Evaluation. Chapter 2 on evaluation scoping; Annex A Section A1
+on theory-based methods for impact evaluation.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

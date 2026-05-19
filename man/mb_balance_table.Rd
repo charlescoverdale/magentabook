@@ -88,7 +88,8 @@ distribution of baseline covariates between treatment groups
 in propensity-score matched samples. Statistics in Medicine
 28(25). \url{doi:10.1002/sim.3697}.
 
-HM Treasury (2020). The Magenta Book, supplementary guidance on
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A2 on experimental and
 quasi-experimental methods.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }

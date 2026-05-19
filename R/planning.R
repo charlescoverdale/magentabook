@@ -15,9 +15,9 @@
 #'   `type`, `priority`.
 #'
 #' @references
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation, chapters on process, impact, and
-#' economic evaluation.
+#' HM Treasury (2026). The Magenta Book: Central Government Guidance
+#' on Evaluation. Chapter 1.8 on types of evaluation (process, impact,
+#' value for money); Chapter 2 on evaluation scoping.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family planning
@@ -83,9 +83,9 @@ mb_questions <- function(text,
 #' @return An `mb_counterfactual` object.
 #'
 #' @references
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation, supplementary guidance on
-#' quasi-experimental and theory-based methods.
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A1 on theory-based methods
+#' and Section A2 on experimental and quasi-experimental methods.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family planning
@@ -211,9 +211,9 @@ mb_stakeholders <- function(name,
 #' @return An `mb_plan` object.
 #'
 #' @references
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation, chapter on planning and managing an
-#' evaluation.
+#' HM Treasury (2026). The Magenta Book: Central Government Guidance
+#' on Evaluation. Chapter 2 on evaluation scoping and Chapter 5 on
+#' managing an evaluation.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family planning

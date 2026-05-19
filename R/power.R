@@ -48,9 +48,10 @@
 #' R package version 1.3-0.
 #' <https://CRAN.R-project.org/package=pwr>.
 #'
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation. Chapter on impact evaluation, section
-#' on power analysis.
+#' HM Treasury (2026). The Magenta Book: Central Government Guidance
+#' on Evaluation. Chapter 3 on evaluation methods; further guidance
+#' on power analysis in the Transparency in Government Evaluation
+#' Research (TIGER) annex.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family power

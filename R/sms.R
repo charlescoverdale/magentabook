@@ -43,8 +43,9 @@
 #' Reuter, P., Bushway, S. (1997). Preventing Crime: What Works,
 #' What Doesn't, What's Promising. Report to the US Congress.
 #'
-#' HM Treasury (2020). The Magenta Book: Central Government
-#' Guidance on Evaluation.
+#' HM Treasury (2026). The Magenta Book: Central Government Guidance
+#' on Evaluation. Chapter 3 on evaluation methods.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family Maryland SMS
 #' @seealso [mb_sms_explain()], [mb_confidence()].

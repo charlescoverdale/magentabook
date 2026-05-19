@@ -1,8 +1,9 @@
 # Build inst/extdata/question_taxonomy.csv
 #
-# Source: HM Treasury Magenta Book (2020), chapters on process,
-# impact, and economic evaluation. Canonical evaluation question
-# taxonomy used to tag questions in mb_questions().
+# Source: HM Treasury Magenta Book (2026), Chapter 1.8 on types of
+# evaluation (process, impact, value for money) and Chapter 2 on
+# evaluation scoping. Canonical evaluation question taxonomy used to
+# tag questions in mb_questions().
 
 question_taxonomy <- data.frame(
   type = c(

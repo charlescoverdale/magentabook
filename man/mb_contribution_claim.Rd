@@ -48,8 +48,9 @@ mb_contribution_claim(
 Mayne, J. (2008). Contribution Analysis: An approach to exploring
 cause and effect. ILAC Brief No. 16.
 
-HM Treasury (2020). The Magenta Book, chapter on theory-based
-evaluation.
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A1.4 on contribution analysis.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 \code{\link[=mb_cmo]{mb_cmo()}}.

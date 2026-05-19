@@ -47,8 +47,8 @@ mb_cmo(
 \references{
 Pawson, R., Tilley, N. (1997). Realistic Evaluation. SAGE.
 
-HM Treasury (2020). The Magenta Book, chapter on theory-based
-evaluation.
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A1.2 on realist evaluation.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

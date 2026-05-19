@@ -23,7 +23,8 @@ data_versions <- data.frame(
       "Foundation (Foundation Standards), College of Policing (1-5 scale),",
       "and the Justice Data Lab (red / amber / green). Three-level high /",
       "medium / low structure adopted to align with HM Treasury Magenta",
-      "Book (2020) supplementary value-for-money guidance."
+      "Book (2026) Chapter 3.6 and Annex A Section A3 on value-for-money",
+      "evaluation methods."
     ),
     paste(
       "Hedges & Hedberg (2007); Adams, Gulliford, Ukoumunne, Eldridge,",
@@ -31,12 +32,13 @@ data_versions <- data.frame(
       "EEF / DfE / DWP / MHCLG / MoJ impact-evaluation reports."
     ),
     paste(
-      "HM Treasury Magenta Book (2020) chapters on process, impact, and",
-      "economic evaluation; supplementary Magenta Book guides on value",
-      "for money and theory-based evaluation."
+      "HM Treasury Magenta Book (2026) Chapter 1.8 on types of evaluation",
+      "(process, impact, value for money) and Chapter 2 on evaluation",
+      "scoping; Annex A on analytical methods for use within an",
+      "evaluation."
     )
   ),
-  last_updated = "2026-04-27",
+  last_updated = "2026-05-19",
   notes = c(
     paste(
       "Numeric levels 1-5 are direct from Sherman et al. (1997). Word",

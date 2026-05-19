@@ -73,7 +73,10 @@ mb_cea <- function(cost, effect, label = NULL) {
 #' (when costs differ) or `NaN` (when costs are equal).
 #'
 #' @references
-#' HM Treasury (2020). The Magenta Book, Annex A on cost-effectiveness.
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A3.3 on cost-effectiveness
+#' analysis and Section A3.4 on cost utility analysis.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' Drummond, M. F., Sculpher, M. J., Claxton, K., Stoddart, G. L.,
 #' Torrance, G. W. (2015). Methods for the Economic Evaluation of

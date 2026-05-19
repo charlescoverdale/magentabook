@@ -26,8 +26,8 @@
 #' @references
 #' Pawson, R., Tilley, N. (1997). Realistic Evaluation. SAGE.
 #'
-#' HM Treasury (2020). The Magenta Book, chapter on theory-based
-#' evaluation.
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A1.2 on realist evaluation.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family realist
@@ -87,8 +87,9 @@ mb_cmo <- function(context, mechanism, outcome, evidence = NA_character_) {
 #' Mayne, J. (2008). Contribution Analysis: An approach to exploring
 #' cause and effect. ILAC Brief No. 16.
 #'
-#' HM Treasury (2020). The Magenta Book, chapter on theory-based
-#' evaluation.
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A1.4 on contribution analysis.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
 #' @family realist
 #' @seealso [mb_cmo()].
