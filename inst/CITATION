@@ -15,8 +15,11 @@ bibentry(
 )
 
 citFooter(
-  "When magentabook is used to implement specific named methods,",
-  "please also cite the underlying primary source. The most common are:",
+  "magentabook is aligned with the May 2026 republication of the",
+  "HM Treasury Magenta Book and its companion Annex A on analytical",
+  "methods. When magentabook is used to implement specific named",
+  "methods, please also cite the underlying primary source. The most",
+  "common are:",
   "",
   "  Sherman et al. (1997) for the Maryland Scientific Methods Scale.",
   "  Cohen (1988) for two-sample power analysis.",
@@ -25,7 +28,8 @@ citFooter(
   "  Drummond et al. (2015) for cost-effectiveness analysis.",
   "  Cameron & Miller (2015) for cluster-robust inference.",
   "  Stuart (2010) for pre-treatment balance diagnostics.",
-  "  HM Treasury (2026). The Magenta Book.",
+  "  HM Treasury (2026). The Magenta Book: Central Government Guidance on Evaluation.",
+  "  HM Treasury (2026). The Magenta Book: Annex A, Analytical methods for use within an evaluation.",
   "",
   "See the @references block of each function for the full citation."
 )

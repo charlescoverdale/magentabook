@@ -48,6 +48,10 @@
 #' Cluster-Robust Inference. Journal of Human Resources 50(2).
 #' <doi:10.3368/jhr.50.2.317>.
 #'
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A2.7 on difference-in-difference.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
+#'
 #' @family estimators
 #' @seealso [mb_its()], [mb_event_study()].
 #'

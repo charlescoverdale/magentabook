@@ -62,9 +62,16 @@ mb_sms_rate(
 Sherman, L. W., Gottfredson, D. C., MacKenzie, D. L., Eck, J.,
 Reuter, P., Bushway, S. (1997). Preventing Crime: What Works,
 What Doesn't, What's Promising. Report to the US Congress.
+Original Maryland Scientific Methods Scale.
 
-HM Treasury (2026). The Magenta Book: Central Government Guidance
-on Evaluation. Chapter 3 on evaluation methods.
+The Maryland Scientific Methods Scale is not named explicitly in
+the May 2026 republication of the Magenta Book, but the underlying
+hierarchy of evaluation rigour (Sherman et al., 1997) remains
+widely used across UK What Works Centres (Education Endowment
+Foundation, College of Policing, Justice Data Lab, Early
+Intervention Foundation) for rating quasi-experimental designs.
+The 2026 edition discusses general method selection in Chapter 3
+on evaluation methods and in Annex A.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

@@ -58,6 +58,12 @@
 #' Effects Estimators with Heterogeneous Treatment Effects. American
 #' Economic Review 110(9). <doi:10.1257/aer.20181169>.
 #'
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A2.7 on difference-in-difference
+#' (the event study is a time-resolved generalisation of two-period
+#' difference-in-difference).
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
+#'
 #' @family estimators
 #' @seealso [mb_did_2x2()], [mb_its()].
 #'

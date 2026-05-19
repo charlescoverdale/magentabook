@@ -56,6 +56,11 @@ Wagner, A. K., Soumerai, S. B., Zhang, F., Ross-Degnan, D.
 (2002). Segmented regression analysis of interrupted time series
 studies in medication use research. Journal of Clinical Pharmacy
 and Therapeutics 27. \url{doi:10.1046/j.1365-2710.2002.00430.x}.
+
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A2.4 on interrupted time
+series analysis.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 \code{\link[=mb_did_2x2]{mb_did_2x2()}}, \code{\link[=mb_event_study]{mb_event_study()}}.

@@ -38,6 +38,11 @@
 #' studies in medication use research. Journal of Clinical Pharmacy
 #' and Therapeutics 27. <doi:10.1046/j.1365-2710.2002.00430.x>.
 #'
+#' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+#' for use within an evaluation. Section A2.4 on interrupted time
+#' series analysis.
+#' <https://www.gov.uk/government/publications/the-magenta-book>.
+#'
 #' @family estimators
 #' @seealso [mb_did_2x2()], [mb_event_study()].
 #'

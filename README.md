@@ -134,7 +134,7 @@ mb_data_versions()
 
 | Dataset | Source | Notes |
 |---|---|---|
-| Maryland SMS rubric | Sherman et al. (1997); Magenta Book (2026, Chapter 3 and Annex A Section A2) | 1-5 rubric: design examples, causal inference, typical uses |
+| Maryland SMS rubric | Sherman et al. (1997); not named in Magenta Book (2026) but widely used across UK What Works Centres (EEF, College of Policing, Justice Data Lab) | 1-5 rubric: design examples, causal inference, typical uses |
 | Confidence rubric | Synthesis across What Works Centre traditions | 3-level rubric: evidence strength, methodological quality, generalisability |
 | ICC reference values | Hedges & Hedberg (2007); Adams et al. (2004); Campbell et al. (2000); EEF / DfE / DWP / MHCLG / MoJ | Reference low / central / high ICCs across UK policy domains |
 | Question taxonomy | Magenta Book (2026, Chapter 1.8 and Chapter 2) | 19 canonical evaluation questions tagged by type and method |

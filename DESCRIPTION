@@ -20,7 +20,8 @@ Description: Implements policy evaluation primitives from HM Treasury
     benefit, quality-adjusted and disability-adjusted life years).
     Designed as the evaluation companion to the appraisal package
     'greenbook'. Bundled rubric and reference tables carry vintage
-    metadata for reproducibility.
+    metadata for reproducibility. Aligned with the May 2026
+    republication of the Magenta Book.
 Depends: R (>= 4.1.0)
 License: MIT + file LICENSE
 Encoding: UTF-8

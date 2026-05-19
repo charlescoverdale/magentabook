@@ -98,6 +98,12 @@ with Multiple Time Periods. Journal of Econometrics 225(2).
 de Chaisemartin, C., D'Haultfoeuille, X. (2020). Two-Way Fixed
 Effects Estimators with Heterogeneous Treatment Effects. American
 Economic Review 110(9). \url{doi:10.1257/aer.20181169}.
+
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A2.7 on difference-in-difference
+(the event study is a time-resolved generalisation of two-period
+difference-in-difference).
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 \code{\link[=mb_did_2x2]{mb_did_2x2()}}, \code{\link[=mb_its]{mb_its()}}.

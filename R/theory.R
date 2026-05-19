@@ -94,9 +94,13 @@ mb_theory_of_change <- function(inputs,
 
 #' Convert a theory of change into a logframe
 #'
-#' Pivots an `mb_toc` into the canonical Magenta Book logframe
-#' table: one row per level, with optional indicators, means of
-#' verification, and risks columns.
+#' Pivots an `mb_toc` into a logframe table: one row per level, with
+#' optional indicators, means of verification, and risks columns. The
+#' May 2026 republication of the Magenta Book uses the term "logic
+#' model" for the underlying flow (inputs through to impact), but the
+#' tabular logframe layout (originating in DFID / FCDO and EU project
+#' management practice) remains widely used across UK evaluation
+#' reports and is the form produced here.
 #'
 #' @param toc An `mb_toc` object from [mb_theory_of_change()].
 #' @param indicators Optional named list. Names must be one of

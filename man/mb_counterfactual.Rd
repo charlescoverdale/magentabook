@@ -39,8 +39,10 @@ mb_counterfactual(
 }
 \references{
 HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
-for use within an evaluation. Section A1 on theory-based methods
-and Section A2 on experimental and quasi-experimental methods.
+for use within an evaluation. Section A2 on experimental and
+quasi-experimental methods (the counterfactual is the comparison
+group, time period, or unit that proxies what would have happened
+in the absence of the intervention).
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

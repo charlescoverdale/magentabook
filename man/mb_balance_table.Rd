@@ -89,8 +89,10 @@ in propensity-score matched samples. Statistics in Medicine
 28(25). \url{doi:10.1002/sim.3697}.
 
 HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
-for use within an evaluation. Section A2 on experimental and
-quasi-experimental methods.
+for use within an evaluation. Section A2.2 on propensity score
+matching, where balance diagnostics are the canonical check on
+whether the matched comparison group is exchangeable with the
+treated group prior to estimation.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{

@@ -69,6 +69,10 @@ Pennsylvania. American Economic Review 84(4).
 Cameron, A. C., Miller, D. L. (2015). A Practitioner's Guide to
 Cluster-Robust Inference. Journal of Human Resources 50(2).
 \url{doi:10.3368/jhr.50.2.317}.
+
+HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
+for use within an evaluation. Section A2.7 on difference-in-difference.
+\url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 \code{\link[=mb_its]{mb_its()}}, \code{\link[=mb_event_study]{mb_event_study()}}.
