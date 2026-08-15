@@ -1,49 +1,31 @@
-## Submission summary
+# CRAN submission comments — magentabook 0.1.1
 
-Resubmission of magentabook 0.1.0 after pre-test feedback from
-2026-04-28. Three issues from the previous attempt have been fixed:
+## Reason for this submission
 
-1. **Vignette ERROR on Windows**: `cost-effectiveness-with-greenbook.Rmd`
-   has been rewritten so it does not call `greenbook` at evaluation
-   time. The vignette now does all real computation with manual
-   discount-factor arithmetic. The `greenbook` integration is shown
-   as `eval = FALSE` code blocks for documentation only.
+This is an update to magentabook 0.1.0, currently on CRAN. It aligns the
+package with the May 2026 republication of the HM Treasury Magenta Book,
+the guidance document the package encodes.
 
-2. **`greenbook` in Suggests but not on a mainstream repository**:
-   `greenbook` has been removed from Suggests. The vignette no longer
-   needs it; documentation comments referencing the companion package
-   remain (this is OK because they do not trigger CRAN's
-   suggested-package check).
+* Every `@references` block now cites the 2026 edition, with pointers to
+  the relevant chapter in the main book and the relevant section of
+  Annex A (Analytical methods for use within an evaluation).
+* `DESCRIPTION`, the package-level documentation, and `inst/CITATION`
+  updated to the 2026 edition.
+* README updated: alignment banner, current-edition line, and Source
+  documents section pointing at the main Magenta Book, Annex A, and the
+  Test and Learn annex.
+* Guidance vintage refreshed in `inst/extdata/data_versions.csv`,
+  rebuilt from `data-raw/data_versions.R`.
 
-3. **Possibly mis-spelled words in DESCRIPTION**: author surnames
-   (`Hussey`, `Hemming`, `Bernal`, `Cameron`, `Miller`, `Stuart`) are
-   now wrapped in single quotes per CRAN convention. `logframe` has
-   been changed to `log-frame`. The remaining `et`, `al.`, `pre`,
-   `pre-treatment` are not mis-spelled in evaluation-methods context;
-   `et al.` is the standard academic abbreviation, and `pre-treatment`
-   appears in the technical sense of pre-treatment covariate balance.
-
-## Test environments
-
-* local macOS, R 4.5.x: 0 errors, 0 warnings, 0 notes
-* GitHub `urlchecker::url_check()`: only the magentabook CRAN-status
-  badge URL is flagged 404 (universally tolerated; resolves once the
-  package is on CRAN)
-* GitHub `spelling::spell_check_package()`: 0 errors
+No API changes. Coverage of genuinely new 2026 content (the Test and
+Learn annex, the value-for-money expansion, place-based evaluation, AI
+in evaluation, and research transparency / TIGER) is planned for
+subsequent releases rather than claimed here.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (locally)
+0 errors | 0 warnings | 0 notes (CRAN default settings, R 4.5.2, macOS).
 
-## Cross-validation
+## Downstream dependencies
 
-The arithmetic primitives are cross-validated against canonical
-reference implementations on every R CMD check (when the optional
-packages are installed): `pwr` for power and sample size,
-`sandwich` for cluster-robust SEs, `swCRTdesign` for stepped-wedge
-designs, `BCEA` for cost-effectiveness, and `cobalt` for balance
-diagnostics. See the `tests/testthat/test-*-equivalence.R` files.
-
-## Reverse dependencies
-
-None (first submission).
+None on CRAN.
