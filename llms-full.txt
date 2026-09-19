@@ -1,0 +1,1335 @@
+# magentabook: full API reference
+
+> Implements policy evaluation primitives from HM Treasury Magenta Book guidance (HM Treasury, 2026): theory of change and log-frame construction, evaluation planning and stakeholder mapping, power a...
+
+- Version: 0.1.1
+- Install: `install.packages("magentabook")`
+- CRAN: https://CRAN.R-project.org/package=magentabook
+- GitHub: https://github.com/charlescoverdale/magentabook
+
+This file is a self-contained reference for LLM agents: every exported
+function with its signature, arguments, return value, and example.
+
+---
+
+## `mb_assumptions()`
+
+**Build a structured assumption register**
+
+Captures one or more assumptions from a theory of change in a tidy register, with the level they sit at, the supporting evidence (or its absence), and a criticality rating.
+
+**Usage**
+
+```r
+mb_assumptions(
+  level,
+  description,
+  evidence = NA_character_,
+  criticality = "medium"
+)
+```
+
+**Arguments**
+
+- `level`: Character vector. The theory-of-change level the assumption sits at. One of `"inputs"`, `"activities"`, `"outputs"`, `"outcomes"`, `"impact"`.
+- `description`: Character vector. Plain-English statement of the assumption.
+- `evidence`: Optional character vector. Source or rationale for believing the assumption holds. Defaults to `NA`.
+- `criticality`: Character vector. One of `"low"`, `"medium"`, `"high"`. Failure of high-criticality assumptions invalidates the causal chain.
+
+**Returns**
+
+An `mb_assumption_register` data frame with columns `level`, `description`, `evidence`, `criticality`.
+
+**Example**
+
+```r
+mb_assumptions(
+  level       = c("activities", "outcomes"),
+  description = c("Workshops are well-attended",
+                  "Skills uplift translates into job entry"),
+  evidence    = c("Pilot attendance 80%",
+                  "Indirect: similar programmes show 0.3 SD effect"),
+  criticality = c("medium", "high")
+)
+```
+
+---
+
+## `mb_balance_table()`
+
+**Pre-treatment balance table**
+
+Computes a Magenta Book-standard balance check for pre-treatment covariates: by-arm mean and standard deviation, standardised mean difference (SMD), and a two-sample test of equality. The SMD is the unitless effect size most evaluators report; rules of thumb flag |SMD| > 0.10 as a meaningful imbalance and |SMD| > 0.25 as a serious imbalance.
+
+**Usage**
+
+```r
+mb_balance_table(treated, ..., data = NULL, threshold = 0.1)
+```
+
+**Arguments**
+
+- `treated`: Logical or 0/1 numeric vector identifying the treated unit. `TRUE` / `1` means treated.
+- `...`: Numeric or factor covariates to balance check. Names become row labels. May be passed as a data frame via the `data` argument.
+- `data`: Optional data frame. If supplied, `...` is ignored and every column other than `treated` is checked. Pass the `treated` argument as a column reference (e.g. `data$treat`) or as the column name in the data frame.
+- `threshold`: Numeric scalar. Absolute SMD threshold above which a row is flagged as imbalanced. Default `0.10`.
+
+**Returns**
+
+An `mb_balance_table` data frame with columns `covariate`, `mean_treated`, `mean_control`, `sd_treated`, `sd_control`, `n_treated`, `n_control`, `smd`, `p_value`, `imbalanced`. Numeric and binary covariates use the pooled-SD SMD and a Welch two-sample t-test. Factor covariates are decomposed into one row per non-reference level using the level-indicator and a chi-squared test on the original factor.
+
+**Example**
+
+```r
+set.seed(20260427)
+n <- 400
+treated <- rep(c(0, 1), each = n / 2)
+age     <- rnorm(n, mean = 45 + 2 * treated, sd = 10)
+female  <- rbinom(n, 1, 0.5)
+income  <- rnorm(n, mean = 30000 + 1500 * treated, sd = 8000)
+mb_balance_table(treated = treated, age = age, female = female, income = income)
+```
+
+---
+
+## `mb_cea()`
+
+**Cost per unit of outcome**
+
+Computes a simple cost-effectiveness ratio: total cost divided by total outcomes delivered. Use `mb_icer()` for two-option comparisons.
+
+**Usage**
+
+```r
+mb_cea(cost, effect, label = NULL)
+```
+
+**Arguments**
+
+- `cost`: Numeric scalar or vector. Total cost (or per-period costs that will be summed).
+- `effect`: Numeric scalar or vector. Total outcomes delivered (or per-period outcomes that will be summed).
+- `label`: Optional character scalar. Name of the option.
+
+**Returns**
+
+An `mb_cea` object.
+
+**Example**
+
+```r
+mb_cea(cost = 1e6, effect = 250, label = "Workshop programme")
+```
+
+---
+
+## `mb_ceac()`
+
+**Cost-effectiveness acceptability curve**
+
+For a single A-vs-B comparison with sampled (`delta_cost`, `delta_effect`) draws (e.g. from a probabilistic sensitivity analysis), returns the probability that B is cost-effective at each willingness-to-pay (WTP) value in `wtp_grid`.
+
+**Usage**
+
+```r
+mb_ceac(delta_cost, delta_effect, wtp_grid)
+```
+
+**Arguments**
+
+- `delta_cost`: Numeric vector. Sampled incremental costs of B relative to A.
+- `delta_effect`: Numeric vector, same length as `delta_cost`. Sampled incremental effects.
+- `wtp_grid`: Numeric vector of willingness-to-pay values (cost per unit of effect) at which to evaluate the curve.
+
+**Returns**
+
+An `mb_ceac` object: a data-frame-like list with columns `wtp`, `prob_cost_effective`, plus `n_draws` and `vintage`.
+
+**Example**
+
+```r
+set.seed(4)
+delta_cost   <- rnorm(1000, mean = 50000, sd = 10000)
+delta_effect <- rnorm(1000, mean = 2,     sd = 0.5)
+mb_ceac(delta_cost, delta_effect, wtp_grid = seq(0, 100000, by = 10000))
+```
+
+---
+
+## `mb_cluster_design()`
+
+**Cluster-RCT design effect**
+
+Computes the design effect (DEFF) for a parallel cluster randomised trial: how much the variance of the treatment effect inflates relative to an individually-randomised design with the same total sample size, due to within-cluster correlation.
+
+**Usage**
+
+```r
+mb_cluster_design(individuals_per_cluster, icc, n_clusters = NULL)
+```
+
+**Arguments**
+
+- `individuals_per_cluster`: Numeric. Number of individuals sampled per cluster (`m`).
+- `icc`: Numeric in [0, 1]. Intra-class correlation coefficient. Use `mb_icc_reference()` for plausible values.
+- `n_clusters`: Optional numeric. Number of clusters per arm. If supplied, returns effective sample size per arm in addition to the design effect.
+
+**Returns**
+
+A list with elements `deff` and (if `n_clusters` supplied) `n_total_per_arm` and `n_effective_per_arm`.
+
+**Example**
+
+```r
+mb_cluster_design(individuals_per_cluster = 30, icc = 0.05)
+mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, n_clusters = 20)
+```
+
+---
+
+## `mb_cmo()`
+
+**Context-mechanism-outcome (CMO) configuration**
+
+Records one or more CMO configurations from a realist evaluation: the contexts in which a mechanism fires to produce an outcome, with optional supporting evidence.
+
+**Usage**
+
+```r
+mb_cmo(context, mechanism, outcome, evidence = NA_character_)
+```
+
+**Arguments**
+
+- `context`: Character vector. The contextual conditions needed for the mechanism to fire.
+- `mechanism`: Character vector. The underlying generative mechanism (typically a change in reasoning or resources).
+- `outcome`: Character vector. The observed outcome pattern.
+- `evidence`: Character vector. Citation, quote, or other evidence supporting the configuration. Default `NA`.
+
+**Returns**
+
+An `mb_cmo` data frame with columns `context`, `mechanism`, `outcome`, `evidence`.
+
+**Example**
+
+```r
+mb_cmo(
+  context   = c("High trust GP-patient relationships",
+                "Low trust GP-patient relationships"),
+  mechanism = c("Patients accept advice", "Patients ignore advice"),
+  outcome   = c("Improved adherence", "No change in adherence"),
+  evidence  = c("Smith et al. 2024 cohort study", "Smith et al. 2024")
+)
+```
+
+---
+
+## `mb_confidence()`
+
+**Structured Magenta Book confidence rating**
+
+Records a single confidence rating against the bundled rubric: high / medium / low, with explicit assessments of evidence strength, methodological quality, and generalisability, and a free-text rationale.
+
+**Usage**
+
+```r
+mb_confidence(
+  rating = c("high", "medium", "low"),
+  question,
+  evidence_strength,
+  methodological_quality,
+  generalisability,
+  rationale
+)
+```
+
+**Arguments**
+
+- `rating`: Character scalar. One of `"high"`, `"medium"`, `"low"`.
+- `question`: Character scalar. The evaluation question this rating refers to.
+- `evidence_strength`: Character scalar. Plain-English description of the volume and quality of underlying studies.
+- `methodological_quality`: Character scalar. Plain-English description of design rigour and identifying assumptions.
+- `generalisability`: Character scalar. Plain-English description of how widely the findings travel across settings.
+- `rationale`: Character scalar. Free-text justification for the chosen rating.
+
+**Returns**
+
+An `mb_confidence` object: a list with the supplied fields plus the bundled-rubric `description` for the chosen rating, and `vintage`.
+
+**Example**
+
+```r
+mb_confidence(
+  rating                 = "medium",
+  question               = "Did the policy raise employment",
+  evidence_strength      = "One Level 4 DiD; one Level 3 matched cohort",
+  methodological_quality = "Adequate; parallel trends plausible but limited pre-period",
+  generalisability       = "Findings established in a single region",
+  rationale              = "Effect direction consistent across two studies but limited replication"
+)
+```
+
+---
+
+## `mb_confidence_summary()`
+
+**One-page confidence summary across multiple ratings**
+
+Aggregates several `mb_confidence` ratings into a single summary object with a confidence count and the underlying ratings as a data frame.
+
+**Usage**
+
+```r
+mb_confidence_summary(...)
+```
+
+**Arguments**
+
+- `...`: One or more `mb_confidence` objects, or a single list of them.
+
+**Returns**
+
+An `mb_confidence_summary` object: a list with `n` (total ratings), `counts` (named integer vector by rating), `ratings` (data frame), and `vintage`.
+
+**Example**
+
+```r
+c1 <- mb_confidence(
+  "high",   "Did employment rise",
+  "Two Level 5 RCTs", "Strong; randomisation worked",
+  "Tested in two regions", "Two RCTs both positive"
+)
+c2 <- mb_confidence(
+  "medium", "Did wages rise",
+  "One Level 4 DiD",  "Adequate; parallel trends plausible",
+  "Single region",    "DiD effect positive but no replication"
+)
+mb_confidence_summary(c1, c2)
+```
+
+---
+
+## `mb_contribution_claim()`
+
+**Contribution-analysis claim**
+
+Records a contribution claim with supporting and refuting evidence and an overall strength rating. Used in contribution-analysis-style theory-based evaluation, where causal inference comes from triangulating multiple evidence streams against a contribution story rather than from a counterfactual.
+
+**Usage**
+
+```r
+mb_contribution_claim(
+  claim,
+  evidence_for,
+  evidence_against = character(0),
+  strength = c("weak", "moderate", "strong")
+)
+```
+
+**Arguments**
+
+- `claim`: Character scalar. The contribution claim being tested.
+- `evidence_for`: Character vector. Evidence supporting the claim.
+- `evidence_against`: Character vector. Evidence against the claim. Default `character(0)`.
+- `strength`: Character scalar. One of `"weak"`, `"moderate"`, `"strong"`. Reflects the analyst's overall judgement after weighing evidence for and against.
+
+**Returns**
+
+An `mb_contribution_claim` object.
+
+**Example**
+
+```r
+mb_contribution_claim(
+  claim            = "The training programme contributed to higher employment",
+  evidence_for     = c("Pre-post outcomes improved",
+                       "Theory of change pathways visible in interviews"),
+  evidence_against = "Macro labour market also improved",
+  strength         = "moderate"
+)
+```
+
+---
+
+## `mb_counterfactual()`
+
+**Define a counterfactual**
+
+Records the comparison condition against which the policy effect is to be measured. The Magenta Book stresses that no impact evaluation is possible without an explicit counterfactual.
+
+**Usage**
+
+```r
+mb_counterfactual(
+  definition,
+  source = c("rct", "quasi-experimental", "theory-based", "comparator", "historical"),
+  credibility = NA_character_
+)
+```
+
+**Arguments**
+
+- `definition`: Character scalar describing the counterfactual: what would have happened in the absence of the policy.
+- `source`: Character scalar. Mechanism by which the counterfactual is constructed. One of `"rct"`, `"quasi-experimental"`, `"theory-based"`, `"comparator"`, `"historical"`.
+- `credibility`: Character scalar. Plain-English assessment of how credible the counterfactual is.
+
+**Returns**
+
+An `mb_counterfactual` object.
+
+**Example**
+
+```r
+mb_counterfactual(
+  definition  = "Eligible non-applicants in the same year",
+  source      = "quasi-experimental",
+  credibility = "Moderate; selection on observables only"
+)
+```
+
+---
+
+## `mb_daly()`
+
+**Disability-adjusted life years (DALYs) accumulator**
+
+Sums years lived with disability (YLD) and years of life lost (YLL) across persons. DALY is the global-health analogue of QALY: lower is better.
+
+**Usage**
+
+```r
+mb_daly(yld, yll, persons = 1)
+```
+
+**Arguments**
+
+- `yld`: Numeric scalar or vector. Years lived with disability per person.
+- `yll`: Numeric scalar or vector. Years of life lost per person (e.g. life expectancy minus age at death).
+- `persons`: Numeric scalar. Number of persons. Default `1`.
+
+**Returns**
+
+Numeric scalar. Total DALYs (YLD + YLL summed across persons).
+
+**Example**
+
+```r
+mb_daly(yld = 2.5, yll = 8.0, persons = 100)
+```
+
+---
+
+## `mb_data_versions()`
+
+**Vintage of bundled rubric and reference tables**
+
+Returns a data frame describing the source and last-updated date of every CSV bundled in inst/extdata/. Critical for reproducibility: every evaluation report can record the vintage of the rubrics and reference values used.
+
+**Usage**
+
+```r
+mb_data_versions()
+```
+
+**Returns**
+
+A data frame with columns `dataset`, `source`, `last_updated`, `notes`.
+
+**Example**
+
+```r
+mb_data_versions()
+```
+
+---
+
+## `mb_did_2x2()`
+
+**Canonical 2x2 difference-in-differences estimator**
+
+Returns the simple two-period, two-group DiD estimate of an average treatment effect on the treated, with optional cluster-robust standard errors.
+
+**Usage**
+
+```r
+mb_did_2x2(y, treated, post, cluster = NULL, alpha = 0.05, quiet = FALSE)
+```
+
+**Arguments**
+
+- `y`: Numeric vector of outcomes.
+- `treated`: Logical or 0/1 numeric vector. `TRUE` / `1` if the unit is in the treated group, regardless of period.
+- `post`: Logical or 0/1 numeric vector. `TRUE` / `1` if the observation is in the post-treatment period.
+- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction). If `NULL`, conventional OLS SEs are returned.
+- `alpha`: Numeric in (0, 1). Significance level for the confidence interval. Default `0.05`.
+- `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a canonical 2x2 DiD and points to specialist tooling for staggered adoption or heterogeneous treatment effects. Set to `TRUE` to suppress.
+
+**Returns**
+
+An `mb_did` object: a list with `estimate`, `se`, `t_stat`, `p_value`, `ci_low`, `ci_high`, group means, `cluster_robust`, `n`, `quiet`, and `vintage`.
+
+**Example**
+
+```r
+set.seed(1)
+n <- 400
+treated <- rep(c(0, 1), each = n / 2)
+post    <- rep(c(0, 1), times = n / 2)
+y       <- 0.5 * treated + 0.2 * post + 0.4 * treated * post + rnorm(n)
+mb_did_2x2(y, treated, post)
+```
+
+---
+
+## `mb_evaluation_plan()`
+
+**Aggregate evaluation plan**
+
+Composes the evaluation scope, questions, methods, timing, governance, and (optionally) budget into a single object suitable for review and export.
+
+**Usage**
+
+```r
+mb_evaluation_plan(
+  scope,
+  questions,
+  methods,
+  timing,
+  governance,
+  budget = NULL
+)
+```
+
+**Arguments**
+
+- `scope`: Character scalar describing what the evaluation does and does not cover.
+- `questions`: An `mb_questions` object.
+- `methods`: Character vector of methods chosen for each type of question (e.g. `c(impact = "RCT", process = "Realist interviews")`). Names are used in the print method.
+- `timing`: Character vector or list describing the evaluation timeline (baseline, midline, endline, follow-up).
+- `governance`: Character vector or list describing oversight: steering group composition, peer review, data access.
+- `budget`: Optional numeric scalar (GBP) for total evaluation cost.
+
+**Returns**
+
+An `mb_plan` object.
+
+**Example**
+
+```r
+qs <- mb_questions(
+  text = c("Did employment rise", "Was the policy implemented faithfully"),
+  type = c("impact", "process")
+)
+mb_evaluation_plan(
+  scope      = "GBP 50m skills programme, 2026-2029",
+  questions  = qs,
+  methods    = c(impact = "RCT", process = "Mixed methods"),
+  timing     = c(baseline = "2026-Q1", endline = "2029-Q2"),
+  governance = "Joint HMT / DfE steering group; peer review by What Works"
+)
+```
+
+---
+
+## `mb_evaluation_report()`
+
+**Aggregate evaluation report**
+
+Composes the components produced by other `magentabook` functions into a single report object: theory of change, evaluation plan, SMS ratings, confidence ratings, cost-effectiveness analyses. Any component may be omitted.
+
+**Usage**
+
+```r
+mb_evaluation_report(
+  plan = NULL,
+  toc = NULL,
+  sms = NULL,
+  confidence = NULL,
+  cea = NULL,
+  name = NULL
+)
+```
+
+**Arguments**
+
+- `plan`: Optional `mb_plan` from `mb_evaluation_plan()`.
+- `toc`: Optional `mb_toc` from `mb_theory_of_change()`.
+- `sms`: Optional `mb_sms_rating` or list of them.
+- `confidence`: Optional `mb_confidence`, `mb_confidence_summary`, or list of `mb_confidence`.
+- `cea`: Optional `mb_cea`, `mb_icer`, or list of them.
+- `name`: Optional character scalar naming the evaluation.
+
+**Returns**
+
+An `mb_report` object.
+
+**Example**
+
+```r
+toc <- mb_theory_of_change(
+  inputs = "Funding", activities = "Workshops",
+  outputs = "Attendees", outcomes = "Skills",
+  impact = "Employment"
+)
+mb_evaluation_report(toc = toc, name = "Skills uplift evaluation")
+```
+
+---
+
+## `mb_event_study()`
+
+**Simple event-study coefficients**
+
+Estimates a panel event-study with unit and time fixed effects and event-time dummies. Treatment time is fixed across treated units (no staggered adoption). Returns coefficients for `leads` periods before and `lags` periods after treatment, with the period immediately before treatment (`event_time = -1`) omitted as the reference category.
+
+**Usage**
+
+```r
+mb_event_study(
+  y,
+  unit,
+  time,
+  treatment_time,
+  treated,
+  leads = 3L,
+  lags = 3L,
+  cluster = NULL,
+  quiet = FALSE
+)
+```
+
+**Arguments**
+
+- `y`: Numeric vector of outcomes.
+- `unit`: Vector identifying units (panel ID).
+- `time`: Numeric vector of time indices.
+- `treatment_time`: Numeric scalar. The first treated period. Units with `treated = 0` (never-treated) are pure controls.
+- `treated`: Logical or 0/1 numeric vector indicating whether each observation belongs to a treated unit. The design requires at least some never-treated control units; without them the event-time dummies are collinear with the time fixed effects.
+- `leads`: Integer >= 0. Number of pre-treatment periods to include. Default `3`.
+- `lags`: Integer >= 0. Number of post-treatment periods. Default `3`.
+- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass `unit` to cluster at the unit level. If `NULL` (default), conventional OLS SEs are returned.
+- `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a fixed-treatment- time event study and points to fixest (`sunab()`) or did for staggered adoption. Set to `TRUE` to suppress.
+
+**Returns**
+
+An `mb_event_study` object: a list with `event_time`, `estimate`, `se`, plus `n`, `n_units`, `n_periods`, `treatment_time`, and `vintage`.
+
+**Example**
+
+```r
+set.seed(3)
+n_units <- 50; n_periods <- 10; treat_time <- 6
+panel <- expand.grid(unit = 1:n_units, time = 1:n_periods)
+panel$treated <- as.integer(panel$unit <= 25)
+panel$post    <- as.integer(panel$time >= treat_time)
+panel$y <- 0.1 * panel$time + 0.5 * (panel$treated * panel$post) +
+           rnorm(nrow(panel))
+mb_event_study(
+  y = panel$y, unit = panel$unit, time = panel$time,
+  treatment_time = treat_time, treated = panel$treated,
+  leads = 3, lags = 3
+)
+```
+
+---
+
+## `mb_icc_reference()`
+
+**Reference intra-class correlation values**
+
+Returns bundled reference ICC values for common UK policy domains and units of clustering. Use these for evaluation planning when domain-specific baseline data are not available.
+
+**Usage**
+
+```r
+mb_icc_reference(domain = NULL)
+```
+
+**Arguments**
+
+- `domain`: Optional character scalar. One of `"education"`, `"health"`, `"employment"`, `"local_government"`, `"criminal_justice"`, `"housing"`. If `NULL` (default), returns the entire reference table.
+
+**Returns**
+
+A data frame with columns `domain`, `outcome`, `unit_of_clustering`, `icc_low`, `icc_central`, `icc_high`, `value_source`, `source`, `notes`.
+
+**Example**
+
+```r
+mb_icc_reference()
+mb_icc_reference("education")
+```
+
+---
+
+## `mb_icer()`
+
+**Incremental cost-effectiveness ratio with dominance handling**
+
+Computes the ICER comparing option B to option A, with explicit handling of the four dominance regions: A dominates B (B costs more, delivers less): no ICER. B dominates A (B costs less, delivers more): no ICER; B is the obvious choice. B more costly, more effective: standard ICER positive. B less costly, less effective: ICER negative — B saves money at the expense of effect.
+
+**Usage**
+
+```r
+mb_icer(cost_a, effect_a, cost_b, effect_b, label_a = "A", label_b = "B")
+```
+
+**Arguments**
+
+- `cost_a, effect_a`: Numeric scalars. Cost and effect of option A.
+- `cost_b, effect_b`: Numeric scalars. Cost and effect of option B.
+- `label_a, label_b`: Character scalars. Labels for the two options.
+
+**Returns**
+
+An `mb_icer` object: a list with `delta_cost`, `delta_effect`, `icer`, `dominance` (one of `"a_dominates"`, `"b_dominates"`, `"b_more_costly_more_effective"`, `"b_less_costly_less_effective"`), and labels.
+
+**Example**
+
+```r
+mb_icer(cost_a = 1e6, effect_a = 200, cost_b = 1.5e6, effect_b = 300,
+        label_a = "Status quo", label_b = "Enhanced")
+```
+
+---
+
+## `mb_inb()`
+
+**Incremental net benefit**
+
+Computes the incremental net benefit (INB) of B over A at a single willingness-to-pay threshold. Equivalent to the ICER framing on a monetary scale.
+
+**Usage**
+
+```r
+mb_inb(delta_cost, delta_effect, wtp)
+```
+
+**Arguments**
+
+- `delta_cost`: Numeric scalar. Incremental cost of B over A.
+- `delta_effect`: Numeric scalar. Incremental effect of B over A.
+- `wtp`: Numeric scalar. Willingness-to-pay per unit of effect (e.g. the NICE QALY threshold in a health context).
+
+**Returns**
+
+Numeric scalar. INB in the units of `delta_cost`. INB > 0 means B is cost-effective at the supplied WTP.
+
+**Example**
+
+```r
+mb_inb(delta_cost = 50000, delta_effect = 2, wtp = 30000)
+```
+
+---
+
+## `mb_its()`
+
+**Interrupted time series via segmented regression**
+
+Fits a single-group interrupted time series model: Y_t = \beta_0 + \beta_1 t + \beta_2 P_t + \beta_3 (t - t^*) P_t + \epsilon_t where `P_t` is 1 for t >= t* and t* is the intervention time. `beta_2` is the immediate level change at the intervention; `beta_3` is the change in slope.
+
+**Usage**
+
+```r
+mb_its(y, time, intervention_time, lag = 0L, quiet = FALSE)
+```
+
+**Arguments**
+
+- `y`: Numeric vector of outcomes ordered by `time`.
+- `time`: Numeric vector of time indices, same length as `y`.
+- `intervention_time`: Numeric scalar. The first time point considered post-intervention.
+- `lag`: Integer >= 0. Number of pre-intervention observations to drop near the intervention (transition period). Default `0`.
+- `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a single-group segmented regression and points to specialist tooling for autocorrelation correction. Set to `TRUE` to suppress.
+
+**Returns**
+
+An `mb_its` object: a list with `coefficients` (named numeric), `se` (named numeric), `level_change`, `slope_change`, `intervention_time`, `n`, `n_pre`, `n_post`, and `vintage`.
+
+**Example**
+
+```r
+set.seed(2)
+time <- 1:48
+y    <- 10 + 0.05 * time + ifelse(time >= 25, 2 + 0.1 * (time - 25), 0) + rnorm(48, sd = 0.5)
+mb_its(y, time, intervention_time = 25)
+```
+
+---
+
+## `mb_logframe()`
+
+**Convert a theory of change into a logframe**
+
+Pivots an `mb_toc` into a logframe table: one row per level, with optional indicators, means of verification, and risks columns. The May 2026 republication of the Magenta Book uses the term "logic model" for the underlying flow (inputs through to impact), but the tabular logframe layout (originating in DFID / FCDO and EU project management practice) remains widely used across UK evaluation reports and is the form produced here.
+
+**Usage**
+
+```r
+mb_logframe(toc, indicators = NULL, mov = NULL, risks = NULL)
+```
+
+**Arguments**
+
+- `toc`: An `mb_toc` object from `mb_theory_of_change()`.
+- `indicators`: Optional named list. Names must be one of `"inputs"`, `"activities"`, `"outputs"`, `"outcomes"`, or `"impact"`. Each element is a character vector of indicators.
+- `mov`: Optional named list, same convention. Means of verification per level (data source, survey, administrative record).
+- `risks`: Optional named list, same convention. Risks per level.
+
+**Returns**
+
+An `mb_logframe` object: a data frame with columns `level`, `description`, and (if supplied) `indicator`, `mov`, `risk`. Multiple items per level are concatenated with `"; "`.
+
+**Example**
+
+```r
+toc <- mb_theory_of_change(
+  inputs = "Funding", activities = "Workshops",
+  outputs = "Attendees", outcomes = "Skills",
+  impact = "Employment"
+)
+mb_logframe(
+  toc,
+  indicators = list(outputs = "n attendees", outcomes = "skills score"),
+  mov        = list(outputs = "attendance log", outcomes = "post-test")
+)
+```
+
+---
+
+## `mb_mde()`
+
+**Minimum detectable effect (MDE)**
+
+Inverts `mb_power()`: given a sample size, target power, and significance level, returns the smallest effect size the design can reliably detect.
+
+**Usage**
+
+```r
+mb_mde(
+  n_per_group,
+  sd = 1,
+  power = 0.8,
+  alpha = 0.05,
+  sides = 2L,
+  type = c("mean", "proportion"),
+  baseline = NULL
+)
+```
+
+**Arguments**
+
+- `n_per_group`: Numeric. Sample size per arm.
+- `sd`: Numeric. Standard deviation, used only for `type = "mean"`. Default `1`, in which case `effect_size` is interpreted in standard deviation units.
+- `power`: Numeric in (0, 1). Target power. Default `0.8`.
+- `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
+- `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
+- `type`: Character. `"mean"` (default) or `"proportion"`.
+- `baseline`: Optional numeric in (0, 1). For `type = "proportion"`, the baseline proportion `p1` against which the MDE is calculated. The MDE is then returned in absolute proportion-point units.
+
+**Returns**
+
+Numeric scalar. The minimum detectable effect in the units implied by `type`: standard deviation units (`type = "mean"`, with `sd = 1`) or absolute proportion-point difference (`type = "proportion"` with `baseline` supplied), or Cohen's `h` (`type = "proportion"` without `baseline`).
+
+**Example**
+
+```r
+mb_mde(n_per_group = 200)
+mb_mde(n_per_group = 500, type = "proportion", baseline = 0.4)
+```
+
+---
+
+## `mb_power()`
+
+**Power for a two-sample test**
+
+Computes statistical power for a two-sample test of equal-sized arms, using the large-sample normal approximation. Supports tests of two means (with a common standard deviation) or two proportions (using Cohen's `h` arcsine effect size).
+
+**Usage**
+
+```r
+mb_power(
+  n_per_group,
+  effect_size = NULL,
+  sd = 1,
+  alpha = 0.05,
+  sides = 2L,
+  type = c("mean", "proportion"),
+  p1 = NULL,
+  p2 = NULL
+)
+```
+
+**Arguments**
+
+- `n_per_group`: Numeric. Sample size per arm.
+- `effect_size`: Numeric. The standardised effect size: Cohen's `d` for `type = "mean"`, or Cohen's `h` for `type = "proportion"` (computed automatically if `p1` and `p2` are supplied).
+- `sd`: Numeric. Standard deviation, used only for `type = "mean"`. Default `1`, in which case `effect_size` is interpreted in standard deviation units.
+- `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
+- `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
+- `type`: Character. `"mean"` (default) or `"proportion"`.
+- `p1, p2`: Optional numeric in (0, 1). If both supplied (and `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`.
+
+**Returns**
+
+Numeric scalar in (0, 1): the power.
+
+**Example**
+
+```r
+mb_power(n_per_group = 200, effect_size = 0.3)
+mb_power(n_per_group = 500, type = "proportion", p1 = 0.40, p2 = 0.50)
+```
+
+---
+
+## `mb_qaly()`
+
+**Quality-adjusted life years (QALYs) accumulator**
+
+Sums utility-weighted years lived across persons, with optional annual discounting.
+
+**Usage**
+
+```r
+mb_qaly(utility, persons = 1, years = 1, discount_rate = NULL)
+```
+
+**Arguments**
+
+- `utility`: Numeric scalar or vector in [0, 1]. Utility weight per year. Length 1 or `years`.
+- `persons`: Numeric scalar. Number of persons. Default `1`.
+- `years`: Numeric scalar. Number of years. Default `1`.
+- `discount_rate`: Optional numeric in [0, 1). Annual discount rate. If supplied, returns the discounted QALY total. Default `NULL` (undiscounted).
+
+**Returns**
+
+Numeric scalar. Total QALYs.
+
+**Example**
+
+```r
+mb_qaly(utility = 0.8, persons = 100, years = 5)
+mb_qaly(utility = 0.8, persons = 100, years = 5, discount_rate = 0.035)
+mb_qaly(utility = c(0.5, 0.7, 0.9), persons = 50)
+```
+
+---
+
+## `mb_questions()`
+
+**Tag and structure evaluation questions**
+
+Stores a set of evaluation questions tagged by Magenta Book type (process, impact, economic, value-for-money) and by priority (primary or secondary). The Magenta Book canonical taxonomy is bundled in `mb_schedule_table()` under `"questions"`.
+
+**Usage**
+
+```r
+mb_questions(text, type = "impact", priority = "primary")
+```
+
+**Arguments**
+
+- `text`: Character vector of evaluation questions.
+- `type`: Character vector. One of `"process"`, `"impact"`, `"economic"`, `"vfm"`. Length 1 or `length(text)`.
+- `priority`: Character vector. `"primary"` or `"secondary"`. Length 1 or `length(text)`.
+
+**Returns**
+
+An `mb_questions` data frame with columns `text`, `type`, `priority`.
+
+**Example**
+
+```r
+mb_questions(
+  text     = c("Did the policy cause employment to rise",
+               "Was implementation faithful to the design"),
+  type     = c("impact", "process"),
+  priority = c("primary", "secondary")
+)
+```
+
+---
+
+## `mb_sample_size()`
+
+**Required sample size for a target power**
+
+Given a target effect size, power, and significance level, returns the required sample size per arm. Inverts `mb_power()`.
+
+**Usage**
+
+```r
+mb_sample_size(
+  effect_size = NULL,
+  sd = 1,
+  power = 0.8,
+  alpha = 0.05,
+  sides = 2L,
+  type = c("mean", "proportion"),
+  p1 = NULL,
+  p2 = NULL
+)
+```
+
+**Arguments**
+
+- `effect_size`: Numeric. The standardised effect size: Cohen's `d` for `type = "mean"`, or Cohen's `h` for `type = "proportion"` (computed automatically if `p1` and `p2` are supplied).
+- `sd`: Numeric. Standard deviation, used only for `type = "mean"`. Default `1`, in which case `effect_size` is interpreted in standard deviation units.
+- `power`: Numeric in (0, 1). Target power. Default `0.8`.
+- `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
+- `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
+- `type`: Character. `"mean"` (default) or `"proportion"`.
+- `p1, p2`: Optional numeric in (0, 1). If both supplied (and `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`.
+
+**Returns**
+
+Integer scalar. Sample size per arm (rounded up).
+
+**Example**
+
+```r
+mb_sample_size(effect_size = 0.3, power = 0.8)
+mb_sample_size(type = "proportion", p1 = 0.40, p2 = 0.50, power = 0.8)
+```
+
+---
+
+## `mb_schedule_table()`
+
+**Expose internal lookup tables**
+
+Returns one of the bundled lookup tables: the Maryland SMS rubric, the Magenta Book confidence rubric, the ICC reference table, or the evaluation question taxonomy.
+
+**Usage**
+
+```r
+mb_schedule_table(table = c("sms", "confidence", "icc", "questions"))
+```
+
+**Arguments**
+
+- `table`: Character scalar. One of `"sms"`, `"confidence"`, `"icc"`, or `"questions"`.
+
+**Returns**
+
+A data frame.
+
+**Example**
+
+```r
+mb_schedule_table("sms")
+mb_schedule_table("confidence")
+mb_schedule_table("icc")
+mb_schedule_table("questions")
+```
+
+---
+
+## `mb_sms_explain()`
+
+**Explain the Maryland SMS rubric**
+
+Prints the bundled Maryland SMS rubric. Use this when scoring studies, training reviewers, or presenting evidence ratings to stakeholders.
+
+**Usage**
+
+```r
+mb_sms_explain(level = NULL)
+```
+
+**Arguments**
+
+- `level`: Optional integer in `1:5`. If supplied, prints the rubric for that single level. If `NULL` (default), prints the full rubric.
+
+**Returns**
+
+Invisibly, the rubric data frame (filtered to `level` if supplied). Called for the side-effect of printing.
+
+**Example**
+
+```r
+mb_sms_explain()
+mb_sms_explain(4)
+```
+
+---
+
+## `mb_sms_rate()`
+
+**Score a study against the Maryland Scientific Methods Scale**
+
+Records an evidence rating against the 1-5 Maryland SMS, the What Works Network's standard for grading impact evidence.
+
+**Usage**
+
+```r
+mb_sms_rate(level, study, design = NULL, notes = NULL)
+```
+
+**Arguments**
+
+- `level`: Integer in `1:5`. The Maryland SMS level.
+- `study`: Character scalar. Reference for the study being rated (citation, URL, internal ID).
+- `design`: Optional character scalar. Brief description of the design (e.g. `"Cluster RCT, 80 schools"`).
+- `notes`: Optional character scalar. Additional notes on methodological strengths and weaknesses.
+
+**Returns**
+
+An `mb_sms_rating` object: a list capturing the level, study, design, notes, the corresponding rubric row, and `vintage`.
+
+**Example**
+
+```r
+mb_sms_rate(
+  level  = 5,
+  study  = "Card & Krueger (1994) NJ minimum wage",
+  design = "Difference-in-differences with PA comparison",
+  notes  = "Large N, but contested measurement"
+)
+```
+
+---
+
+## `mb_stakeholders()`
+
+**RACI-style stakeholder register**
+
+Records who is Responsible, Accountable, Consulted, or Informed for an evaluation, with optional interest and influence ratings for use in a stakeholder map.
+
+**Usage**
+
+```r
+mb_stakeholders(name, role, raci, interest = NA_real_, influence = NA_real_)
+```
+
+**Arguments**
+
+- `name`: Character vector of stakeholder names.
+- `role`: Character vector of stakeholder roles.
+- `raci`: Character vector. One of `"R"`, `"A"`, `"C"`, `"I"`.
+- `interest`: Optional numeric vector in [1, 5]. Higher means more interest in the evaluation.
+- `influence`: Optional numeric vector in [1, 5]. Higher means more influence over the evaluation.
+
+**Returns**
+
+An `mb_stakeholders` data frame with columns `name`, `role`, `raci`, `interest`, `influence`.
+
+**Example**
+
+```r
+mb_stakeholders(
+  name      = c("HMT", "DfE", "What Works Centre"),
+  role      = c("Funder", "Delivery", "Synthesis"),
+  raci      = c("A", "R", "C"),
+  interest  = c(5, 5, 4),
+  influence = c(5, 4, 2)
+)
+```
+
+---
+
+## `mb_stepped_wedge()`
+
+**Stepped-wedge design effect**
+
+Computes the design effect for a stepped-wedge cluster randomised trial relative to an individually-randomised parallel design with the same total observations.
+
+**Usage**
+
+```r
+mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
+```
+
+**Arguments**
+
+- `steps`: Integer. Number of measurement periods (also called `T`). Includes the baseline.
+- `clusters_per_step`: Numeric. Number of clusters that crossover at each step.
+- `individuals_per_cluster`: Numeric. Individuals measured per cluster per period.
+- `icc`: Numeric in [0, 1]. Intra-class correlation coefficient.
+
+**Returns**
+
+A list with elements `deff_cluster` (the within-period cluster design effect), `correction_factor` (the stepped-wedge correction relative to a parallel cluster RCT), `deff_sw` (the product), and `n_total` (total observations across the trial).
+
+**Example**
+
+```r
+mb_stepped_wedge(
+  steps = 5,
+  clusters_per_step = 4,
+  individuals_per_cluster = 20,
+  icc = 0.05
+)
+```
+
+---
+
+## `mb_theory_of_change()`
+
+**Build a Magenta Book theory of change**
+
+Constructs a five-level logic model in the form set out by the HM Treasury Magenta Book: inputs → activities → outputs → outcomes → impact, with optional assumptions and external factors.
+
+**Usage**
+
+```r
+mb_theory_of_change(
+  inputs,
+  activities,
+  outputs,
+  outcomes,
+  impact,
+  assumptions = NULL,
+  external_factors = NULL,
+  name = NULL
+)
+```
+
+**Arguments**
+
+- `inputs`: Character vector of resources committed to the policy: funding, staff, infrastructure, partnerships.
+- `activities`: Character vector of what the policy does with those inputs: design, delivery, communication, enforcement.
+- `outputs`: Character vector of direct, countable products of the activities: training sessions delivered, leaflets posted, payments made.
+- `outcomes`: Character vector of changes the outputs produce in the target population, typically over months to a few years: behaviour change, attitudes, take-up.
+- `impact`: Character vector of long-term, ultimate goals the outcomes contribute to: poverty reduction, decarbonisation, improved health.
+- `assumptions`: Optional character vector of assumptions that must hold for each level to translate into the next.
+- `external_factors`: Optional character vector of contextual factors outside the policy's control that may affect outcomes.
+- `name`: Optional character scalar naming the policy or programme.
+
+**Returns**
+
+An `mb_toc` object: a list with one element per level plus optional `assumptions`, `external_factors`, `name`, and `vintage`.
+
+**Example**
+
+```r
+toc <- mb_theory_of_change(
+  inputs     = c("GBP 50m grant", "12 FTE programme team"),
+  activities = c("Design training", "Deliver workshops"),
+  outputs    = c("500 workshops delivered", "8000 attendees"),
+  outcomes   = c("Improved skills", "Increased confidence"),
+  impact     = "Higher employment among target group",
+  assumptions = "Workshops cause skills uplift",
+  external_factors = "Macro labour market remains stable",
+  name = "Skills uplift programme"
+)
+toc
+```
+
+---
+
+## `mb_to_excel()`
+
+**Export an evaluation report to Excel**
+
+Writes a multi-sheet workbook with one sheet per component: summary, theory of change, plan, SMS ratings, confidence ratings, cost-effectiveness, provenance.
+
+**Usage**
+
+```r
+mb_to_excel(report, file)
+```
+
+**Arguments**
+
+- `report`: An `mb_report` object.
+- `file`: Output file path (must end in `.xlsx`).
+
+**Returns**
+
+Invisibly, the file path.
+
+**Example**
+
+```r
+if (requireNamespace("openxlsx", quietly = TRUE)) {
+  toc <- mb_theory_of_change(
+    inputs = "Funding", activities = "Workshops",
+    outputs = "Attendees", outcomes = "Skills",
+    impact = "Employment"
+  )
+  rep <- mb_evaluation_report(toc = toc, name = "Skills uplift")
+  tmp <- tempfile(fileext = ".xlsx")
+  mb_to_excel(rep, tmp)
+}
+```
+
+---
+
+## `mb_to_latex()`
+
+**Render an evaluation report as a LaTeX table**
+
+Returns a single LaTeX `tabular` summarising the report. Multi-sheet Word/Excel exports are richer; LaTeX is intended for insertion into a one-pager.
+
+**Usage**
+
+```r
+mb_to_latex(report, caption = NULL, label = NULL)
+```
+
+**Arguments**
+
+- `report`: An `mb_report` object.
+- `caption`: Optional table caption.
+- `label`: Optional LaTeX label for cross-referencing.
+
+**Returns**
+
+A character scalar containing a LaTeX `tabular` environment.
+
+**Example**
+
+```r
+toc <- mb_theory_of_change(
+  inputs = "Funding", activities = "Workshops",
+  outputs = "Attendees", outcomes = "Skills",
+  impact = "Employment"
+)
+rep <- mb_evaluation_report(toc = toc, name = "Skills uplift")
+cat(mb_to_latex(rep))
+```
+
+---
+
+## `mb_to_word()`
+
+**Export an evaluation report to Word**
+
+Writes a one- to two-page Word document summarising an `mb_report`: name, theory of change, evaluation plan, SMS ratings, confidence ratings, and cost-effectiveness.
+
+**Usage**
+
+```r
+mb_to_word(report, file)
+```
+
+**Arguments**
+
+- `report`: An `mb_report` object.
+- `file`: Output file path (must end in `.docx`).
+
+**Returns**
+
+Invisibly, the file path.
+
+**Example**
+
+```r
+if (requireNamespace("officer", quietly = TRUE) &&
+    requireNamespace("flextable", quietly = TRUE)) {
+  toc <- mb_theory_of_change(
+    inputs = "Funding", activities = "Workshops",
+    outputs = "Attendees", outcomes = "Skills",
+    impact = "Employment"
+  )
+  rep <- mb_evaluation_report(toc = toc, name = "Skills uplift")
+  tmp <- tempfile(fileext = ".docx")
+  mb_to_word(rep, tmp)
+}
+```
+
+---
+
