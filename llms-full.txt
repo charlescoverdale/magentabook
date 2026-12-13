@@ -665,7 +665,12 @@ mb_icc_reference("education")
 
 **Incremental cost-effectiveness ratio with dominance handling**
 
-Computes the ICER comparing option B to option A, with explicit handling of the four dominance regions: A dominates B (B costs more, delivers less): no ICER. B dominates A (B costs less, delivers more): no ICER; B is the obvious choice. B more costly, more effective: standard ICER positive. B less costly, less effective: ICER negative — B saves money at the expense of effect.
+Computes the ICER comparing option B to option A, with explicit handling of the four dominance regions:
+
+- A dominates B (B costs more, delivers less): no ICER.
+- B dominates A (B costs less, delivers more): no ICER; B is the obvious choice.
+- B more costly, more effective: standard ICER positive.
+- B less costly, less effective: ICER negative — B saves money at the expense of effect.
 
 **Usage**
 
