@@ -21,6 +21,15 @@
 #'   include. Default `3`.
 #' @param lags Integer >= 0. Number of post-treatment periods.
 #'   Default `3`.
+#' @param endpoints How to treat treated observations whose event
+#'   time falls outside the `[-leads, lags]` window. `"bin"` (default)
+#'   pools them into the endpoint dummies, so the `-leads` coefficient
+#'   covers every event time at or before `-leads` and the `lags`
+#'   coefficient every event time at or after `lags` (Schmidheiny and
+#'   Siegloch 2023). `"drop"` removes those observations instead.
+#'   Either way, the reference category is `event_time = -1` alone. With
+#'   `leads` of 0 or 1 there are no lead dummies, so all pre-treatment
+#'   periods form the reference category.
 #' @param cluster Optional vector identifying clusters for
 #'   cluster-robust standard errors (CR1 with finite-sample
 #'   correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass
@@ -33,7 +42,9 @@
 #'
 #' @return An `mb_event_study` object: a list with `event_time`,
 #'   `estimate`, `se`, plus `n`, `n_units`, `n_periods`,
-#'   `treatment_time`, and `vintage`.
+#'   `treatment_time`, `endpoints`, `binned_range` (the event times
+#'   each endpoint coefficient covers, or `NULL`), `n_dropped`,
+#'   `cluster_robust`, and `vintage`.
 #'
 #' @details
 #' Implements the canonical two-way fixed-effects event study:
@@ -46,13 +57,25 @@
 #' the \pkg{did}, \pkg{didimputation}, or \pkg{fixest} packages
 #' (`fixest::feols` with `sunab()`).
 #'
-#' Standard errors are conventional OLS; for clustered inference
-#' use \pkg{sandwich} or \pkg{fixest}.
+#' Treated observations outside the event window must not fall into
+#' the reference category. If they did, the reference would mix
+#' `event_time = -1` with treated post-window periods, and every
+#' coefficient would be shifted by the average effect in those periods.
+#' The `endpoints` argument controls this; see above.
+#'
+#' Standard errors are conventional OLS by default, or CR1
+#' cluster-robust when `cluster` is supplied (they match
+#' `sandwich::vcovCL(type = "HC1")` on the equivalent `lm()` fit).
 #'
 #' @references
 #' Callaway, B., Sant'Anna, P. H. C. (2021). Difference-in-Differences
 #' with Multiple Time Periods. Journal of Econometrics 225(2).
 #' <doi:10.1016/j.jeconom.2020.12.001>.
+#'
+#' Schmidheiny, K., Siegloch, S. (2023). On Event Studies and
+#' Distributed-Lags in Two-Way Fixed Effects Models: Identification,
+#' Equivalence, and Generalization. Journal of Applied Econometrics
+#' 38(5). <doi:10.1002/jae.2971>.
 #'
 #' de Chaisemartin, C., D'Haultfoeuille, X. (2020). Two-Way Fixed
 #' Effects Estimators with Heterogeneous Treatment Effects. American
@@ -83,7 +106,9 @@
 #' )
 mb_event_study <- function(y, unit, time, treatment_time,
                            treated, leads = 3L, lags = 3L,
+                           endpoints = c("bin", "drop"),
                            cluster = NULL, quiet = FALSE) {
+  endpoints <- match.arg(endpoints)
   validate_numeric(y,    arg = "y")
   validate_numeric(time, arg = "time")
   if (length(unit) != length(y) || length(time) != length(y)) {
@@ -108,9 +133,40 @@ mb_event_study <- function(y, unit, time, treatment_time,
     )
   }
 
+  if (!is.null(cluster) && length(cluster) != length(y)) {
+    cli::cli_abort("{.arg cluster} must have length {.val {length(y)}}.")
+  }
+
   event_time <- time - treatment_time
+  lo <- -max(leads, 1)
+  is_tr <- treated == 1L
+  below <- is_tr & event_time < lo
+  above <- is_tr & event_time > lags
+
+  binned_range <- NULL
+  n_dropped <- 0L
+  if (endpoints == "bin") {
+    binned_range <- list()
+    if (leads >= 2 && any(below)) {
+      binned_range[[as.character(-leads)]] <- c(min(event_time[below]), -leads)
+    }
+    if (any(above)) {
+      binned_range[[as.character(lags)]] <- c(lags, max(event_time[above]))
+    }
+    if (length(binned_range) == 0L) binned_range <- NULL
+    event_time[below] <- lo
+    event_time[above] <- lags
+  } else {
+    keep <- !(below | above)
+    n_dropped <- sum(!keep)
+    y <- y[keep]; unit <- unit[keep]; time <- time[keep]
+    treated <- treated[keep]; event_time <- event_time[keep]
+    if (!is.null(cluster)) cluster <- cluster[keep]
+  }
+
   ks <- setdiff(seq(-leads, lags), -1L)
   D_event <- vapply(ks, function(k) as.integer(event_time == k & treated == 1L), integer(length(y)))
+  D_event <- matrix(D_event, nrow = length(y))
   colnames(D_event) <- sprintf("k_%s", ks)
 
   unit_f <- as.factor(unit)
@@ -164,6 +220,9 @@ mb_event_study <- function(y, unit, time, treatment_time,
     n_units        = nlevels(unit_f),
     n_periods      = nlevels(time_f),
     treatment_time = treatment_time,
+    endpoints      = endpoints,
+    binned_range   = binned_range,
+    n_dropped      = n_dropped,
     cluster_robust = cluster_robust,
     quiet          = isTRUE(quiet),
     vintage        = .mb_vintage()

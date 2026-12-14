@@ -184,6 +184,15 @@ print.mb_event_study <- function(x, ...) {
   cli::cli_text("Treatment at: {.val {x$treatment_time}}")
   cli::cli_text("Units: {.val {x$n_units}}, periods: {.val {x$n_periods}}, N = {.val {x$n}}")
   cli::cli_text("SE: {se_label}")
+  if (!is.null(x$binned_range)) {
+    for (nm in names(x$binned_range)) {
+      r <- x$binned_range[[nm]]
+      cli::cli_text("Endpoint k = {nm} bins event times {r[1]} to {r[2]}")
+    }
+  }
+  if (isTRUE(x$n_dropped > 0)) {
+    cli::cli_text("Dropped {.val {x$n_dropped}} treated observation{?s} outside the event window")
+  }
   df <- data.frame(
     event_time = x$event_time,
     estimate   = x$estimate,

@@ -1,3 +1,25 @@
+# magentabook (development version)
+
+* `mb_event_study()` no longer lets treated observations outside the
+  `[-leads, lags]` window fall into the `event_time = -1` reference
+  category. Previously, whenever the panel ran beyond the window (for
+  example 20 periods with the default `leads = 3, lags = 3`), the
+  reference mixed the pre-treatment period with treated post-window
+  periods, shifting every coefficient by the average effect in those
+  periods. With a constant true effect of 1, pre-treatment
+  coefficients came out near -0.8 and post-treatment coefficients
+  between 0.1 and 0.6. Results change for any panel longer than the
+  window. A new `endpoints` argument bins out-of-window event times
+  into the endpoint dummies (`"bin"`, the default, following
+  Schmidheiny and Siegloch 2023) or drops them (`"drop"`). The result
+  gains `endpoints`, `binned_range` and `n_dropped`, and the print
+  method reports which event times each endpoint covers.
+* `mb_event_study()` documentation no longer says standard errors are
+  OLS only; `cluster` gives CR1 cluster-robust errors.
+* New tests check `mb_event_study()` against `lm()` with binned
+  dummies and `sandwich::vcovCL()`, and confirm it recovers known
+  effects exactly in noiseless panels.
+
 # magentabook 0.1.1
 
 * Aligned with the May 2026 republication of the HM Treasury Magenta

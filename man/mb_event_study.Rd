@@ -12,6 +12,7 @@ mb_event_study(
   treated,
   leads = 3L,
   lags = 3L,
+  endpoints = c("bin", "drop"),
   cluster = NULL,
   quiet = FALSE
 )
@@ -38,6 +39,16 @@ include. Default \code{3}.}
 \item{lags}{Integer >= 0. Number of post-treatment periods.
 Default \code{3}.}
 
+\item{endpoints}{How to treat treated observations whose event
+time falls outside the \verb{[-leads, lags]} window. \code{"bin"} (default)
+pools them into the endpoint dummies, so the \code{-leads} coefficient
+covers every event time at or before \code{-leads} and the \code{lags}
+coefficient every event time at or after \code{lags} (Schmidheiny and
+Siegloch 2023). \code{"drop"} removes those observations instead.
+Either way, the reference category is \code{event_time = -1} alone. With
+\code{leads} of 0 or 1 there are no lead dummies, so all pre-treatment
+periods form the reference category.}
+
 \item{cluster}{Optional vector identifying clusters for
 cluster-robust standard errors (CR1 with finite-sample
 correction \code{(G/(G-1)) * (N-1)/(N-K)}). Common choice: pass
@@ -52,7 +63,9 @@ time event study and points to \pkg{fixest} (\code{sunab()}) or
 \value{
 An \code{mb_event_study} object: a list with \code{event_time},
 \code{estimate}, \code{se}, plus \code{n}, \code{n_units}, \code{n_periods},
-\code{treatment_time}, and \code{vintage}.
+\code{treatment_time}, \code{endpoints}, \code{binned_range} (the event times
+each endpoint coefficient covers, or \code{NULL}), \code{n_dropped},
+\code{cluster_robust}, and \code{vintage}.
 }
 \description{
 Estimates a panel event-study with unit and time fixed effects
@@ -73,8 +86,15 @@ the heterogeneity-robust estimators of Callaway & Sant'Anna
 the \pkg{did}, \pkg{didimputation}, or \pkg{fixest} packages
 (\code{fixest::feols} with \code{sunab()}).
 
-Standard errors are conventional OLS; for clustered inference
-use \pkg{sandwich} or \pkg{fixest}.
+Treated observations outside the event window must not fall into
+the reference category. If they did, the reference would mix
+\code{event_time = -1} with treated post-window periods, and every
+coefficient would be shifted by the average effect in those periods.
+The \code{endpoints} argument controls this; see above.
+
+Standard errors are conventional OLS by default, or CR1
+cluster-robust when \code{cluster} is supplied (they match
+\code{sandwich::vcovCL(type = "HC1")} on the equivalent \code{lm()} fit).
 }
 \examples{
 set.seed(3)
@@ -95,6 +115,11 @@ Callaway, B., Sant'Anna, P. H. C. (2021). Difference-in-Differences
 with Multiple Time Periods. Journal of Econometrics 225(2).
 \url{doi:10.1016/j.jeconom.2020.12.001}.
 
+Schmidheiny, K., Siegloch, S. (2023). On Event Studies and
+Distributed-Lags in Two-Way Fixed Effects Models: Identification,
+Equivalence, and Generalization. Journal of Applied Econometrics
+38(5). \url{doi:10.1002/jae.2971}.
+
 de Chaisemartin, C., D'Haultfoeuille, X. (2020). Two-Way Fixed
 Effects Estimators with Heterogeneous Treatment Effects. American
 Economic Review 110(9). \url{doi:10.1257/aer.20181169}.
@@ -108,8 +133,8 @@ difference-in-difference).
 \seealso{
 \code{\link[=mb_did_2x2]{mb_did_2x2()}}, \code{\link[=mb_its]{mb_its()}}.
 
-Other estimators: 
-\code{\link{mb_did_2x2}()},
-\code{\link{mb_its}()}
+Other estimators:
+\code{\link[=mb_did_2x2]{mb_did_2x2()}},
+\code{\link[=mb_its]{mb_its()}}
 }
 \concept{estimators}
