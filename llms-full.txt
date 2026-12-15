@@ -1,8 +1,8 @@
 # magentabook: full API reference
 
-> Implements policy evaluation primitives from HM Treasury Magenta Book guidance (HM Treasury, 2026): theory of change and log-frame construction, evaluation planning and stakeholder mapping, power a...
+> Implements policy evaluation primitives from HM Treasury Magenta Book guidance (HM Treasury, 2026).
 
-- Version: 0.1.1
+- Version: 0.1.1.9000
 - Install: `install.packages("magentabook")`
 - CRAN: https://CRAN.R-project.org/package=magentabook
 - GitHub: https://github.com/charlescoverdale/magentabook
@@ -592,6 +592,7 @@ mb_event_study(
   treated,
   leads = 3L,
   lags = 3L,
+  endpoints = c("bin", "drop"),
   cluster = NULL,
   quiet = FALSE
 )
@@ -606,12 +607,13 @@ mb_event_study(
 - `treated`: Logical or 0/1 numeric vector indicating whether each observation belongs to a treated unit. The design requires at least some never-treated control units; without them the event-time dummies are collinear with the time fixed effects.
 - `leads`: Integer >= 0. Number of pre-treatment periods to include. Default `3`.
 - `lags`: Integer >= 0. Number of post-treatment periods. Default `3`.
+- `endpoints`: How to treat treated observations whose event time falls outside the [-leads, lags] window. `"bin"` (default) pools them into the endpoint dummies, so the `-leads` coefficient covers every event time at or before `-leads` and the `lags` coefficient every event time at or after `lags` (Schmidheiny and Siegloch 2023). `"drop"` removes those observations instead. Either way, the reference category is `event_time = -1` alone. With `leads` of 0 or 1 there are no lead dummies, so all pre-treatment periods form the reference category.
 - `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass `unit` to cluster at the unit level. If `NULL` (default), conventional OLS SEs are returned.
 - `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a fixed-treatment- time event study and points to fixest (`sunab()`) or did for staggered adoption. Set to `TRUE` to suppress.
 
 **Returns**
 
-An `mb_event_study` object: a list with `event_time`, `estimate`, `se`, plus `n`, `n_units`, `n_periods`, `treatment_time`, and `vintage`.
+An `mb_event_study` object: a list with `event_time`, `estimate`, `se`, plus `n`, `n_units`, `n_periods`, `treatment_time`, `endpoints`, `binned_range` (the event times each endpoint coefficient covers, or `NULL`), `n_dropped`, `cluster_robust`, and `vintage`.
 
 **Example**
 

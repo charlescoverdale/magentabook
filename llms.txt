@@ -1,0 +1,51 @@
+# magentabook
+
+> Implements policy evaluation primitives from HM Treasury Magenta Book guidance (HM Treasury, 2026). Install with `install.packages("magentabook")`.
+
+Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/magentabook/main/llms-full.txt
+
+Version: 0.1.1.9000. License: MIT.
+
+## Functions
+
+- [`mb_assumptions()`](https://charlescoverdale.github.io/magentabook/reference/mb_assumptions.html): Build a structured assumption register
+- [`mb_balance_table()`](https://charlescoverdale.github.io/magentabook/reference/mb_balance_table.html): Pre-treatment balance table
+- [`mb_cea()`](https://charlescoverdale.github.io/magentabook/reference/mb_cea.html): Cost per unit of outcome
+- [`mb_ceac()`](https://charlescoverdale.github.io/magentabook/reference/mb_ceac.html): Cost-effectiveness acceptability curve
+- [`mb_cluster_design()`](https://charlescoverdale.github.io/magentabook/reference/mb_cluster_design.html): Cluster-RCT design effect
+- [`mb_cmo()`](https://charlescoverdale.github.io/magentabook/reference/mb_cmo.html): Context-mechanism-outcome (CMO) configuration
+- [`mb_confidence()`](https://charlescoverdale.github.io/magentabook/reference/mb_confidence.html): Structured Magenta Book confidence rating
+- [`mb_confidence_summary()`](https://charlescoverdale.github.io/magentabook/reference/mb_confidence_summary.html): One-page confidence summary across multiple ratings
+- [`mb_contribution_claim()`](https://charlescoverdale.github.io/magentabook/reference/mb_contribution_claim.html): Contribution-analysis claim
+- [`mb_counterfactual()`](https://charlescoverdale.github.io/magentabook/reference/mb_counterfactual.html): Define a counterfactual
+- [`mb_daly()`](https://charlescoverdale.github.io/magentabook/reference/mb_daly.html): Disability-adjusted life years (DALYs) accumulator
+- [`mb_data_versions()`](https://charlescoverdale.github.io/magentabook/reference/mb_data_versions.html): Vintage of bundled rubric and reference tables
+- [`mb_did_2x2()`](https://charlescoverdale.github.io/magentabook/reference/mb_did_2x2.html): Canonical 2x2 difference-in-differences estimator
+- [`mb_evaluation_plan()`](https://charlescoverdale.github.io/magentabook/reference/mb_evaluation_plan.html): Aggregate evaluation plan
+- [`mb_evaluation_report()`](https://charlescoverdale.github.io/magentabook/reference/mb_evaluation_report.html): Aggregate evaluation report
+- [`mb_event_study()`](https://charlescoverdale.github.io/magentabook/reference/mb_event_study.html): Simple event-study coefficients
+- [`mb_icc_reference()`](https://charlescoverdale.github.io/magentabook/reference/mb_icc_reference.html): Reference intra-class correlation values
+- [`mb_icer()`](https://charlescoverdale.github.io/magentabook/reference/mb_icer.html): Incremental cost-effectiveness ratio with dominance handling
+- [`mb_inb()`](https://charlescoverdale.github.io/magentabook/reference/mb_inb.html): Incremental net benefit
+- [`mb_its()`](https://charlescoverdale.github.io/magentabook/reference/mb_its.html): Interrupted time series via segmented regression
+- [`mb_logframe()`](https://charlescoverdale.github.io/magentabook/reference/mb_logframe.html): Convert a theory of change into a logframe
+- [`mb_mde()`](https://charlescoverdale.github.io/magentabook/reference/mb_mde.html): Minimum detectable effect (MDE)
+- [`mb_power()`](https://charlescoverdale.github.io/magentabook/reference/mb_power.html): Power for a two-sample test
+- [`mb_qaly()`](https://charlescoverdale.github.io/magentabook/reference/mb_qaly.html): Quality-adjusted life years (QALYs) accumulator
+- [`mb_questions()`](https://charlescoverdale.github.io/magentabook/reference/mb_questions.html): Tag and structure evaluation questions
+- [`mb_sample_size()`](https://charlescoverdale.github.io/magentabook/reference/mb_sample_size.html): Required sample size for a target power
+- [`mb_schedule_table()`](https://charlescoverdale.github.io/magentabook/reference/mb_schedule_table.html): Expose internal lookup tables
+- [`mb_sms_explain()`](https://charlescoverdale.github.io/magentabook/reference/mb_sms_explain.html): Explain the Maryland SMS rubric
+- [`mb_sms_rate()`](https://charlescoverdale.github.io/magentabook/reference/mb_sms_rate.html): Score a study against the Maryland Scientific Methods Scale
+- [`mb_stakeholders()`](https://charlescoverdale.github.io/magentabook/reference/mb_stakeholders.html): RACI-style stakeholder register
+- [`mb_stepped_wedge()`](https://charlescoverdale.github.io/magentabook/reference/mb_stepped_wedge.html): Stepped-wedge design effect
+- [`mb_theory_of_change()`](https://charlescoverdale.github.io/magentabook/reference/mb_theory_of_change.html): Build a Magenta Book theory of change
+- [`mb_to_excel()`](https://charlescoverdale.github.io/magentabook/reference/mb_to_excel.html): Export an evaluation report to Excel
+- [`mb_to_latex()`](https://charlescoverdale.github.io/magentabook/reference/mb_to_latex.html): Render an evaluation report as a LaTeX table
+- [`mb_to_word()`](https://charlescoverdale.github.io/magentabook/reference/mb_to_word.html): Export an evaluation report to Word
+
+## Documentation
+
+- [Full reference](https://charlescoverdale.github.io/magentabook/reference/)
+- [GitHub](https://github.com/charlescoverdale/magentabook)
+- [CRAN](https://CRAN.R-project.org/package=magentabook)
