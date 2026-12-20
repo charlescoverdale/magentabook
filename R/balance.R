@@ -92,8 +92,15 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
     if (!is.data.frame(data)) cli::cli_abort("{.arg data} must be a data frame.")
     covars <- as.list(data)
     if (length(treated) == 1L && is.character(treated) && treated %in% names(data)) {
-      treated <- data[[treated]]
-      covars[[treated]] <- NULL
+      treat_col <- treated
+      treated <- data[[treat_col]]
+      covars[[treat_col]] <- NULL
+    } else {
+      # `treated` passed as a column (e.g. data$treat): leave that column out.
+      covars <- covars[!vapply(covars, identical, logical(1), treated)]
+    }
+    if (length(covars) == 0L) {
+      cli::cli_abort("{.arg data} has no columns other than {.arg treated}.")
     }
   } else {
     covars <- list(...)

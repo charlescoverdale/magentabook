@@ -2,12 +2,12 @@
 # differences against cobalt::bal.tab.
 #
 # magentabook uses the equal-weighted pooled SD of Stuart (2010)
-# and Austin (2009): sqrt((s_T^2 + s_C^2) / 2). cobalt's default
-# `s.d.denom = "pooled"` uses the degrees-of-freedom-weighted
-# pooled SD: sqrt((s_T^2 (n_T-1) + s_C^2 (n_C-1)) / (n_T+n_C-2)).
-#
-# The two are mathematically identical when n_T = n_C, so we
-# verify equivalence on balanced samples.
+# and Austin (2009): sqrt((s_T^2 + s_C^2) / 2). cobalt's
+# `s.d.denom = "pooled"` uses the same form, so the two should agree
+# whatever the group sizes. Unequal groups are the case that tells
+# this form apart from the degrees-of-freedom-weighted SD of Cohen's d,
+# sqrt((s_T^2 (n_T-1) + s_C^2 (n_C-1)) / (n_T+n_C-2)), so both balanced
+# and unbalanced samples are checked.
 
 skip_if_not_installed("cobalt")
 
@@ -36,6 +36,34 @@ test_that("mb_balance_table SMD matches cobalt::bal.tab SMD on balanced samples"
     expect_equal(mb_smd, unname(cb_diff[covar]), tolerance = 1e-8,
                  label = sprintf("SMD agreement on %s", covar))
   }
+})
+
+test_that("mb_balance_table SMD matches cobalt::bal.tab SMD on unbalanced samples", {
+  set.seed(20261220)
+  n_t <- 60; n_c <- 340
+  treated <- rep(c(1, 0), c(n_t, n_c))
+  # Unequal group sizes and unequal variances, so the equal-weighted
+  # and df-weighted pooled SDs differ by about a third.
+  age    <- rnorm(n_t + n_c, mean = 45 + 3 * treated, sd = ifelse(treated == 1, 20, 10))
+  income <- rnorm(n_t + n_c, mean = 30000 + 2000 * treated, sd = 8000)
+
+  mb <- mb_balance_table(treated = treated, age = age, income = income)
+  cb <- cobalt::bal.tab(data.frame(age = age, income = income), treat = treated,
+                        s.d.denom = "pooled", continuous = "std")
+  cb_diff <- cb$Balance$Diff.Un
+  names(cb_diff) <- rownames(cb$Balance)
+
+  for (covar in c("age", "income")) {
+    expect_equal(mb$smd[mb$covariate == covar], unname(cb_diff[covar]),
+                 tolerance = 1e-8, label = sprintf("SMD agreement on %s", covar))
+  }
+
+  # Guard: on this sample the df-weighted form gives a different answer,
+  # so agreement above is not an accident of the design.
+  x_t <- age[treated == 1]; x_c <- age[treated == 0]
+  sd_df <- sqrt((var(x_t) * (n_t - 1) + var(x_c) * (n_c - 1)) / (n_t + n_c - 2))
+  smd_df <- (mean(x_t) - mean(x_c)) / sd_df
+  expect_gt(abs(smd_df - mb$smd[mb$covariate == "age"]), 0.01)
 })
 
 test_that("mb_balance_table SMD has correct sign convention (treated minus control)", {

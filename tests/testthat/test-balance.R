@@ -84,3 +84,24 @@ test_that("print method on mb_balance_table runs", {
   )
   expect_invisible(print(bal))
 })
+
+test_that("mb_balance_table accepts data with treated as a column name", {
+  set.seed(7)
+  d <- data.frame(treat = rep(0:1, 50), x = rnorm(100), z = rnorm(100))
+  by_name <- mb_balance_table("treat", data = d)
+  by_dots <- mb_balance_table(treated = d$treat, x = d$x, z = d$z)
+  expect_identical(by_name$covariate, c("x", "z"))
+  expect_equal(by_name$smd, by_dots$smd)
+})
+
+test_that("mb_balance_table leaves the treatment column out when passed as data$treat", {
+  set.seed(8)
+  d <- data.frame(treat = rep(0:1, 50), x = rnorm(100))
+  bal <- mb_balance_table(d$treat, data = d)
+  expect_identical(bal$covariate, "x")
+})
+
+test_that("mb_balance_table errors when data holds only the treatment column", {
+  d <- data.frame(treat = rep(0:1, 5))
+  expect_error(mb_balance_table("treat", data = d), "no columns other than")
+})

@@ -1,5 +1,19 @@
 # magentabook (development version)
 
+* `mb_balance_table()` now works with `data =`. Passing the treatment
+  as a column name (`mb_balance_table("treat", data = d)`) failed with
+  an indexing error, and passing it as a column (`data$treat`) kept the
+  treatment itself in the table as a covariate. Both forms now check
+  every column except the treatment, as documented.
+* The `cobalt` cross-check now covers unbalanced samples. Its comment
+  wrongly said `cobalt`'s pooled SD is weighted by degrees of freedom;
+  it is the same equal-weighted form `mb_balance_table()` uses, so the
+  test can and now does check unequal group sizes, where the two
+  pooled-SD forms disagree.
+* The `BCEA` cross-check now reads the ICER, CEAC and expected
+  incremental benefit from the object `BCEA::bcea()` returns.
+  Previously it built a `bcea` object and then compared magentabook
+  with hand-computed formulas, so it never tested against `BCEA`.
 * `mb_event_study()` no longer lets treated observations outside the
   `[-leads, lags]` window fall into the `event_time = -1` reference
   category. Previously, whenever the panel ran beyond the window (for

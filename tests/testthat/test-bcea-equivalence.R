@@ -3,13 +3,23 @@
 # BCEA is the canonical R implementation of Bayesian
 # cost-effectiveness analysis. magentabook implements the same
 # arithmetic (point ICER, CEAC, INB) as a deterministic /
-# frequentist baseline. The two should agree numerically when
-# magentabook is given the sample means from the same draws BCEA
-# uses.
+# frequentist baseline. Each test below reads the number from the
+# object BCEA::bcea() returns, so a change in either package's
+# arithmetic or sign convention shows up here.
+#
+# BCEA with ref = 2 compares intervention B with A: its delta_e and
+# delta_c are B minus A, which matches magentabook's convention.
 
 skip_if_not_installed("BCEA")
 
-test_that("mb_icer point estimate agrees with BCEA ICER from sample means", {
+bcea_fit <- function(effect_a, effect_b, cost_a, cost_b, k) {
+  suppressMessages(BCEA::bcea(
+    eff = cbind(effect_a, effect_b), cost = cbind(cost_a, cost_b),
+    ref = 2, interventions = c("A", "B"), k = k
+  ))
+}
+
+test_that("mb_icer point estimate agrees with BCEA's ICER", {
   set.seed(20260427)
   n <- 1000
   effect_a <- rnorm(n, mean = 2.0, sd = 0.5)
@@ -17,14 +27,7 @@ test_that("mb_icer point estimate agrees with BCEA ICER from sample means", {
   cost_a   <- rnorm(n, mean = 1e6, sd = 1e5)
   cost_b   <- rnorm(n, mean = 1.5e6, sd = 1e5)
 
-  e <- cbind(effect_a, effect_b)
-  c_ <- cbind(cost_a, cost_b)
-  res_bcea <- BCEA::bcea(e = e, c = c_, ref = 2,
-                        interventions = c("A", "B"),
-                        Kmax = 100000)
-
-  # BCEA stores the mean-effect and mean-cost ICER in the comparison
-  bcea_icer <- mean(cost_b - cost_a) / mean(effect_b - effect_a)
+  res_bcea <- bcea_fit(effect_a, effect_b, cost_a, cost_b, k = c(0, 1e6))
 
   mb <- mb_icer(
     cost_a   = mean(cost_a), effect_a = mean(effect_a),
@@ -32,44 +35,44 @@ test_that("mb_icer point estimate agrees with BCEA ICER from sample means", {
     label_a = "A", label_b = "B"
   )
 
-  expect_equal(mb$icer, bcea_icer, tolerance = 1e-8)
+  expect_equal(mb$icer, unname(res_bcea$ICER), tolerance = 1e-10)
 })
 
-test_that("mb_ceac probabilities agree with BCEA-style direct calculation", {
+test_that("mb_ceac probabilities agree with BCEA's CEAC", {
   set.seed(20260428)
   n <- 2000
-  delta_cost   <- rnorm(n, mean = 50000, sd = 10000)
-  delta_effect <- rnorm(n, mean = 2,     sd = 0.5)
-
+  effect_a <- rnorm(n, mean = 3, sd = 0.4)
+  effect_b <- rnorm(n, mean = 5, sd = 0.4)
+  cost_a   <- rnorm(n, mean = 100000, sd = 7000)
+  cost_b   <- rnorm(n, mean = 150000, sd = 7000)
   wtp_grid <- seq(0, 100000, by = 5000)
-  mb <- mb_ceac(delta_cost, delta_effect, wtp_grid = wtp_grid)
 
-  # BCEA computes CEAC as the probability that incremental net
-  # benefit (k * delta_e - delta_c) is positive across draws.
-  # This is exactly what mb_ceac does, so the two should match.
-  bcea_style <- vapply(wtp_grid, function(k) {
-    mean(k * delta_effect - delta_cost > 0)
-  }, numeric(1))
+  res_bcea <- bcea_fit(effect_a, effect_b, cost_a, cost_b, k = wtp_grid)
+  mb <- mb_ceac(cost_b - cost_a, effect_b - effect_a, wtp_grid = wtp_grid)
 
-  expect_equal(mb$prob_cost_effective, bcea_style, tolerance = 1e-12)
+  expect_equal(as.numeric(res_bcea$k), wtp_grid)
+  expect_equal(mb$prob_cost_effective, as.numeric(res_bcea$ceac), tolerance = 1e-12)
+  # The curve should actually move over this grid, or the test proves little.
+  expect_lt(min(mb$prob_cost_effective), 0.05)
+  expect_gt(max(mb$prob_cost_effective), 0.95)
 })
 
-test_that("mb_inb sign agrees with BCEA decision at given WTP", {
-  # When mb_inb returns positive, BCEA says B is preferred;
-  # when negative, A is preferred. This validates the sign convention.
+test_that("mb_inb agrees with BCEA's expected incremental benefit", {
   set.seed(1)
-  cases <- list(
-    list(delta_cost = 50000, delta_effect = 2,    wtp = 30000, expect_positive = TRUE),
-    list(delta_cost = 80000, delta_effect = 2,    wtp = 30000, expect_positive = FALSE),
-    list(delta_cost = 50000, delta_effect = 2,    wtp = 24000, expect_positive = FALSE),
-    list(delta_cost = -10000, delta_effect = 1,   wtp = 30000, expect_positive = TRUE)
-  )
-  for (cc in cases) {
-    inb <- mb_inb(cc$delta_cost, cc$delta_effect, cc$wtp)
-    if (cc$expect_positive) {
-      expect_gt(inb, 0, label = sprintf("dc=%s, de=%s, k=%s", cc$delta_cost, cc$delta_effect, cc$wtp))
-    } else {
-      expect_lt(inb, 0, label = sprintf("dc=%s, de=%s, k=%s", cc$delta_cost, cc$delta_effect, cc$wtp))
-    }
-  }
+  n <- 500
+  effect_a <- rnorm(n, mean = 1, sd = 0.3)
+  effect_b <- rnorm(n, mean = 3, sd = 0.3)
+  cost_a   <- rnorm(n, mean = 20000, sd = 4000)
+  cost_b   <- rnorm(n, mean = 70000, sd = 4000)
+  wtp_grid <- c(0, 10000, 24000, 25000, 30000, 60000)
+
+  res_bcea <- bcea_fit(effect_a, effect_b, cost_a, cost_b, k = wtp_grid)
+  mb <- vapply(wtp_grid, function(k) {
+    mb_inb(mean(cost_b - cost_a), mean(effect_b - effect_a), k)
+  }, numeric(1))
+
+  expect_equal(mb, as.numeric(res_bcea$eib), tolerance = 1e-8)
+  # Both cross zero between the same two willingness-to-pay values.
+  expect_identical(sign(mb), sign(as.numeric(res_bcea$eib)))
+  expect_true(any(mb < 0) && any(mb > 0))
 })
