@@ -3,32 +3,32 @@
 # Reference intra-class correlation coefficients for cluster-RCT
 # planning across UK policy domains.
 #
-# Honesty rule: every row carries a `value_source` flag.
-#   "table_quote"      = direct extraction of a specific row/value
-#                        from a published table (cite table number)
-#   "central_estimate" = researcher synthesis of a plausible central
-#                        value within the published range, used as a
-#                        practitioner default in the absence of
-#                        domain-specific baseline data
+# Every row carries a `value_source` flag.
+#   "table_quote"  = taken from the published table or abstract named in
+#                    `source`
+#   "illustrative" = a plausible planning value chosen for this package,
+#                    not taken from a published source
 #
-# Sources:
+# To upgrade a row, open the source, copy its figures and name the table.
+#
+# Sources read:
 # - Hedges & Hedberg (2007). Intraclass Correlation Values for
 #   Planning Group-Randomized Trials in Education. Educational
-#   Evaluation and Policy Analysis 29(1).
+#   Evaluation and Policy Analysis 29(1). Read in the working paper
+#   version: https://www.ipr.northwestern.edu/documents/working-papers/2006/IPR-WP-06-12.pdf
 # - Adams, Gulliford, Ukoumunne, Eldridge, Chinn & Campbell (2004).
-#   Patterns of intra-cluster correlation from primary care
-#   research to inform study design and analysis. Statistics in
-#   Medicine 23.
-# - Campbell, Mollison & Grimshaw (2000). Cluster trials in
-#   implementation research: estimation of intracluster correlation
-#   coefficients and sample size. BMJ.
-# - UK Department for Education / EEF guidance documents.
-# - DWP, MHCLG, MoJ impact-evaluation reports.
-#
-# All current rows are central_estimate. To upgrade a row to
-# table_quote, replace the value with the exact figure from the
-# source table and set value_source = "table_quote" with the table
-# number in the source field.
+#   Patterns of intra-cluster correlation from primary care research
+#   to inform study design and analysis. Journal of Clinical
+#   Epidemiology 57(8). Read in the abstract.
+
+# Hedges & Hedberg Table 2, reading, all schools, unconditional model.
+# Grade 11 is not in the table.
+hh_table2 <- c(K = 0.233, "1" = 0.239, "2" = 0.204, "3" = 0.271, "4" = 0.242,
+               "5" = 0.263, "6" = 0.260, "7" = 0.174, "8" = 0.197, "9" = 0.250,
+               "10" = 0.183, "12" = 0.174)
+primary   <- hh_table2[c("K", "1", "2", "3", "4", "5", "6")]
+secondary <- hh_table2[c("7", "8", "9", "10", "12")]
+lmh <- function(x) round(c(min(x), mean(x), max(x)), 3)
 
 icc_reference <- data.frame(
   domain = c(
@@ -55,47 +55,40 @@ icc_reference <- data.frame(
     "probation_office", "court",
     "housing_association"
   ),
-  icc_low     = c(0.10, 0.10, 0.05, 0.15, 0.01, 0.02, 0.02, 0.02, 0.03,
+  icc_low     = c(NA, NA, 0.05, 0.15, 0, 0.02, 0.02, 0.02, 0.03,
                   0.03, 0.05, 0.02, 0.05, 0.04),
-  icc_central = c(0.15, 0.13, 0.08, 0.20, 0.05, 0.04, 0.03, 0.04, 0.06,
+  icc_central = c(NA, NA, 0.08, 0.20, 0.010, 0.04, 0.03, 0.04, 0.06,
                   0.06, 0.08, 0.04, 0.10, 0.07),
-  icc_high    = c(0.20, 0.18, 0.12, 0.25, 0.10, 0.08, 0.05, 0.08, 0.10,
+  icc_high    = c(NA, NA, 0.12, 0.25, 0.032, 0.08, 0.05, 0.08, 0.10,
                   0.10, 0.12, 0.07, 0.15, 0.12),
-  value_source = "central_estimate",
-  source = c(
-    "Hedges & Hedberg (2007) Table 2 reports school-level ICCs for US reading/maths in the range 0.10-0.25; Adams et al. (2004) corroborate similar magnitudes for UK BPRS data",
-    "Hedges & Hedberg (2007) Table 2; Tymms et al. UK NFER cohort data",
-    "EEF guidance documents; UK Department for Education impact evaluations",
-    "Hedges & Hedberg (2007) Table 2 (classroom-level)",
-    "Adams et al. (2004) Statistics in Medicine 23 reports primary-care ICCs in the range 0.005-0.05; Campbell et al. (2000) BMJ corroborates",
-    "Adams et al. (2004)",
-    "Campbell et al. (2000)",
-    "DWP impact evaluations (synthesis across multiple programmes)",
-    "DWP impact evaluations",
-    "MHCLG / Cabinet Office published evaluations",
-    "MHCLG / Cabinet Office",
-    "MoJ Justice Data Lab",
-    "MoJ administrative data",
-    "MHCLG impact evaluations"
-  ),
+  value_source = "illustrative",
+  source = "Illustrative planning value, not taken from a published source",
   notes = c(
-    "Pupil-level outcomes within primary schools; central value is researcher synthesis within the published range",
-    "Pupil-level outcomes within secondary schools; central value is researcher synthesis",
-    "Pupil-level attendance within schools; central value is researcher synthesis",
-    "Pupil-level outcomes within classrooms; central value is researcher synthesis",
-    "Patient-level outcomes within GP practices; central value is researcher synthesis",
-    "Patient-level satisfaction within GP practices; central value is researcher synthesis",
-    "Hypertension management within GP practices; central value is researcher synthesis",
-    "Claimant-level outcomes within Jobcentre Plus offices; central value is researcher synthesis",
-    "Claimant wage outcomes within Jobcentres; central value is researcher synthesis",
-    "Resident-level outcomes within local authorities; central value is researcher synthesis",
-    "Resident satisfaction within local authorities; central value is researcher synthesis",
-    "Offender-level reoffending within probation areas; central value is researcher synthesis",
-    "Case-level disposal time within courts; central value is researcher synthesis",
-    "Tenant-level outcomes within housing associations; central value is researcher synthesis"
+    "Pupil-level reading within US schools, kindergarten to grade 6. Lowest, mean and highest of the grade-level ICCs. Not adjusted for prior attainment",
+    "Pupil-level reading within US schools, grades 7 to 12 (grade 11 not reported). Lowest, mean and highest of the grade-level ICCs. Not adjusted for prior attainment",
+    "Pupil-level attendance within schools",
+    "Pupil-level outcomes within classrooms",
+    "Patient-level outcomes within GP practices. Lower quartile, median and upper quartile over 1,039 variables from 31 primary care studies, not only clinical outcomes. Unadjusted",
+    "Patient-level satisfaction within GP practices",
+    "Hypertension management within GP practices",
+    "Claimant-level outcomes within Jobcentre Plus offices",
+    "Claimant wage outcomes within Jobcentres",
+    "Resident-level outcomes within local authorities",
+    "Resident satisfaction within local authorities",
+    "Offender-level reoffending within probation areas",
+    "Case-level disposal time within courts",
+    "Tenant-level outcomes within housing associations"
   ),
   stringsAsFactors = FALSE
 )
+
+iccs <- c("icc_low", "icc_central", "icc_high")
+icc_reference[1, iccs] <- lmh(primary)
+icc_reference[2, iccs] <- lmh(secondary)
+quoted <- c(1, 2, 5)
+icc_reference$value_source[quoted] <- "table_quote"
+icc_reference$source[1:2] <- "Hedges & Hedberg (2007), Table 2, unconditional model"
+icc_reference$source[5] <- "Adams et al. (2004), Journal of Clinical Epidemiology 57(8), abstract"
 
 utils::write.csv(
   icc_reference,

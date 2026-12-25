@@ -82,6 +82,19 @@ in the stepped-wedge function: recheck any sample size taken from it.
   `treated` or `post` is not logical or 0/1. A value of 2 was accepted as
   treated.
 
+## Data
+
+* `mb_icc_reference()` now gives the published figures in the three rows
+  where the source could be checked. **Results change**: the central
+  value for primary attainment was 0.15 and is now 0.245, for secondary
+  attainment 0.13 and now 0.196 (Hedges and Hedberg 2007, Table 2, US
+  schools, not adjusted for prior attainment), and for GP practice
+  outcomes 0.05 and now 0.010 (Adams et al. 2004).
+
+* The other 11 rows keep their values but are labelled "illustrative" in
+  `value_source`, because no published source was found for them. They
+  cited reports without naming them, or papers without those figures.
+
 ## Documentation
 
 * Four references had the wrong DOI: Woertman et al. (2013), Adams et al.

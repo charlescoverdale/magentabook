@@ -175,8 +175,8 @@ mb_sample_size(
 ```
 
 But the programme is delivered in clusters (sites), so we need to inflate by
-the design effect. Jobcentre-level outcomes have an ICC around 0.04 (per the
-bundled DWP reference values):
+the design effect. We assume a Jobcentre-level ICC of 0.04, the bundled value
+for job entry. It is illustrative, so a real study should estimate its own:
 
 ```{r}
 mb_icc_reference("employment")
@@ -184,8 +184,9 @@ mb_cluster_design(individuals_per_cluster = 50, icc = 0.04, n_clusters = 25)
 ```
 
 The design effect is a meaningful uplift; we would need roughly that multiple
-of the naive N per arm. Alternatively, a stepped-wedge design could trade a
-larger total N for staggered rollout that fits programme delivery:
+of the naive N per arm. Alternatively, a stepped-wedge design could fit a
+staggered rollout, in which five sites start the programme at each of four
+steps:
 
 ```{r}
 mb_stepped_wedge(

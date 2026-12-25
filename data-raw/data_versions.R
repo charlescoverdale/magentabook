@@ -27,9 +27,10 @@ data_versions <- data.frame(
       "evaluation methods."
     ),
     paste(
-      "Hedges & Hedberg (2007); Adams, Gulliford, Ukoumunne, Eldridge,",
-      "Chinn & Campbell (2004); Campbell, Mollison & Grimshaw (2000);",
-      "EEF / DfE / DWP / MHCLG / MoJ impact-evaluation reports."
+      "Hedges & Hedberg (2007) Table 2 for school attainment; Adams,",
+      "Gulliford, Ukoumunne, Eldridge, Chinn & Campbell (2004) for GP",
+      "practices; the other rows are illustrative values chosen for this",
+      "package."
     ),
     paste(
       "HM Treasury Magenta Book (2026) Chapter 1.8 on types of evaluation",
@@ -38,7 +39,7 @@ data_versions <- data.frame(
       "evaluation."
     )
   ),
-  last_updated = "2026-05-19",
+  last_updated = c("2026-05-19", "2026-05-19", "2026-12-25", "2026-05-19"),
   notes = c(
     paste(
       "Numeric levels 1-5 are direct from Sherman et al. (1997). Word",
@@ -53,12 +54,12 @@ data_versions <- data.frame(
       "decision-grade reporting."
     ),
     paste(
-      "Reference intra-class correlation coefficients across UK policy",
-      "domains. Each row is tagged in the bundled CSV with value_source",
-      "= 'table_quote' (direct extraction with table number) or",
-      "'central_estimate' (researcher synthesis within published range).",
-      "Practitioners should compute domain-specific ICCs from baseline",
-      "data wherever feasible."
+      "Intra-class correlation coefficients for planning. Each row is",
+      "tagged with value_source = 'table_quote' (taken from the published",
+      "table or abstract named in source) or 'illustrative' (chosen for",
+      "this package, not from a published source). School attainment",
+      "values are for US schools and not adjusted for prior attainment.",
+      "Compute ICCs from baseline data wherever feasible."
     ),
     paste(
       "Magenta Book canonical evaluation question taxonomy with methods",

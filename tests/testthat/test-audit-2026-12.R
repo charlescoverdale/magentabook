@@ -182,6 +182,26 @@ test_that("mb_its() copes with time in seconds", {
   expect_equal(unname(d$se), unname(se))
 })
 
+test_that("bundled ICCs are the published ones, or say they are not", {
+  tbl <- mb_icc_reference()
+  icc <- function(outcome) {
+    unlist(tbl[tbl$outcome == outcome, c("icc_low", "icc_central", "icc_high")], use.names = FALSE)
+  }
+  # Hedges and Hedberg (2007), Table 2: reading, unconditional, grades K to 6 and 7 to 12
+  k6  <- c(0.233, 0.239, 0.204, 0.271, 0.242, 0.263, 0.260)
+  g12 <- c(0.174, 0.197, 0.250, 0.183, 0.174)
+  expect_equal(icc("attainment_primary"),   c(min(k6), mean(k6), max(k6)),    tolerance = 3e-3)
+  expect_equal(icc("attainment_secondary"), c(min(g12), mean(g12), max(g12)), tolerance = 3e-3)
+  # Adams et al. (2004), abstract: median 0.010, interquartile range 0 to 0.032
+  expect_equal(icc("clinical_outcome"), c(0, 0.010, 0.032))
+
+  quoted <- tbl$outcome %in% c("attainment_primary", "attainment_secondary", "clinical_outcome")
+  expect_true(all(tbl$value_source[quoted] == "table_quote"))
+  expect_true(all(tbl$value_source[!quoted] == "illustrative"))
+  expect_true(all(grepl("not taken from a published source", tbl$source[!quoted])))
+  expect_true(all(grepl("[Nn]ot adjusted for prior attainment", tbl$notes[1:2])))
+})
+
 test_that("mb_icer() gives no ratio when one option dominates", {
   expect_equal(mb_icer(500, 50, 400, 40)$icer, 10)       # saves 100, loses 10
   expect_true(is.na(mb_icer(400, 50, 500, 40)$icer))     # A dominates

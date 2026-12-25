@@ -76,7 +76,7 @@ mb_balance_table(treated, ..., data = NULL, threshold = 0.1)
 
 **Returns**
 
-An `mb_balance_table` data frame with columns `covariate`, `mean_treated`, `mean_control`, `sd_treated`, `sd_control`, `n_treated`, `n_control`, `smd`, `p_value`, `imbalanced`. Numeric and binary covariates use the pooled-SD SMD and a Welch two-sample t-test. Factor covariates are decomposed into one row per non-reference level using the level-indicator and a chi-squared test on the original factor.
+An `mb_balance_table` data frame with columns `covariate`, `mean_treated`, `mean_control`, `sd_treated`, `sd_control`, `n_treated`, `n_control`, `smd`, `p_value`, `imbalanced`. Numeric and binary covariates use the pooled-SD SMD and a Welch two-sample t-test. Factor covariates are decomposed into one row per non-reference level using the level-indicator and a chi-squared test on the original factor. Unused levels are left out. A covariate that never varies within either arm but differs between them has an infinite `smd` and is flagged. `imbalanced` is `NA` when an arm has fewer than two values, because no SMD can be computed.
 
 **Example**
 
@@ -244,7 +244,7 @@ mb_confidence(
 
 **Arguments**
 
-- `rating`: Character scalar. One of `"high"`, `"medium"`, `"low"`.
+- `rating`: Character scalar. One of `"high"`, `"medium"`, `"low"`. Must be given; there is no default.
 - `question`: Character scalar. The evaluation question this rating refers to.
 - `evidence_strength`: Character scalar. Plain-English description of the volume and quality of underlying studies.
 - `methodological_quality`: Character scalar. Plain-English description of design rigour and identifying assumptions.
@@ -330,7 +330,7 @@ mb_contribution_claim(
 - `claim`: Character scalar. The contribution claim being tested.
 - `evidence_for`: Character vector. Evidence supporting the claim.
 - `evidence_against`: Character vector. Evidence against the claim. Default `character(0)`.
-- `strength`: Character scalar. One of `"weak"`, `"moderate"`, `"strong"`. Reflects the analyst's overall judgement after weighing evidence for and against.
+- `strength`: Character scalar. One of `"weak"` (the default), `"moderate"`, `"strong"`. Reflects the analyst's overall judgement after weighing evidence for and against.
 
 **Returns**
 
@@ -369,7 +369,7 @@ mb_counterfactual(
 **Arguments**
 
 - `definition`: Character scalar describing the counterfactual: what would have happened in the absence of the policy.
-- `source`: Character scalar. Mechanism by which the counterfactual is constructed. One of `"rct"`, `"quasi-experimental"`, `"theory-based"`, `"comparator"`, `"historical"`.
+- `source`: Character scalar. Mechanism by which the counterfactual is constructed. One of `"rct"`, `"quasi-experimental"`, `"theory-based"`, `"comparator"`, `"historical"`. Must be given; there is no default.
 - `credibility`: Character scalar. Plain-English assessment of how credible the counterfactual is.
 
 **Returns**
@@ -459,13 +459,13 @@ mb_did_2x2(y, treated, post, cluster = NULL, alpha = 0.05, quiet = FALSE)
 - `y`: Numeric vector of outcomes.
 - `treated`: Logical or 0/1 numeric vector. `TRUE` / `1` if the unit is in the treated group, regardless of period.
 - `post`: Logical or 0/1 numeric vector. `TRUE` / `1` if the observation is in the post-treatment period.
-- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction). If `NULL`, conventional OLS SEs are returned.
+- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction). No missing values. If `NULL`, conventional OLS SEs are returned.
 - `alpha`: Numeric in (0, 1). Significance level for the confidence interval. Default `0.05`.
 - `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a canonical 2x2 DiD and points to specialist tooling for staggered adoption or heterogeneous treatment effects. Set to `TRUE` to suppress.
 
 **Returns**
 
-An `mb_did` object: a list with `estimate`, `se`, `t_stat`, `p_value`, `ci_low`, `ci_high`, group means, `cluster_robust`, `n`, `quiet`, and `vintage`.
+An `mb_did` object: a list with `estimate`, `se`, `t_stat`, `p_value`, `ci_low`, `ci_high`, group means, `cluster_robust`, `alpha`, `n`, `quiet`, and `vintage`.
 
 **Example**
 
@@ -608,7 +608,7 @@ mb_event_study(
 - `leads`: Integer >= 0. Number of pre-treatment periods to include. Default `3`.
 - `lags`: Integer >= 0. Number of post-treatment periods. Default `3`.
 - `endpoints`: How to treat treated observations whose event time falls outside the [-leads, lags] window. `"bin"` (default) pools them into the endpoint dummies, so the `-leads` coefficient covers every event time at or before `-leads` and the `lags` coefficient every event time at or after `lags` (Schmidheiny and Siegloch 2023). `"drop"` removes those observations instead. Either way, the reference category is `event_time = -1` alone. With `leads` of 0 or 1 there are no lead dummies, so all pre-treatment periods form the reference category.
-- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass `unit` to cluster at the unit level. If `NULL` (default), conventional OLS SEs are returned.
+- `cluster`: Optional vector identifying clusters for cluster-robust standard errors (CR1 with finite-sample correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass `unit` to cluster at the unit level. No missing values. If `NULL` (default), conventional OLS SEs are returned.
 - `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a fixed-treatment- time event study and points to fixest (`sunab()`) or did for staggered adoption. Set to `TRUE` to suppress.
 
 **Returns**
@@ -671,8 +671,8 @@ Computes the ICER comparing option B to option A, with explicit handling of the 
 
 - A dominates B (B costs more, delivers less): no ICER.
 - B dominates A (B costs less, delivers more): no ICER; B is the obvious choice.
-- B more costly, more effective: standard ICER positive.
-- B less costly, less effective: ICER negative — B saves money at the expense of effect.
+- B more costly, more effective: ICER positive, the cost of each unit of outcome gained.
+- B less costly, less effective: ICER also positive, but it is the saving for each unit of outcome given up, so a higher ICER favours B.
 
 **Usage**
 
@@ -746,7 +746,7 @@ mb_its(y, time, intervention_time, lag = 0L, quiet = FALSE)
 - `y`: Numeric vector of outcomes ordered by `time`.
 - `time`: Numeric vector of time indices, same length as `y`.
 - `intervention_time`: Numeric scalar. The first time point considered post-intervention.
-- `lag`: Integer >= 0. Number of pre-intervention observations to drop near the intervention (transition period). Default `0`.
+- `lag`: Integer >= 0. Number of pre-intervention observations to drop near the intervention (transition period). Counted in observations, not in units of `time`: the last `lag` rows before the intervention, in time order. Default `0`.
 - `quiet`: Logical. If `FALSE` (default), the print method appends a one-line reminder that this is a single-group segmented regression and points to specialist tooling for autocorrelation correction. Set to `TRUE` to suppress.
 
 **Returns**
@@ -832,7 +832,7 @@ mb_mde(
 - `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
 - `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
 - `type`: Character. `"mean"` (default) or `"proportion"`.
-- `baseline`: Optional numeric in (0, 1). For `type = "proportion"`, the baseline proportion `p1` against which the MDE is calculated. The MDE is then returned in absolute proportion-point units.
+- `baseline`: Optional numeric in (0, 1). For `type = "proportion"`, the baseline proportion `p1` against which the MDE is calculated. The MDE is then returned in absolute proportion-point units, as an increase from the baseline. Supplying it with `type = "mean"` is an error.
 
 **Returns**
 
@@ -876,7 +876,7 @@ mb_power(
 - `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
 - `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
 - `type`: Character. `"mean"` (default) or `"proportion"`.
-- `p1, p2`: Optional numeric in (0, 1). If both supplied (and `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`.
+- `p1, p2`: Optional numeric in (0, 1). If both supplied (with `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`. Supplying either with `type = "mean"` is an error.
 
 **Returns**
 
@@ -905,9 +905,9 @@ mb_qaly(utility, persons = 1, years = 1, discount_rate = NULL)
 
 **Arguments**
 
-- `utility`: Numeric scalar or vector in [0, 1]. Utility weight per year. Length 1 or `years`.
+- `utility`: Numeric scalar or vector in [0, 1]. Utility weight per year. Length 1 or `years` (rounded up if `years` is not whole).
 - `persons`: Numeric scalar. Number of persons. Default `1`.
-- `years`: Numeric scalar. Number of years. Default `1`.
+- `years`: Numeric scalar. Number of years. Default `1`. A part-year counts as that fraction of the final year.
 - `discount_rate`: Optional numeric in [0, 1). Annual discount rate. If supplied, returns the discounted QALY total. Default `NULL` (undiscounted).
 
 **Returns**
@@ -988,7 +988,7 @@ mb_sample_size(
 - `alpha`: Numeric in (0, 1). Significance level. Default `0.05`.
 - `sides`: Integer. `2` (two-sided, default) or `1` (one-sided).
 - `type`: Character. `"mean"` (default) or `"proportion"`.
-- `p1, p2`: Optional numeric in (0, 1). If both supplied (and `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`.
+- `p1, p2`: Optional numeric in (0, 1). If both supplied (with `type = "proportion"`), the function computes Cohen's `h` and ignores `effect_size`. Supplying either with `type = "mean"` is an error.
 
 **Returns**
 
@@ -1090,7 +1090,7 @@ An `mb_sms_rating` object: a list capturing the level, study, design, notes, the
 
 ```r
 mb_sms_rate(
-  level  = 5,
+  level  = 4,
   study  = "Card & Krueger (1994) NJ minimum wage",
   design = "Difference-in-differences with PA comparison",
   notes  = "Large N, but contested measurement"
@@ -1151,14 +1151,19 @@ mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
 
 **Arguments**
 
-- `steps`: Integer. Number of measurement periods (also called `T`). Includes the baseline.
-- `clusters_per_step`: Numeric. Number of clusters that crossover at each step.
+- `steps`: Integer, 3 or more. Number of measurement periods (also called `T`). Includes the baseline, so clusters cross over at `T - 1` steps.
+- `clusters_per_step`: Numeric. Number of clusters that crossover at each step. The trial has `T - 1` times this many clusters.
 - `individuals_per_cluster`: Numeric. Individuals measured per cluster per period.
 - `icc`: Numeric in [0, 1]. Intra-class correlation coefficient.
 
 **Returns**
 
-A list with elements `deff_cluster` (the within-period cluster design effect), `correction_factor` (the stepped-wedge correction relative to a parallel cluster RCT), `deff_sw` (the product), and `n_total` (total observations across the trial).
+A list with elements:
+
+- `deff_cluster`: the design effect of a parallel cluster trial that measures each cluster in all `T` periods, relative to an individually-randomised trial.
+- `correction_factor`: the variance of the stepped-wedge trial relative to that parallel cluster trial.
+- `deff_sw`: the stepped-wedge design effect, the product of the two.
+- `n_total`: total observations across the trial, `(T - 1) * clusters_per_step * T * individuals_per_cluster`.
 
 **Example**
 
@@ -1231,7 +1236,7 @@ toc
 
 **Export an evaluation report to Excel**
 
-Writes a multi-sheet workbook with one sheet per component: summary, theory of change, plan, SMS ratings, confidence ratings, cost-effectiveness, provenance.
+Writes a multi-sheet workbook with one sheet per component: summary, theory of change, plan (the questions, then the scope, methods, timing, governance and budget on a second sheet), SMS ratings, confidence ratings, cost-effectiveness, provenance.
 
 **Usage**
 
@@ -1280,7 +1285,7 @@ mb_to_latex(report, caption = NULL, label = NULL)
 **Arguments**
 
 - `report`: An `mb_report` object.
-- `caption`: Optional table caption.
+- `caption`: Optional table caption. Written as given, so escape characters that are special in LaTeX, such as `&` and %.
 - `label`: Optional LaTeX label for cross-referencing.
 
 **Returns**
@@ -1305,7 +1310,7 @@ cat(mb_to_latex(rep))
 
 **Export an evaluation report to Word**
 
-Writes a one- to two-page Word document summarising an `mb_report`: name, theory of change, evaluation plan, SMS ratings, confidence ratings, and cost-effectiveness.
+Writes a one- to two-page Word document summarising an `mb_report`: name, theory of change (with any assumptions and external factors), evaluation plan, SMS ratings, confidence ratings, and cost-effectiveness.
 
 **Usage**
 

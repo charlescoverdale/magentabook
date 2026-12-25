@@ -136,7 +136,7 @@ mb_data_versions()
 |---|---|---|
 | Maryland SMS rubric | Sherman et al. (1997); not named in Magenta Book (2026) but widely used across UK What Works Centres (EEF, College of Policing, Justice Data Lab) | 1-5 rubric: design examples, causal inference, typical uses |
 | Confidence rubric | Synthesis across What Works Centre traditions | 3-level rubric: evidence strength, methodological quality, generalisability |
-| ICC reference values | Hedges & Hedberg (2007); Adams et al. (2004); Campbell et al. (2000); EEF / DfE / DWP / MHCLG / MoJ | Reference low / central / high ICCs across UK policy domains |
+| ICC reference values | Hedges & Hedberg (2007) for school attainment; Adams et al. (2004) for GP practices; the rest are illustrative | Low / central / high ICCs for planning, not adjusted for prior attainment |
 | Question taxonomy | Magenta Book (2026, Chapter 1.8 and Chapter 2) | 19 canonical evaluation questions tagged by type and method |
 
 All datasets are refreshed via the scripts in `data-raw/`. Vintages are visible via `mb_data_versions()`.
@@ -150,7 +150,7 @@ Decision-grade use depends on knowing what is a direct quotation and what is a r
 |---|---|---|---|
 | **Maryland SMS levels 1-5** | Verbatim numeric scale | The five-level structure is direct from Sherman et al. (1997) | Word labels (Weakest / Weak / Moderate / Strong / Strongest) follow What Works UK / EEF convention. The design-examples and typical-use columns are practitioner-oriented synthesis. |
 | **Magenta Book confidence rubric** | Synthesis | The three-level high / medium / low structure aligns with the value-for-money framing of the Magenta Book (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3) | The full rubric is *not* a direct quotation from the Magenta Book. It is synthesised from EEF (5 padlocks), Early Intervention Foundation (Foundation Standards), College of Policing (1-5 scale), and Justice Data Lab (red / amber / green) confidence traditions. |
-| **ICC reference values** | Mixed | Each row carries a `value_source` flag: `"table_quote"` for direct extraction with table number, `"central_estimate"` for researcher synthesis within the published range. | Every row is currently `central_estimate`. Future versions will upgrade individual rows to `table_quote` as exact citations are added. Always compute domain-specific ICCs from baseline data before relying on these in a published power calculation. |
+| **ICC reference values** | Mixed | The rows flagged `"table_quote"` in `value_source`: school attainment (Hedges & Hedberg 2007, Table 2, US schools, not adjusted for prior attainment) and GP practice outcomes (Adams et al. 2004) | The other 11 rows, flagged `"illustrative"`, are planning values chosen for this package and not taken from a published source. Compute ICCs from baseline data before relying on either in a published power calculation. |
 | **Question taxonomy** | Verbatim structure | The four types (process, impact, economic, value-for-money) and their canonical questions are from Magenta Book (2026, Chapter 1.8 and Chapter 2) | Sub-types (e.g. "attribution", "fidelity") are conventional categories used across HMG evaluation practice. |
 
 Practitioner rule: use the *structure* of the bundled rubrics with confidence; substitute your project-specific *content* (rubric values, ICC estimates) where decision-grade reporting requires it.

@@ -427,40 +427,42 @@ mb_stepped_wedge <- function(steps,
 #'   `value_source`, `source`, `notes`.
 #'
 #' @details
-#' Values are *reference* ICCs for planning purposes only.
-#' Wherever feasible, evaluators should compute domain-specific
-#' ICCs from baseline data before finalising sample size
-#' calculations.
+#' Values are for planning only. Compute ICCs from baseline data
+#' wherever you can before finalising a sample size.
 #'
-#' Each row carries a `value_source` flag:
-#' - `"table_quote"`: direct extraction of a specific row or value
-#'   from a published table (cited table number in the `source`
-#'   field).
-#' - `"central_estimate"`: researcher synthesis of a plausible
-#'   central value within the published range, used as a
-#'   practitioner default in the absence of domain-specific
-#'   baseline data.
+#' The `value_source` column says where each row comes from:
+#' - `"table_quote"`: taken from the published table or abstract named
+#'   in `source`. The two school attainment rows use the lowest, mean
+#'   and highest of the grade-level ICCs in the table. The GP practice
+#'   clinical row uses the lower quartile, median and upper quartile.
+#' - `"illustrative"`: a plausible planning value chosen for this
+#'   package. It is not taken from a published source, so replace it
+#'   with an estimate of your own.
 #'
-#' At v0.1.0 every bundled row is `central_estimate`. Future
-#' versions will upgrade individual rows to `table_quote` as exact
-#' table-level citations are added. Treat the bundled values as a
-#' planning prior; verify against your own baseline ICC before
-#' relying on them in a published power calculation.
+#' The school attainment values are for US schools and are not adjusted
+#' for prior attainment. Adjusting for a pretest usually lowers the
+#' ICC: in the same table it falls from between 0.20 and 0.27 to between
+#' 0.07 and 0.17 for kindergarten to grade 6.
 #'
 #' @references
-#' Hedges, L. V., Hedberg, E. C. (2007). Educational Evaluation
-#' and Policy Analysis 29(1).
-#' <doi:10.3102/0162373707299706>.
+#' Hedges, L. V., Hedberg, E. C. (2007). Intraclass Correlation
+#' Values for Planning Group-Randomized Trials in Education.
+#' Educational Evaluation and Policy Analysis 29(1).
+#' <doi:10.3102/0162373707299706>. Table 2 was read in the working
+#' paper version (Institute for Policy Research, Northwestern
+#' University, WP-06-12).
 #'
 #' Adams, G., Gulliford, M. C., Ukoumunne, O. C., Eldridge, S.,
 #' Chinn, S., Campbell, M. J. (2004). Patterns of intra-cluster
-#' correlation from primary care research. Statistics in
-#' Medicine 23. <doi:10.1002/sim.1764>.
+#' correlation from primary care research to inform study design and
+#' analysis. Journal of Clinical Epidemiology 57(8).
+#' <doi:10.1016/j.jclinepi.2003.12.013>.
 #'
-#' Campbell, M. K., Mollison, J., Grimshaw, J. M. (2000). Cluster
+#' Campbell, M. K., Mollison, J., Grimshaw, J. M. (2001). Cluster
 #' trials in implementation research: estimation of intracluster
-#' correlation coefficients and sample size. BMJ 321.
-#' <doi:10.1136/bmj.321.7263.778>.
+#' correlation coefficients and sample size. Statistics in Medicine
+#' 20(3).
+#' \doi{10.1002/1097-0258(20010215)20:3<391::AID-SIM800>3.0.CO;2-Z}.
 #'
 #' @family power
 #' @seealso [mb_cluster_design()], [mb_stepped_wedge()].
