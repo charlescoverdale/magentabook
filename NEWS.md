@@ -104,6 +104,11 @@ in the stepped-wedge function: recheck any sample size taken from it.
   Level 4, as the bundled rubric does, not Level 5. The help page no
   longer says that the Magenta Book adopts the Maryland scale.
 
+* The cost-effectiveness vignette follows the October 2026 Green Book: 3
+  percent for costs and health, with the value of health raised by 2
+  percent a year. Its `greenbook` code now runs, and it uses NICE's
+  current range of GBP 25,000 to GBP 35,000.
+
 ## Earlier changes
 
 * `mb_balance_table()` now works with `data =`. Passing the treatment
