@@ -30,7 +30,10 @@ An \code{mb_balance_table} data frame with columns
 pooled-SD SMD and a Welch two-sample t-test. Factor covariates
 are decomposed into one row per non-reference level using the
 level-indicator and a chi-squared test on the original
-factor.
+factor. Unused levels are left out. A covariate that never varies
+within either arm but differs between them has an infinite \code{smd}
+and is flagged. \code{imbalanced} is \code{NA} when an arm has fewer than two
+values, because no SMD can be computed.
 }
 \description{
 Computes a Magenta Book-standard balance check for pre-treatment

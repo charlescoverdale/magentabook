@@ -6,7 +6,7 @@
 #' free-text rationale.
 #'
 #' @param rating Character scalar. One of `"high"`, `"medium"`,
-#'   `"low"`.
+#'   `"low"`. Must be given; there is no default.
 #' @param question Character scalar. The evaluation question this
 #'   rating refers to.
 #' @param evidence_strength Character scalar. Plain-English
@@ -66,6 +66,10 @@ mb_confidence <- function(rating = c("high", "medium", "low"),
                           methodological_quality,
                           generalisability,
                           rationale) {
+  # Without this, match.arg() would record the first choice, "high".
+  if (missing(rating)) {
+    cli::cli_abort("{.arg rating} is missing. Use one of {.val {c('high', 'medium', 'low')}}.")
+  }
   rating <- match.arg(rating)
   validate_character(question,               arg = "question")
   validate_scalar(question,                  arg = "question")

@@ -15,7 +15,7 @@ mb_confidence(
 }
 \arguments{
 \item{rating}{Character scalar. One of \code{"high"}, \code{"medium"},
-\code{"low"}.}
+\code{"low"}. Must be given; there is no default.}
 
 \item{question}{Character scalar. The evaluation question this
 rating refers to.}

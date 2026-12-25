@@ -17,7 +17,8 @@ observation is in the post-treatment period.}
 
 \item{cluster}{Optional vector identifying clusters for
 cluster-robust standard errors (CR1 with finite-sample
-correction). If \code{NULL}, conventional OLS SEs are returned.}
+correction). No missing values. If \code{NULL}, conventional OLS SEs
+are returned.}
 
 \item{alpha}{Numeric in \verb{(0, 1)}. Significance level for the
 confidence interval. Default \code{0.05}.}
@@ -30,7 +31,7 @@ heterogeneous treatment effects. Set to \code{TRUE} to suppress.}
 \value{
 An \code{mb_did} object: a list with \code{estimate}, \code{se},
 \code{t_stat}, \code{p_value}, \code{ci_low}, \code{ci_high}, group means,
-\code{cluster_robust}, \code{n}, \code{quiet}, and \code{vintage}.
+\code{cluster_robust}, \code{alpha}, \code{n}, \code{quiet}, and \code{vintage}.
 }
 \description{
 Returns the simple two-period, two-group DiD estimate of an
@@ -63,8 +64,8 @@ mb_did_2x2(y, treated, post)
 \references{
 Card, D., Krueger, A. B. (1994). Minimum Wages and Employment:
 A Case Study of the Fast-Food Industry in New Jersey and
-Pennsylvania. American Economic Review 84(4).
-\url{doi:10.1257/aer.84.4.772}.
+Pennsylvania. American Economic Review 84(4), 772-793. Working
+paper: \url{doi:10.3386/w4509}.
 
 Cameron, A. C., Miller, D. L. (2015). A Practitioner's Guide to
 Cluster-Robust Inference. Journal of Human Resources 50(2).

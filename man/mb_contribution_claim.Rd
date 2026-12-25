@@ -21,8 +21,8 @@ claim.}
 \item{evidence_against}{Character vector. Evidence against the
 claim. Default \code{character(0)}.}
 
-\item{strength}{Character scalar. One of \code{"weak"}, \code{"moderate"},
-\code{"strong"}. Reflects the analyst's overall judgement after
+\item{strength}{Character scalar. One of \code{"weak"} (the default),
+\code{"moderate"}, \code{"strong"}. Reflects the analyst's overall judgement after
 weighing evidence for and against.}
 }
 \value{

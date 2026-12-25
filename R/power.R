@@ -17,9 +17,10 @@
 #'   `0.05`.
 #' @param sides Integer. `2` (two-sided, default) or `1` (one-sided).
 #' @param type Character. `"mean"` (default) or `"proportion"`.
-#' @param p1,p2 Optional numeric in `(0, 1)`. If both supplied (and
+#' @param p1,p2 Optional numeric in `(0, 1)`. If both supplied (with
 #'   `type = "proportion"`), the function computes Cohen's `h` and
-#'   ignores `effect_size`.
+#'   ignores `effect_size`. Supplying either with `type = "mean"` is
+#'   an error.
 #'
 #' @return Numeric scalar in `(0, 1)`: the power.
 #'
@@ -74,6 +75,8 @@ mb_power <- function(n_per_group,
   validate_scalar(n_per_group,  arg = "n_per_group")
   validate_proportion(alpha,    arg = "alpha", strict = TRUE)
   if (!sides %in% c(1L, 2L)) cli::cli_abort("{.arg sides} must be 1 or 2.")
+  validate_sd(sd)
+  check_proportion_args(type, p1 = p1, p2 = p2)
 
   if (type == "proportion" && !is.null(p1) && !is.null(p2)) {
     validate_proportion(p1, arg = "p1", strict = TRUE)
@@ -108,13 +111,19 @@ mb_power <- function(n_per_group,
 #' @param baseline Optional numeric in `(0, 1)`. For
 #'   `type = "proportion"`, the baseline proportion `p1` against
 #'   which the MDE is calculated. The MDE is then returned in
-#'   absolute proportion-point units.
+#'   absolute proportion-point units, as an increase from the
+#'   baseline. Supplying it with `type = "mean"` is an error.
 #'
 #' @return Numeric scalar. The minimum detectable effect in the
 #'   units implied by `type`: standard deviation units (`type =
 #'   "mean"`, with `sd = 1`) or absolute proportion-point difference
 #'   (`type = "proportion"` with `baseline` supplied), or Cohen's `h`
 #'   (`type = "proportion"` without `baseline`).
+#'
+#' @details
+#' With a high baseline and a small sample, even an increase to 100
+#' percent can fall short of the target power. No detectable increase
+#' then exists and the function stops.
 #'
 #' @family power
 #' @seealso [mb_power()], [mb_sample_size()].
@@ -136,6 +145,8 @@ mb_mde <- function(n_per_group,
   validate_proportion(power, arg = "power", strict = TRUE)
   validate_proportion(alpha, arg = "alpha", strict = TRUE)
   if (!sides %in% c(1L, 2L)) cli::cli_abort("{.arg sides} must be 1 or 2.")
+  validate_sd(sd)
+  check_proportion_args(type, baseline = baseline)
 
   z_crit <- stats::qnorm(1 - alpha / sides)
   z_pow  <- stats::qnorm(power)
@@ -149,8 +160,16 @@ mb_mde <- function(n_per_group,
   if (is.null(baseline)) return(d)
   validate_proportion(baseline, arg = "baseline", strict = TRUE)
   # Solve h = 2*asin(sqrt(p2)) - 2*asin(sqrt(p1)) for p2.
-  p2 <- sin((d + 2 * asin(sqrt(baseline))) / 2)^2
-  p2 - baseline
+  angle <- d + 2 * asin(sqrt(baseline))
+  # An angle of pi is a proportion of 1; past it, sin()^2 comes back down.
+  if (angle > pi) {
+    cli::cli_abort(c(
+      "No increase from a {.arg baseline} of {baseline} is detectable with {n_per_group} per group at {.arg power} {power}.",
+      "i" = "Even an increase to 100 percent falls short. Use a larger sample.",
+      "i" = "For the smallest detectable decrease, use {.code baseline = {1 - baseline}}."
+    ))
+  }
+  sin(angle / 2)^2 - baseline
 }
 
 #' Required sample size for a target power
@@ -182,6 +201,8 @@ mb_sample_size <- function(effect_size = NULL,
   validate_proportion(power, arg = "power", strict = TRUE)
   validate_proportion(alpha, arg = "alpha", strict = TRUE)
   if (!sides %in% c(1L, 2L)) cli::cli_abort("{.arg sides} must be 1 or 2.")
+  validate_sd(sd)
+  check_proportion_args(type, p1 = p1, p2 = p2)
 
   if (type == "proportion" && !is.null(p1) && !is.null(p2)) {
     validate_proportion(p1, arg = "p1", strict = TRUE)
@@ -272,52 +293,55 @@ mb_cluster_design <- function(individuals_per_cluster, icc, n_clusters = NULL) {
 #' randomised trial relative to an individually-randomised parallel
 #' design with the same total observations.
 #'
-#' @param steps Integer. Number of measurement periods (also called
-#'   `T`). Includes the baseline.
+#' @param steps Integer, 3 or more. Number of measurement periods (also
+#'   called `T`). Includes the baseline, so clusters cross over at
+#'   `T - 1` steps.
 #' @param clusters_per_step Numeric. Number of clusters that
-#'   crossover at each step.
+#'   crossover at each step. The trial has `T - 1` times this many
+#'   clusters.
 #' @param individuals_per_cluster Numeric. Individuals measured per
 #'   cluster per period.
 #' @param icc Numeric in `[0, 1]`. Intra-class correlation
 #'   coefficient.
 #'
-#' @return A list with elements `deff_cluster` (the within-period
-#'   cluster design effect), `correction_factor` (the stepped-wedge
-#'   correction relative to a parallel cluster RCT), `deff_sw` (the
-#'   product), and `n_total` (total observations across the trial).
+#' @return A list with elements:
+#' - `deff_cluster`: the design effect of a parallel cluster trial that
+#'   measures each cluster in all `T` periods, relative to an
+#'   individually-randomised trial.
+#' - `correction_factor`: the variance of the stepped-wedge trial
+#'   relative to that parallel cluster trial.
+#' - `deff_sw`: the stepped-wedge design effect, the product of the two.
+#' - `n_total`: total observations across the trial,
+#'   `(T - 1) * clusters_per_step * T * individuals_per_cluster`.
 #'
 #' @details
-#' Implements the closed-form approximation from Hemming et al.
-#' (2015) BMJ Box 2:
+#' All comparisons hold the total number of observations fixed. Write
+#' \eqn{m} for the individuals per cluster per period, \eqn{\rho} for
+#' the ICC and \eqn{k = T - 1} for the number of steps.
 #'
-#' Within-cluster design effect (cluster RCT vs individual RCT
-#' with same total observations):
+#' A parallel cluster trial has \eqn{mT} observations per cluster:
 #' \deqn{\text{DEFF}_c = 1 + (mT - 1)\rho}
 #'
-#' Stepped-wedge correction relative to a parallel cluster RCT:
-#' \deqn{\text{CF} = \frac{3(1-\rho)}{2T(1 - 1/T^2)}}
+#' The stepped-wedge correction is
+#' \deqn{\text{CF} = \frac{k + 1}{1 + \rho(km/2 + m - 1)} \cdot \frac{3(1-\rho)}{2(k - 1/k)}}
 #'
-#' Combined: `DEFF_sw = DEFF_c * CF`. This is a multiplier on the
-#' variance of the treatment effect compared with an
-#' individually-randomised design with the same total observations.
+#' and `DEFF_sw = DEFF_c * CF`. This is the closed form of Woertman et
+#' al. (2013), who state it per period; the factor \eqn{k + 1} converts
+#' it to observations over the whole trial. It equals the variance from
+#' Hussey and Hughes (2007) exactly, not approximately.
 #'
-#' Approximation note: this is the closed-form approximation. The
-#' exact Hussey-Hughes (2007) variance, which `swCRTdesign::swPwr`
-#' computes from the design matrix, can differ by 20-40 percent for
-#' typical UK evaluation designs. magentabook ships a
-#' cross-validation test (`tests/testthat/test-swcrt-equivalence.R`)
-#' that documents the magnitude of this approximation gap on a
-#' grid of designs. For production sample-size work, especially
-#' where rho is high or the number of steps is small, prefer
-#' `swCRTdesign::swPwr` or `clusterPower::cps.sw.binary` over this
-#' function. Use `mb_stepped_wedge` for quick comparative
-#' exploration; use the specialist packages for the number you
-#' commit to in a published evaluation plan.
+#' The model assumes a random intercept for each cluster, period
+#' effects common to all clusters, and an immediate and constant
+#' treatment effect. The design is balanced: equal cluster sizes, the
+#' same number of clusters crossing at each step, one measurement period
+#' before the first step and one after each step, and different
+#' individuals in each period. For other designs, such as closed
+#' cohorts or cluster correlations that decay over time, use a
+#' specialist package such as \pkg{swCRTdesign}.
 #'
-#' Both forms assume a balanced design: equal cluster size,
-#' equal-period intervals, complete data, no time-by-treatment
-#' interaction, and one outcome measurement per cluster-period.
-#' For non-standard designs use the specialist packages above.
+#' At least 3 periods are needed. With 2, every cluster crosses at the
+#' same time, so the treatment effect cannot be separated from the
+#' change between periods.
 #'
 #' @references
 #' Hussey, M. A., Hughes, J. P. (2007). Design and analysis of
@@ -328,7 +352,7 @@ mb_cluster_design <- function(individuals_per_cluster, icc, n_clusters = NULL) {
 #' Gerritsen, D. L., Teerenstra, S. (2013). Stepped wedge designs
 #' could reduce the required sample size in cluster randomized
 #' trials. Journal of Clinical Epidemiology 66(7).
-#' <doi:10.1016/j.jclinepi.2012.12.003>.
+#' <doi:10.1016/j.jclinepi.2013.01.009>.
 #'
 #' Hemming, K., Haines, T. P., Chilton, P. J., Girling, A. J.,
 #' Lilford, R. J. (2015). The stepped wedge cluster randomised
@@ -352,7 +376,12 @@ mb_stepped_wedge <- function(steps,
                              icc) {
   validate_numeric(steps, arg = "steps", require_positive = TRUE)
   validate_scalar(steps,  arg = "steps")
-  if (steps < 2) cli::cli_abort("{.arg steps} must be at least 2.")
+  if (steps < 3) {
+    cli::cli_abort(c(
+      "{.arg steps} must be at least 3.",
+      "i" = "With 2 periods every cluster crosses at once, so the treatment effect cannot be separated from time."
+    ))
+  }
   validate_numeric(clusters_per_step, arg = "clusters_per_step",
                    require_positive = TRUE)
   validate_scalar(clusters_per_step,  arg = "clusters_per_step")
@@ -364,13 +393,15 @@ mb_stepped_wedge <- function(steps,
   validate_scalar(icc,     arg = "icc")
 
   T_steps <- steps
+  k       <- T_steps - 1
   m       <- individuals_per_cluster
   rho     <- icc
 
   deff_cluster      <- 1 + (m * T_steps - 1) * rho
-  correction_factor <- 3 * (1 - rho) / (2 * T_steps * (1 - 1 / T_steps^2))
+  correction_factor <- (k + 1) / (1 + rho * (k * m / 2 + m - 1)) *
+    3 * (1 - rho) / (2 * (k - 1 / k))
   deff_sw           <- deff_cluster * correction_factor
-  n_total           <- T_steps * clusters_per_step * m
+  n_total           <- k * clusters_per_step * T_steps * m
 
   list(
     deff_cluster      = deff_cluster,

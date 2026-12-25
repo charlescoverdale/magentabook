@@ -33,9 +33,10 @@ in standard deviation units.}
 
 \item{type}{Character. \code{"mean"} (default) or \code{"proportion"}.}
 
-\item{p1, p2}{Optional numeric in \verb{(0, 1)}. If both supplied (and
+\item{p1, p2}{Optional numeric in \verb{(0, 1)}. If both supplied (with
 \code{type = "proportion"}), the function computes Cohen's \code{h} and
-ignores \code{effect_size}.}
+ignores \code{effect_size}. Supplying either with \code{type = "mean"} is
+an error.}
 }
 \value{
 Numeric scalar in \verb{(0, 1)}: the power.

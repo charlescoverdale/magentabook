@@ -9,7 +9,8 @@ mb_to_latex(report, caption = NULL, label = NULL)
 \arguments{
 \item{report}{An \code{mb_report} object.}
 
-\item{caption}{Optional table caption.}
+\item{caption}{Optional table caption. Written as given, so escape
+characters that are special in LaTeX, such as \code{&} and \verb{\%}.}
 
 \item{label}{Optional LaTeX label for cross-referencing.}
 }

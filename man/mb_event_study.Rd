@@ -52,8 +52,8 @@ periods form the reference category.}
 \item{cluster}{Optional vector identifying clusters for
 cluster-robust standard errors (CR1 with finite-sample
 correction \code{(G/(G-1)) * (N-1)/(N-K)}). Common choice: pass
-\code{unit} to cluster at the unit level. If \code{NULL} (default),
-conventional OLS SEs are returned.}
+\code{unit} to cluster at the unit level. No missing values. If \code{NULL}
+(default), conventional OLS SEs are returned.}
 
 \item{quiet}{Logical. If \code{FALSE} (default), the print method
 appends a one-line reminder that this is a fixed-treatment-

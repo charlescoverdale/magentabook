@@ -48,9 +48,11 @@ mb_cea <- function(cost, effect, label = NULL) {
 #' - **A dominates** B (B costs more, delivers less): no ICER.
 #' - **B dominates** A (B costs less, delivers more): no ICER; B is
 #'   the obvious choice.
-#' - **B more costly, more effective**: standard ICER positive.
-#' - **B less costly, less effective**: ICER negative — B saves
-#'   money at the expense of effect.
+#' - **B more costly, more effective**: ICER positive, the cost of each
+#'   unit of outcome gained.
+#' - **B less costly, less effective**: ICER also positive, but it is
+#'   the saving for each unit of outcome given up, so a higher ICER
+#'   favours B.
 #'
 #' @param cost_a,effect_a Numeric scalars. Cost and effect of
 #'   option A.
@@ -69,8 +71,9 @@ mb_cea <- function(cost, effect, label = NULL) {
 #' switching from A to B:
 #' \deqn{\text{ICER} = (C_B - C_A) / (E_B - E_A)}
 #'
-#' If `delta_effect` is zero, the ICER is reported as `Inf`
-#' (when costs differ) or `NaN` (when costs are equal).
+#' The ICER is `NA` when either option dominates. If `delta_effect` is
+#' zero, it is `Inf` or `-Inf` (when costs differ, with the sign of
+#' `delta_cost`) or `NaN` (when costs are equal).
 #'
 #' @references
 #' HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
@@ -100,11 +103,6 @@ mb_icer <- function(cost_a, effect_a, cost_b, effect_b,
 
   delta_cost   <- cost_b - cost_a
   delta_effect <- effect_b - effect_a
-  icer <- if (delta_effect == 0) {
-    if (delta_cost == 0) NaN else Inf * sign(delta_cost)
-  } else {
-    delta_cost / delta_effect
-  }
   dominance <- if (delta_cost <= 0 && delta_effect >= 0 &&
                    !(delta_cost == 0 && delta_effect == 0)) {
     "b_dominates"
@@ -117,6 +115,13 @@ mb_icer <- function(cost_a, effect_a, cost_b, effect_b,
     "b_less_costly_less_effective"
   } else {
     "no_difference"
+  }
+  icer <- if (delta_effect == 0) {
+    if (delta_cost == 0) NaN else Inf * sign(delta_cost)
+  } else if (dominance %in% c("a_dominates", "b_dominates")) {
+    NA_real_
+  } else {
+    delta_cost / delta_effect
   }
 
   out <- list(
@@ -233,9 +238,11 @@ mb_inb <- function(delta_cost, delta_effect, wtp) {
 #' annual discounting.
 #'
 #' @param utility Numeric scalar or vector in `[0, 1]`. Utility
-#'   weight per year. Length 1 or `years`.
+#'   weight per year. Length 1 or `years` (rounded up if `years` is not
+#'   whole).
 #' @param persons Numeric scalar. Number of persons. Default `1`.
-#' @param years Numeric scalar. Number of years. Default `1`.
+#' @param years Numeric scalar. Number of years. Default `1`. A
+#'   part-year counts as that fraction of the final year.
 #' @param discount_rate Optional numeric in `[0, 1)`. Annual
 #'   discount rate. If supplied, returns the discounted QALY total.
 #'   Default `NULL` (undiscounted).
@@ -248,6 +255,9 @@ mb_inb <- function(delta_cost, delta_effect, wtp) {
 #'
 #' With annual discount rate `r`:
 #' \deqn{\text{QALY} = \text{persons} \cdot \sum_{t=0}^{T-1} \frac{u_t}{(1+r)^t}}
+#'
+#' If `years` is not whole, the last year's utility is multiplied by the
+#' part of that year lived.
 #'
 #' Compatible with `greenbook::gb_qaly`: when `utility` is scalar and
 #' `discount_rate` is `NULL`, this returns `persons * utility * years`.
@@ -288,13 +298,16 @@ mb_qaly <- function(utility, persons = 1, years = 1, discount_rate = NULL) {
     }
     years <- length(utility)
   }
+  n <- length(utility)
+  # With 2.5 years, the third year counts for half.
+  if (years < n) utility[n] <- utility[n] * (years - n + 1)
   if (is.null(discount_rate)) {
     return(persons * sum(utility))
   }
   validate_proportion(discount_rate, arg = "discount_rate")
   validate_scalar(discount_rate,     arg = "discount_rate")
   if (discount_rate >= 1) cli::cli_abort("{.arg discount_rate} must be less than 1.")
-  weights <- 1 / (1 + discount_rate)^seq.int(0, length(utility) - 1L)
+  weights <- 1 / (1 + discount_rate)^seq.int(0, n - 1L)
   persons * sum(utility * weights)
 }
 

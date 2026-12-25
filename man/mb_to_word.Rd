@@ -16,8 +16,9 @@ Invisibly, the file path.
 }
 \description{
 Writes a one- to two-page Word document summarising an
-\code{mb_report}: name, theory of change, evaluation plan, SMS
-ratings, confidence ratings, and cost-effectiveness.
+\code{mb_report}: name, theory of change (with any assumptions and
+external factors), evaluation plan, SMS ratings, confidence ratings,
+and cost-effectiveness.
 }
 \details{
 Requires the \pkg{officer} and \pkg{flextable} packages (both in

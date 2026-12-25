@@ -8,11 +8,13 @@ mb_qaly(utility, persons = 1, years = 1, discount_rate = NULL)
 }
 \arguments{
 \item{utility}{Numeric scalar or vector in \verb{[0, 1]}. Utility
-weight per year. Length 1 or \code{years}.}
+weight per year. Length 1 or \code{years} (rounded up if \code{years} is not
+whole).}
 
 \item{persons}{Numeric scalar. Number of persons. Default \code{1}.}
 
-\item{years}{Numeric scalar. Number of years. Default \code{1}.}
+\item{years}{Numeric scalar. Number of years. Default \code{1}. A
+part-year counts as that fraction of the final year.}
 
 \item{discount_rate}{Optional numeric in \verb{[0, 1)}. Annual
 discount rate. If supplied, returns the discounted QALY total.
@@ -31,6 +33,9 @@ Without discounting:
 
 With annual discount rate \code{r}:
 \deqn{\text{QALY} = \text{persons} \cdot \sum_{t=0}^{T-1} \frac{u_t}{(1+r)^t}}
+
+If \code{years} is not whole, the last year's utility is multiplied by the
+part of that year lived.
 
 Compatible with \code{greenbook::gb_qaly}: when \code{utility} is scalar and
 \code{discount_rate} is \code{NULL}, this returns \code{persons * utility * years}.

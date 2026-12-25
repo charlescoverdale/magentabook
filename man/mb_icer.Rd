@@ -29,9 +29,11 @@ handling of the four dominance regions:
 \item \strong{A dominates} B (B costs more, delivers less): no ICER.
 \item \strong{B dominates} A (B costs less, delivers more): no ICER; B is
 the obvious choice.
-\item \strong{B more costly, more effective}: standard ICER positive.
-\item \strong{B less costly, less effective}: ICER negative — B saves
-money at the expense of effect.
+\item \strong{B more costly, more effective}: ICER positive, the cost of each
+unit of outcome gained.
+\item \strong{B less costly, less effective}: ICER also positive, but it is
+the saving for each unit of outcome given up, so a higher ICER
+favours B.
 }
 }
 \details{
@@ -39,8 +41,9 @@ The ICER is the cost per additional unit of outcome from
 switching from A to B:
 \deqn{\text{ICER} = (C_B - C_A) / (E_B - E_A)}
 
-If \code{delta_effect} is zero, the ICER is reported as \code{Inf}
-(when costs differ) or \code{NaN} (when costs are equal).
+The ICER is \code{NA} when either option dominates. If \code{delta_effect} is
+zero, it is \code{Inf} or \code{-Inf} (when costs differ, with the sign of
+\code{delta_cost}) or \code{NaN} (when costs are equal).
 }
 \examples{
 mb_icer(cost_a = 1e6, effect_a = 200, cost_b = 1.5e6, effect_b = 300,

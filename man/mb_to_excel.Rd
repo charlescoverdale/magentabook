@@ -16,8 +16,9 @@ Invisibly, the file path.
 }
 \description{
 Writes a multi-sheet workbook with one sheet per component:
-summary, theory of change, plan, SMS ratings, confidence
-ratings, cost-effectiveness, provenance.
+summary, theory of change, plan (the questions, then the scope,
+methods, timing, governance and budget on a second sheet), SMS
+ratings, confidence ratings, cost-effectiveness, provenance.
 }
 \details{
 Requires the \pkg{openxlsx} package (in Suggests).

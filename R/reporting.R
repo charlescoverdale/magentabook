@@ -63,11 +63,41 @@ mb_evaluation_report <- function(plan       = NULL,
   out
 }
 
+# The plan's fields other than the questions, one row per entry
+.plan_table <- function(plan) {
+  rows <- function(item, x) {
+    x <- unlist(x)
+    if (length(x) == 0L) return(NULL)
+    nm <- names(x) %||% rep("", length(x))
+    data.frame(item = item, detail = paste0(ifelse(nzchar(nm), paste0(nm, ": "), ""), x),
+               stringsAsFactors = FALSE)
+  }
+  budget <- if (!is.null(plan$budget)) {
+    paste("GBP", format(plan$budget, big.mark = ",", scientific = FALSE))
+  }
+  rbind(rows("Scope", plan$scope), rows("Methods", plan$methods),
+        rows("Timing", plan$timing), rows("Governance", plan$governance),
+        rows("Budget", budget))
+}
+
+# The logframe, followed by the parts of the theory of change it leaves out
+.toc_table <- function(toc) {
+  extra <- .drop_null(list(assumptions = toc$assumptions,
+                           "external factors" = toc$external_factors))
+  lf <- mb_logframe(toc)
+  data.frame(
+    level       = c(lf$level, names(extra)),
+    description = c(lf$description, vapply(extra, paste, character(1), collapse = "; ")),
+    row.names   = NULL, stringsAsFactors = FALSE
+  )
+}
+
 #' Export an evaluation report to Word
 #'
 #' Writes a one- to two-page Word document summarising an
-#' `mb_report`: name, theory of change, evaluation plan, SMS
-#' ratings, confidence ratings, and cost-effectiveness.
+#' `mb_report`: name, theory of change (with any assumptions and
+#' external factors), evaluation plan, SMS ratings, confidence ratings,
+#' and cost-effectiveness.
 #'
 #' @param report An `mb_report` object.
 #' @param file Output file path (must end in `.docx`).
@@ -117,13 +147,17 @@ mb_to_word <- function(report, file) {
 
   if (!is.null(report$toc)) {
     doc <- officer::body_add_par(doc, "Theory of change", style = "heading 2")
-    lf <- mb_logframe(report$toc)
-    doc <- flextable::body_add_flextable(doc, flextable::flextable(as.data.frame(lf)))
+    doc <- flextable::body_add_flextable(doc, flextable::flextable(.toc_table(report$toc)))
   }
   if (!is.null(report$plan)) {
     doc <- officer::body_add_par(doc, "Evaluation plan", style = "heading 2")
     doc <- officer::body_add_par(doc, paste("Scope:", report$plan$scope))
     doc <- flextable::body_add_flextable(doc, flextable::flextable(as.data.frame(report$plan$questions)))
+    # The scope is already the paragraph above.
+    details <- .plan_table(report$plan)
+    details <- details[details$item != "Scope", ]
+    doc <- officer::body_add_par(doc, "")
+    doc <- flextable::body_add_flextable(doc, flextable::flextable(details))
   }
   if (!is.null(report$sms)) {
     doc <- officer::body_add_par(doc, "Maryland SMS ratings", style = "heading 2")
@@ -166,8 +200,9 @@ mb_to_word <- function(report, file) {
 #' Export an evaluation report to Excel
 #'
 #' Writes a multi-sheet workbook with one sheet per component:
-#' summary, theory of change, plan, SMS ratings, confidence
-#' ratings, cost-effectiveness, provenance.
+#' summary, theory of change, plan (the questions, then the scope,
+#' methods, timing, governance and budget on a second sheet), SMS
+#' ratings, confidence ratings, cost-effectiveness, provenance.
 #'
 #' @inheritParams mb_to_word
 #' @param file Output file path (must end in `.xlsx`).
@@ -225,11 +260,13 @@ mb_to_excel <- function(report, file) {
 
   if (!is.null(report$toc)) {
     openxlsx::addWorksheet(wb, "Theory of change")
-    openxlsx::writeData(wb, "Theory of change", as.data.frame(mb_logframe(report$toc)))
+    openxlsx::writeData(wb, "Theory of change", .toc_table(report$toc))
   }
   if (!is.null(report$plan)) {
     openxlsx::addWorksheet(wb, "Plan")
     openxlsx::writeData(wb, "Plan", as.data.frame(report$plan$questions))
+    openxlsx::addWorksheet(wb, "Plan details")
+    openxlsx::writeData(wb, "Plan details", .plan_table(report$plan))
   }
   if (!is.null(report$sms)) {
     openxlsx::addWorksheet(wb, "SMS")
@@ -274,6 +311,18 @@ mb_to_excel <- function(report, file) {
   invisible(file)
 }
 
+# Escape in one pass, so that the braces added for a backslash are left alone
+.escape_latex <- function(x) {
+  special <- c("\\" = "\\textbackslash{}", "~" = "\\textasciitilde{}",
+               "^" = "\\textasciicircum{}")
+  chars <- strsplit(x, "")[[1]]
+  plain <- chars %in% c("&", "%", "$", "#", "_", "{", "}")
+  chars[plain] <- paste0("\\", chars[plain])
+  hit <- chars %in% names(special)
+  chars[hit] <- special[chars[hit]]
+  paste(chars, collapse = "")
+}
+
 #' Render an evaluation report as a LaTeX table
 #'
 #' Returns a single LaTeX `tabular` summarising the report.
@@ -281,7 +330,8 @@ mb_to_excel <- function(report, file) {
 #' insertion into a one-pager.
 #'
 #' @inheritParams mb_to_word
-#' @param caption Optional table caption.
+#' @param caption Optional table caption. Written as given, so escape
+#'   characters that are special in LaTeX, such as `&` and `%`.
 #' @param label Optional LaTeX label for cross-referencing.
 #'
 #' @return A character scalar containing a LaTeX `tabular`
@@ -304,7 +354,7 @@ mb_to_latex <- function(report, caption = NULL, label = NULL) {
     cli::cli_abort("{.arg report} must be an {.cls mb_report}.")
   }
   rows <- c(
-    sprintf("Name & %s \\\\", report$name %||% "n/a"),
+    sprintf("Name & %s \\\\", .escape_latex(report$name %||% "n/a")),
     sprintf("Vintage & magentabook %s \\\\", as.character(report$vintage)),
     sprintf("Has theory of change & %s \\\\", if (!is.null(report$toc)) "yes" else "no"),
     sprintf("Has plan & %s \\\\", if (!is.null(report$plan)) "yes" else "no"),

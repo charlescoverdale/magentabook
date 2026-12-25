@@ -20,8 +20,7 @@
 #' for crime-prevention research, is the foundation for evidence
 #' ratings used by the College of Policing What Works Centre,
 #' the Education Endowment Foundation, the Early Intervention
-#' Foundation, and others. The Magenta Book adopts SMS as its
-#' default for grading impact evidence.
+#' Foundation, and others.
 #'
 #' Level 1: cross-sectional or before-after with no comparison.
 #' Level 2: before-after with a non-equivalent comparison group.
@@ -60,7 +59,7 @@
 #' @export
 #' @examples
 #' mb_sms_rate(
-#'   level  = 5,
+#'   level  = 4,
 #'   study  = "Card & Krueger (1994) NJ minimum wage",
 #'   design = "Difference-in-differences with PA comparison",
 #'   notes  = "Large N, but contested measurement"

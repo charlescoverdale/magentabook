@@ -1,5 +1,98 @@
 # magentabook (development version)
 
+## Bug fixes
+
+These came from an audit of every exported function against independent
+calculations. The difference-in-differences, event-study, power and
+acceptability-curve calculations were correct. The most serious fault was
+in the stepped-wedge function: recheck any sample size taken from it.
+
+* `mb_stepped_wedge()` now returns the exact design effect for the Hussey
+  and Hughes (2007) model. The formula was wrong, not approximate.
+  **Results change**: with 5 periods, 20 people per cluster per period
+  and an ICC of 0.05, `deff_sw` was 1.77 and is now 2.86. Across common
+  designs the old figure ran from a third to two and a half times the
+  right one. `deff_cluster` is unchanged; `correction_factor` is new. At
+  least 3 periods are now needed, because with 2 the effect cannot be
+  separated from time.
+
+* `mb_stepped_wedge()` counts every cluster in `n_total`. **Results
+  change**: 5 periods with 4 clusters crossing at each of the 4 steps and
+  20 people gave 400 and now gives 1,600.
+
+* `mb_did_2x2()` and `mb_event_study()` no longer count unused levels of
+  a factor `cluster` as clusters. **Results change** after subsetting
+  data with a factor id: with 12 clusters left of 100, a standard error
+  of 0.315 is now 0.327.
+
+* `mb_did_2x2()` and `mb_event_study()` stop when `cluster` has missing
+  values. Those rows counted in the estimate but not in its standard
+  error, which was too small.
+
+* `print()` and `summary()` of a `mb_did_2x2()` result give the level of
+  the interval. They said 95% whatever `alpha` was. The result now
+  includes `alpha`.
+
+* `mb_balance_table()` flags a covariate that separates the two arms
+  completely, with an infinite `smd`. It reported such covariates as
+  balanced. `imbalanced` is `NA`, not `FALSE`, when an arm has fewer than
+  two values. Unused factor levels are left out, and a covariate that is
+  the same everywhere has an `smd` of 0, not `NA`.
+
+* `mb_mde()` stops when no increase from the baseline can be detected,
+  as with a baseline of 95% and 20 people per arm. It returned a small
+  effect that the study could not detect.
+
+* `mb_qaly()` counts a part-year as a part. **Results change** when
+  `years` is not whole and a discount rate or a vector of utilities is
+  given: a utility of 0.8 for 2.5 years at 3.5% gave 2.32 and now gives
+  1.95.
+
+* `mb_its()` drops the last `lag` observations before the intervention,
+  as documented. It treated `lag` as a span of time. **Results change**
+  unless `time` goes up in ones: `lag = 1` on quarterly data with time in
+  years dropped 4 rows and now drops 1.
+
+* `mb_its()` works when `time` holds large numbers, such as seconds. It
+  stopped and said that observations were missing.
+
+* `mb_icer()` returns `NA` for the ICER when one option dominates, as
+  documented. **Results change**: it returned a negative ratio, which
+  means nothing on its own. The help page now says that the ICER is
+  positive when the new option costs less and achieves less.
+
+* `mb_power()`, `mb_mde()` and `mb_sample_size()` stop when `p1`, `p2` or
+  `baseline` is given without `type = "proportion"`, and when `sd` is not
+  positive. `mb_mde(500, baseline = 0.4)` ignored the baseline and
+  returned 0.177, a standardised effect.
+
+* `mb_confidence()` stops when `rating` is left out, and
+  `mb_counterfactual()` when `source` is left out. They recorded "high"
+  and "rct".
+
+* `mb_to_word()` and `mb_to_excel()` include the methods, timing,
+  governance and budget of the evaluation plan, and the assumptions and
+  external factors of the theory of change. Excel also has the scope.
+
+* Text containing braces prints as written in `mb_cea()` and
+  `mb_contribution_claim()` results, rather than being run as code.
+  `mb_to_latex()` escapes special characters in the name.
+
+* `mb_did_2x2()`, `mb_event_study()` and `mb_balance_table()` say when
+  `treated` or `post` is not logical or 0/1. A value of 2 was accepted as
+  treated.
+
+## Documentation
+
+* Four references had the wrong DOI: Woertman et al. (2013), Adams et al.
+  (2004), Campbell et al. (2001) and Card and Krueger (1994).
+
+* The `mb_sms_rate()` example rates a difference-in-differences study at
+  Level 4, as the bundled rubric does, not Level 5. The help page no
+  longer says that the Magenta Book adopts the Maryland scale.
+
+## Earlier changes
+
 * `mb_balance_table()` now works with `data =`. Passing the treatment
   as a column name (`mb_balance_table("treat", data = d)`) failed with
   an indexing error, and passing it as a column (`data$treat`) kept the

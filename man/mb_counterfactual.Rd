@@ -17,7 +17,7 @@ what would have happened in the absence of the policy.}
 \item{source}{Character scalar. Mechanism by which the
 counterfactual is constructed. One of \code{"rct"},
 \code{"quasi-experimental"}, \code{"theory-based"}, \code{"comparator"},
-\code{"historical"}.}
+\code{"historical"}. Must be given; there is no default.}
 
 \item{credibility}{Character scalar. Plain-English assessment of
 how credible the counterfactual is.}

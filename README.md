@@ -14,7 +14,7 @@ The [Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) 
 The guidance covers four core areas:
 
 - **Theory of change**: a structured logic model linking inputs, activities, outputs, outcomes, and impact, with explicit assumptions and external factors.
-- **Evaluation design**: process, impact, and economic evaluation questions; counterfactual definition; methods chosen against the Maryland Scientific Methods Scale.
+- **Evaluation design**: process, impact, and economic evaluation questions; counterfactual definition; choice of methods.
 - **Quantitative methods**: power and minimum-detectable-effect calculations; randomised, quasi-experimental, and theory-based approaches.
 - **Economic evaluation**: cost per outcome, incremental cost-effectiveness ratios, acceptability curves, QALYs / DALYs.
 
@@ -172,13 +172,11 @@ packages are installed):
   are implemented identically.
 - **DiD point estimate** vs `lm(y ~ treated * post)$coefficients`:
   agreement to floating-point precision.
-- **Stepped-wedge design effect** vs `swCRTdesign::swPwr`: the
-  closed-form Hemming approximation tracks the exact Hussey-Hughes
-  variance to within roughly 0.5x to 2x for typical UK evaluation
-  designs (T = 4-6, m = 20-50, rho = 0.02-0.10). For decision-grade
-  sample-size work, prefer `swCRTdesign::swPwr`; magentabook's
-  stepped-wedge function is intended for quick comparative
-  exploration.
+- **Stepped-wedge design effect** vs a generalised least squares
+  calculation of the Hussey-Hughes variance: agreement to
+  floating-point precision, and to the same power as
+  `swCRTdesign::swPwr`. Both assume different individuals in each
+  period and the same number of clusters crossing at each step.
 - **ICER and CEAC** vs `BCEA`: `mb_icer` agrees with `BCEA::bcea`
   point ICER to floating-point precision; `mb_ceac` produces
   identical CEAC probabilities for the same draws.
@@ -240,6 +238,8 @@ Sherman, L. W., Gottfredson, D. C., MacKenzie, D. L., Eck, J., Reuter, P., Bushw
 Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum.
 
 Drummond, M. F., Sculpher, M. J., Claxton, K., Stoddart, G. L., Torrance, G. W. (2015). *Methods for the Economic Evaluation of Health Care Programmes* (4th ed.). Oxford University Press.
+
+Woertman, W., de Hoop, E., Moerbeek, M., Zuidema, S. U., Gerritsen, D. L., Teerenstra, S. (2013). Stepped wedge designs could reduce the required sample size in cluster randomized trials. *Journal of Clinical Epidemiology* 66(7). doi:10.1016/j.jclinepi.2013.01.009
 
 Hemming, K., Haines, T. P., Chilton, P. J., Girling, A. J., Lilford, R. J. (2015). The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting. *BMJ* 350.
 

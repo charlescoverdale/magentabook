@@ -26,7 +26,10 @@
 #'   pooled-SD SMD and a Welch two-sample t-test. Factor covariates
 #'   are decomposed into one row per non-reference level using the
 #'   level-indicator and a chi-squared test on the original
-#'   factor.
+#'   factor. Unused levels are left out. A covariate that never varies
+#'   within either arm but differs between them has an infinite `smd`
+#'   and is flagged. `imbalanced` is `NA` when an arm has fewer than two
+#'   values, because no SMD can be computed.
 #'
 #' @details
 #' For a numeric or 0/1 covariate \eqn{X} with treated mean
@@ -113,9 +116,7 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
   }
 
   if (length(treated) == 0L) cli::cli_abort("{.arg treated} must be non-empty.")
-  treated <- as.integer(as.logical(treated))
-  if (anyNA(treated)) cli::cli_abort("{.arg treated} contains {.val NA}.")
-  if (!all(treated %in% 0:1)) cli::cli_abort("{.arg treated} must coerce to 0/1.")
+  treated <- as_binary(treated, arg = "treated")
   if (length(unique(treated)) < 2L) {
     cli::cli_abort("{.arg treated} must contain both 0 and 1 values.")
   }
@@ -129,7 +130,7 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
   for (nm in names(covars)) {
     x <- covars[[nm]]
     if (is.factor(x) || (is.character(x) && !is.numeric(x))) {
-      x <- as.factor(x)
+      x <- factor(x)
       lvls <- levels(x)
       if (length(lvls) < 2L) next
       # Chi-square p once on the factor, applied to every level row.
@@ -147,6 +148,9 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
         nm, x, treated, threshold, p_value = NA_real_, test = "welch_t"
       )
     }
+  }
+  if (length(rows) == 0L) {
+    cli::cli_abort("Every covariate is a factor with a single level, so there is nothing to compare.")
   }
   out <- do.call(rbind, rows)
   attr(out, "threshold") <- threshold
@@ -166,7 +170,8 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
   m_t <- mean(xt); m_c <- mean(xc)
   s_t <- stats::sd(xt); s_c <- stats::sd(xc)
   pooled_sd <- sqrt((s_t^2 + s_c^2) / 2)
-  smd <- if (is.finite(pooled_sd) && pooled_sd > 0) (m_t - m_c) / pooled_sd else NA_real_
+  # x / 0 is infinite when the arms differ; 0 / 0 is an exact match.
+  smd <- if (is.na(pooled_sd)) NA_real_ else if (m_t == m_c) 0 else (m_t - m_c) / pooled_sd
 
   if (test == "welch_t" && is.na(p_value)) {
     p_value <- tryCatch(
@@ -185,7 +190,7 @@ mb_balance_table <- function(treated, ..., data = NULL, threshold = 0.10) {
     n_control    = length(xc),
     smd          = smd,
     p_value      = p_value,
-    imbalanced   = !is.na(smd) & abs(smd) >= threshold,
+    imbalanced   = abs(smd) >= threshold,
     stringsAsFactors = FALSE
   )
 }

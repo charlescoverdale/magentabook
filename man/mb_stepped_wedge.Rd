@@ -7,11 +7,13 @@
 mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
 }
 \arguments{
-\item{steps}{Integer. Number of measurement periods (also called
-\code{T}). Includes the baseline.}
+\item{steps}{Integer, 3 or more. Number of measurement periods (also
+called \code{T}). Includes the baseline, so clusters cross over at
+\code{T - 1} steps.}
 
 \item{clusters_per_step}{Numeric. Number of clusters that
-crossover at each step.}
+crossover at each step. The trial has \code{T - 1} times this many
+clusters.}
 
 \item{individuals_per_cluster}{Numeric. Individuals measured per
 cluster per period.}
@@ -20,10 +22,17 @@ cluster per period.}
 coefficient.}
 }
 \value{
-A list with elements \code{deff_cluster} (the within-period
-cluster design effect), \code{correction_factor} (the stepped-wedge
-correction relative to a parallel cluster RCT), \code{deff_sw} (the
-product), and \code{n_total} (total observations across the trial).
+A list with elements:
+\itemize{
+\item \code{deff_cluster}: the design effect of a parallel cluster trial that
+measures each cluster in all \code{T} periods, relative to an
+individually-randomised trial.
+\item \code{correction_factor}: the variance of the stepped-wedge trial
+relative to that parallel cluster trial.
+\item \code{deff_sw}: the stepped-wedge design effect, the product of the two.
+\item \code{n_total}: total observations across the trial,
+\code{(T - 1) * clusters_per_step * T * individuals_per_cluster}.
+}
 }
 \description{
 Computes the design effect for a stepped-wedge cluster
@@ -31,37 +40,33 @@ randomised trial relative to an individually-randomised parallel
 design with the same total observations.
 }
 \details{
-Implements the closed-form approximation from Hemming et al.
-(2015) BMJ Box 2:
+All comparisons hold the total number of observations fixed. Write
+\eqn{m} for the individuals per cluster per period, \eqn{\rho} for
+the ICC and \eqn{k = T - 1} for the number of steps.
 
-Within-cluster design effect (cluster RCT vs individual RCT
-with same total observations):
+A parallel cluster trial has \eqn{mT} observations per cluster:
 \deqn{\text{DEFF}_c = 1 + (mT - 1)\rho}
 
-Stepped-wedge correction relative to a parallel cluster RCT:
-\deqn{\text{CF} = \frac{3(1-\rho)}{2T(1 - 1/T^2)}}
+The stepped-wedge correction is
+\deqn{\text{CF} = \frac{k + 1}{1 + \rho(km/2 + m - 1)} \cdot \frac{3(1-\rho)}{2(k - 1/k)}}
 
-Combined: \code{DEFF_sw = DEFF_c * CF}. This is a multiplier on the
-variance of the treatment effect compared with an
-individually-randomised design with the same total observations.
+and \code{DEFF_sw = DEFF_c * CF}. This is the closed form of Woertman et
+al. (2013), who state it per period; the factor \eqn{k + 1} converts
+it to observations over the whole trial. It equals the variance from
+Hussey and Hughes (2007) exactly, not approximately.
 
-Approximation note: this is the closed-form approximation. The
-exact Hussey-Hughes (2007) variance, which \code{swCRTdesign::swPwr}
-computes from the design matrix, can differ by 20-40 percent for
-typical UK evaluation designs. magentabook ships a
-cross-validation test (\code{tests/testthat/test-swcrt-equivalence.R})
-that documents the magnitude of this approximation gap on a
-grid of designs. For production sample-size work, especially
-where rho is high or the number of steps is small, prefer
-\code{swCRTdesign::swPwr} or \code{clusterPower::cps.sw.binary} over this
-function. Use \code{mb_stepped_wedge} for quick comparative
-exploration; use the specialist packages for the number you
-commit to in a published evaluation plan.
+The model assumes a random intercept for each cluster, period
+effects common to all clusters, and an immediate and constant
+treatment effect. The design is balanced: equal cluster sizes, the
+same number of clusters crossing at each step, one measurement period
+before the first step and one after each step, and different
+individuals in each period. For other designs, such as closed
+cohorts or cluster correlations that decay over time, use a
+specialist package such as \pkg{swCRTdesign}.
 
-Both forms assume a balanced design: equal cluster size,
-equal-period intervals, complete data, no time-by-treatment
-interaction, and one outcome measurement per cluster-period.
-For non-standard designs use the specialist packages above.
+At least 3 periods are needed. With 2, every cluster crosses at the
+same time, so the treatment effect cannot be separated from the
+change between periods.
 }
 \examples{
 mb_stepped_wedge(
@@ -80,7 +85,7 @@ Woertman, W., de Hoop, E., Moerbeek, M., Zuidema, S. U.,
 Gerritsen, D. L., Teerenstra, S. (2013). Stepped wedge designs
 could reduce the required sample size in cluster randomized
 trials. Journal of Clinical Epidemiology 66(7).
-\url{doi:10.1016/j.jclinepi.2012.12.003}.
+\url{doi:10.1016/j.jclinepi.2013.01.009}.
 
 Hemming, K., Haines, T. P., Chilton, P. J., Girling, A. J.,
 Lilford, R. J. (2015). The stepped wedge cluster randomised

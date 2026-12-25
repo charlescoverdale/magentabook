@@ -120,6 +120,11 @@ print.mb_confidence_summary <- function(x, ...) {
   invisible(x)
 }
 
+# "90% CI" for alpha = 0.1. Results saved by earlier versions have no alpha.
+.ci_label <- function(alpha) {
+  if (is.null(alpha)) "CI" else paste0(format(100 * (1 - alpha)), "% CI")
+}
+
 #' @export
 print.mb_did <- function(x, ...) {
   est_str  <- .format_es(x$estimate)
@@ -128,10 +133,11 @@ print.mb_did <- function(x, ...) {
   cih_str  <- .format_es(x$ci_high)
   p_str    <- .format_es(x$p_value, 4)
   se_label <- if (x$cluster_robust) "cluster-robust" else "OLS"
+  ci_label <- .ci_label(x$alpha)
   cli::cli_h1("Difference-in-differences (2x2)")
   cli::cli_text("Estimate: {.val {est_str}}")
   cli::cli_text("SE ({se_label}): {.val {se_str}}")
-  cli::cli_text("95% CI: [{.val {cil_str}}, {.val {cih_str}}]")
+  cli::cli_text("{ci_label}: [{.val {cil_str}}, {.val {cih_str}}]")
   cli::cli_text("p-value: {.val {p_str}}")
   cli::cli_text("N = {.val {x$n}}, df = {.val {x$df}}")
   if (!isTRUE(x$quiet)) {
@@ -152,7 +158,7 @@ summary.mb_did <- function(object, ...) {
               object$se))
   cat(sprintf("t                : %.3f\n", object$t_stat))
   cat(sprintf("p                : %.4f\n", object$p_value))
-  cat(sprintf("95%% CI            : [%.4f, %.4f]\n", object$ci_low, object$ci_high))
+  cat(sprintf("%-17s: [%.4f, %.4f]\n", .ci_label(object$alpha), object$ci_low, object$ci_high))
   cat("\nGroup means:\n")
   print(object$group_means)
   invisible(object)
@@ -213,7 +219,7 @@ print.mb_cea <- function(x, ...) {
   effect_str <- .format_n(x$total_effect)
   unit_str   <- .format_gbp(x$cost_per_unit)
   title <- if (!is.null(x$label)) paste0("Cost-effectiveness: ", x$label) else "Cost-effectiveness"
-  cli::cli_h1(title)
+  cli::cli_h1("{title}")
   cli::cli_text("Total cost: {.val {cost_str}}")
   cli::cli_text("Total effect: {.val {effect_str}}")
   cli::cli_text("Cost per unit: {.val {unit_str}}")
@@ -227,7 +233,9 @@ print.mb_icer <- function(x, ...) {
   cli::cli_h1("ICER: {x$label_b} vs {x$label_a}")
   cli::cli_text("Delta cost: {.val {dc_str}}")
   cli::cli_text("Delta effect: {.val {de_str}}")
-  if (is.finite(x$icer)) {
+  if (x$dominance %in% c("a_dominates", "b_dominates") && !is.infinite(x$icer)) {
+    cli::cli_text("ICER: none, because one option dominates")
+  } else if (is.finite(x$icer)) {
     icer_str <- .format_gbp(x$icer)
     cli::cli_text("ICER: {.val {icer_str}} per unit")
   } else {
@@ -258,10 +266,10 @@ print.mb_contribution_claim <- function(x, ...) {
   cli::cli_h1("Contribution claim ({x$strength})")
   cli::cli_text("{.strong Claim}: {x$claim}")
   cli::cli_h2("Evidence for ({.val {length(x$evidence_for)}})")
-  for (e in x$evidence_for) cli::cli_bullets(c("v" = e))
+  for (e in x$evidence_for) cli::cli_bullets(c("v" = "{e}"))
   if (length(x$evidence_against)) {
     cli::cli_h2("Evidence against ({.val {length(x$evidence_against)}})")
-    for (e in x$evidence_against) cli::cli_bullets(c("x" = e))
+    for (e in x$evidence_against) cli::cli_bullets(c("x" = "{e}"))
   }
   invisible(x)
 }

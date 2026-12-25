@@ -15,7 +15,9 @@ mb_its(y, time, intervention_time, lag = 0L, quiet = FALSE)
 considered post-intervention.}
 
 \item{lag}{Integer >= 0. Number of pre-intervention observations
-to drop near the intervention (transition period). Default \code{0}.}
+to drop near the intervention (transition period). Counted in
+observations, not in units of \code{time}: the last \code{lag} rows before
+the intervention, in time order. Default \code{0}.}
 
 \item{quiet}{Logical. If \code{FALSE} (default), the print method
 appends a one-line reminder that this is a single-group

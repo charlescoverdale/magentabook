@@ -77,8 +77,8 @@ mb_cmo <- function(context, mechanism, outcome, evidence = NA_character_) {
 #'   claim.
 #' @param evidence_against Character vector. Evidence against the
 #'   claim. Default `character(0)`.
-#' @param strength Character scalar. One of `"weak"`, `"moderate"`,
-#'   `"strong"`. Reflects the analyst's overall judgement after
+#' @param strength Character scalar. One of `"weak"` (the default),
+#'   `"moderate"`, `"strong"`. Reflects the analyst's overall judgement after
 #'   weighing evidence for and against.
 #'
 #' @return An `mb_contribution_claim` object.

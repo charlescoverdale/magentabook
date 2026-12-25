@@ -74,6 +74,41 @@ validate_proportion <- function(x, arg = "x", strict = FALSE) {
   invisible(x)
 }
 
+# Validate a standard deviation
+validate_sd <- function(x) {
+  validate_numeric(x, arg = "sd", require_positive = TRUE)
+  validate_scalar(x, arg = "sd")
+}
+
+# Proportion inputs mean nothing to a test of means, so do not ignore them
+check_proportion_args <- function(type, ...) {
+  given <- names(.drop_null(list(...)))
+  if (type == "mean" && length(given)) {
+    cli::cli_abort("{.arg {given}} need{?s/} {.code type = \"proportion\"}.")
+  }
+}
+
+# Convert a logical or 0/1 vector to 0/1, refusing anything else
+as_binary <- function(x, arg = "x") {
+  if (anyNA(x)) cli::cli_abort("{.arg {arg}} contains {.val NA} values.")
+  if ((is.numeric(x) && !all(x %in% 0:1)) || anyNA(as.logical(x))) {
+    cli::cli_abort("{.arg {arg}} must be logical or 0/1.")
+  }
+  as.integer(as.logical(x))
+}
+
+# Group labels for clustered errors. factor() drops unused levels, which
+# would otherwise count as clusters.
+as_cluster <- function(cluster, n) {
+  if (length(cluster) != n) {
+    cli::cli_abort("{.arg cluster} must have length {.val {n}}.")
+  }
+  if (anyNA(cluster)) cli::cli_abort("{.arg cluster} contains {.val NA} values.")
+  g <- factor(cluster)
+  if (nlevels(g) < 2L) cli::cli_abort("Need at least 2 clusters for cluster-robust SEs.")
+  g
+}
+
 # Validate character vector
 validate_character <- function(x, arg = "x", allow_na = FALSE) {
   if (!is.character(x)) {

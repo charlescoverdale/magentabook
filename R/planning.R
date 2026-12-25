@@ -76,7 +76,7 @@ mb_questions <- function(text,
 #' @param source Character scalar. Mechanism by which the
 #'   counterfactual is constructed. One of `"rct"`,
 #'   `"quasi-experimental"`, `"theory-based"`, `"comparator"`,
-#'   `"historical"`.
+#'   `"historical"`. Must be given; there is no default.
 #' @param credibility Character scalar. Plain-English assessment of
 #'   how credible the counterfactual is.
 #'
@@ -107,6 +107,10 @@ mb_counterfactual <- function(definition,
                               credibility = NA_character_) {
   validate_character(definition,  arg = "definition")
   validate_scalar(definition,     arg = "definition")
+  # Without this, match.arg() would record the first choice, "rct".
+  if (missing(source)) {
+    cli::cli_abort("{.arg source} is missing. Use one of {.val {c('rct', 'quasi-experimental', 'theory-based', 'comparator', 'historical')}}.")
+  }
   source <- match.arg(source)
   if (!is.na(credibility)) {
     validate_character(credibility, arg = "credibility")

@@ -32,7 +32,8 @@ in standard deviation units.}
 \item{baseline}{Optional numeric in \verb{(0, 1)}. For
 \code{type = "proportion"}, the baseline proportion \code{p1} against
 which the MDE is calculated. The MDE is then returned in
-absolute proportion-point units.}
+absolute proportion-point units, as an increase from the
+baseline. Supplying it with \code{type = "mean"} is an error.}
 }
 \value{
 Numeric scalar. The minimum detectable effect in the
@@ -44,6 +45,11 @@ units implied by \code{type}: standard deviation units (\code{type = "mean"}, wi
 Inverts \code{\link[=mb_power]{mb_power()}}: given a sample size, target power, and
 significance level, returns the smallest effect size the design
 can reliably detect.
+}
+\details{
+With a high baseline and a small sample, even an increase to 100
+percent can fall short of the target power. No detectable increase
+then exists and the function stops.
 }
 \examples{
 mb_mde(n_per_group = 200)

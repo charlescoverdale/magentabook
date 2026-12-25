@@ -118,16 +118,15 @@ test_that("mb_stepped_wedge returns a list with deff and total N", {
                           individuals_per_cluster = 20, icc = 0.05)
   expect_named(res, c("deff_cluster", "correction_factor",
                       "deff_sw", "n_total"))
-  expect_equal(res$n_total, 400)
-  expect_equal(round(res$correction_factor, 6),
-               round(3 * 0.95 / (10 * (1 - 1/25)), 6))
+  # 4 clusters at each of 4 steps, 5 periods, 20 people
+  expect_equal(res$n_total, 16 * 5 * 20)
+  expect_equal(res$deff_cluster, 1 + 99 * 0.05)
+  expect_equal(res$deff_sw, res$deff_cluster * res$correction_factor)
 })
 
-test_that("mb_stepped_wedge requires steps >= 2", {
-  expect_error(
-    mb_stepped_wedge(1, 4, 20, 0.05),
-    "at least 2"
-  )
+test_that("mb_stepped_wedge requires steps >= 3", {
+  expect_error(mb_stepped_wedge(1, 4, 20, 0.05), "at least 3")
+  expect_error(mb_stepped_wedge(2, 4, 20, 0.05), "at least 3")
 })
 
 test_that("mb_icc_reference returns full table by default", {

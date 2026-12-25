@@ -10,8 +10,8 @@ Description: Implements policy evaluation primitives from HM Treasury
     power and minimum-detectable-effect calculations for randomised
     designs (including cluster and stepped-wedge designs following
     Hussey and Hughes (2007) <doi:10.1016/j.cct.2006.05.007> and
-    Hemming et al. (2015) <doi:10.1136/bmj.h391>), Maryland Scientific
-    Methods Scale ratings, structured confidence ratings, light-weight
+    Woertman et al. (2013) <doi:10.1016/j.jclinepi.2013.01.009>),
+    Maryland Scientific Methods Scale ratings, structured confidence ratings, light-weight
     difference-in-differences and interrupted-time-series estimators
     (Bernal et al. (2017) <doi:10.1093/ije/dyw098>) with cluster-robust
     standard errors (Cameron and Miller (2015) <doi:10.3368/jhr.50.2.317>),

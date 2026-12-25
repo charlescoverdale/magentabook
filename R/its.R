@@ -11,7 +11,9 @@
 #' @param intervention_time Numeric scalar. The first time point
 #'   considered post-intervention.
 #' @param lag Integer >= 0. Number of pre-intervention observations
-#'   to drop near the intervention (transition period). Default `0`.
+#'   to drop near the intervention (transition period). Counted in
+#'   observations, not in units of `time`: the last `lag` rows before
+#'   the intervention, in time order. Default `0`.
 #' @param quiet Logical. If `FALSE` (default), the print method
 #'   appends a one-line reminder that this is a single-group
 #'   segmented regression and points to specialist tooling for
@@ -67,7 +69,8 @@ mb_its <- function(y, time, intervention_time, lag = 0L, quiet = FALSE) {
   P  <- as.numeric(time >= intervention_time)
   t_post <- pmax(time - intervention_time, 0) * P
   if (lag > 0L) {
-    drop_idx <- which(time >= (intervention_time - lag) & time < intervention_time)
+    pre <- which(time < intervention_time)
+    drop_idx <- utils::tail(pre[order(time[pre])], lag)
     if (length(drop_idx)) {
       y      <- y[-drop_idx]
       time   <- time[-drop_idx]
@@ -76,8 +79,11 @@ mb_its <- function(y, time, intervention_time, lag = 0L, quiet = FALSE) {
     }
   }
 
-  X <- cbind(1, time, P, t_post)
-  colnames(X) <- c("(Intercept)", "time", "post", "post_time")
+  # Fit on time measured from the intervention and scaled to about 1, so
+  # that a large time value (seconds, say) does not look collinear.
+  s <- max(abs(time - intervention_time), 0)
+  if (s == 0) s <- 1
+  X <- cbind(1, (time - intervention_time) / s, P, t_post / s)
   XtX_inv <- tryCatch(
     solve(crossprod(X)),
     error = function(e) cli::cli_abort("Design matrix is singular; ensure both pre- and post-intervention observations are present.")
@@ -86,8 +92,12 @@ mb_its <- function(y, time, intervention_time, lag = 0L, quiet = FALSE) {
   resid <- y - drop(X %*% beta)
   n <- length(y); k <- ncol(X)
   sigma2 <- sum(resid^2) / (n - k)
-  se     <- sqrt(diag(sigma2 * XtX_inv))
-  names(beta) <- names(se) <- colnames(X)
+  # Back to the units of `time` as supplied.
+  back <- diag(c(1, 1 / s, 1, 1 / s))
+  back[1, 2] <- -intervention_time / s
+  beta <- drop(back %*% beta)
+  se   <- sqrt(diag(sigma2 * back %*% XtX_inv %*% t(back)))
+  names(beta) <- names(se) <- c("(Intercept)", "time", "post", "post_time")
 
   out <- list(
     coefficients      = beta,

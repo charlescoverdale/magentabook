@@ -11,7 +11,8 @@
 #'   observation is in the post-treatment period.
 #' @param cluster Optional vector identifying clusters for
 #'   cluster-robust standard errors (CR1 with finite-sample
-#'   correction). If `NULL`, conventional OLS SEs are returned.
+#'   correction). No missing values. If `NULL`, conventional OLS SEs
+#'   are returned.
 #' @param alpha Numeric in `(0, 1)`. Significance level for the
 #'   confidence interval. Default `0.05`.
 #' @param quiet Logical. If `FALSE` (default), the print method
@@ -21,7 +22,7 @@
 #'
 #' @return An `mb_did` object: a list with `estimate`, `se`,
 #'   `t_stat`, `p_value`, `ci_low`, `ci_high`, group means,
-#'   `cluster_robust`, `n`, `quiet`, and `vintage`.
+#'   `cluster_robust`, `alpha`, `n`, `quiet`, and `vintage`.
 #'
 #' @details
 #' Computes
@@ -41,8 +42,8 @@
 #' @references
 #' Card, D., Krueger, A. B. (1994). Minimum Wages and Employment:
 #' A Case Study of the Fast-Food Industry in New Jersey and
-#' Pennsylvania. American Economic Review 84(4).
-#' <doi:10.1257/aer.84.4.772>.
+#' Pennsylvania. American Economic Review 84(4), 772-793. Working
+#' paper: <doi:10.3386/w4509>.
 #'
 #' Cameron, A. C., Miller, D. L. (2015). A Practitioner's Guide to
 #' Cluster-Robust Inference. Journal of Human Resources 50(2).
@@ -73,13 +74,8 @@ mb_did_2x2 <- function(y, treated, post, cluster = NULL, alpha = 0.05,
     cli::cli_abort("{.arg post} must be the same length as {.arg y}.")
   }
   validate_proportion(alpha, arg = "alpha", strict = TRUE)
-  treated <- as.numeric(as.logical(treated))
-  post    <- as.numeric(as.logical(post))
-  if (anyNA(treated) || anyNA(post)) {
-    cli::cli_abort("{.arg treated} and {.arg post} must be logical or 0/1 numeric without NA.")
-  }
-  if (!all(treated %in% 0:1)) cli::cli_abort("{.arg treated} must coerce to 0/1.")
-  if (!all(post    %in% 0:1)) cli::cli_abort("{.arg post} must coerce to 0/1.")
+  treated <- as_binary(treated, arg = "treated")
+  post    <- as_binary(post,    arg = "post")
 
   n <- length(y)
   X <- cbind(1, treated, post, treated * post)
@@ -98,12 +94,8 @@ mb_did_2x2 <- function(y, treated, post, cluster = NULL, alpha = 0.05,
     vcov_b  <- sigma2 * XtX_inv
     cluster_robust <- FALSE
   } else {
-    if (length(cluster) != n) {
-      cli::cli_abort("{.arg cluster} must have length {.val {n}}.")
-    }
-    g <- as.factor(cluster)
+    g <- as_cluster(cluster, n)
     G <- nlevels(g)
-    if (G < 2L) cli::cli_abort("Need at least 2 clusters for cluster-robust SEs.")
     meat <- matrix(0, nrow = k, ncol = k)
     for (lvl in levels(g)) {
       idx <- which(g == lvl)
@@ -120,7 +112,7 @@ mb_did_2x2 <- function(y, treated, post, cluster = NULL, alpha = 0.05,
   estimate <- unname(beta[4])
   se       <- sqrt(unname(vcov_b[4, 4]))
   t_stat   <- estimate / se
-  df       <- if (cluster_robust) (length(unique(cluster)) - 1L) else (n - k)
+  df       <- if (cluster_robust) (G - 1L) else (n - k)
   p_value  <- 2 * (1 - stats::pt(abs(t_stat), df = df))
   cv       <- stats::qt(1 - alpha / 2, df = df)
   ci_low   <- estimate - cv * se
@@ -143,6 +135,7 @@ mb_did_2x2 <- function(y, treated, post, cluster = NULL, alpha = 0.05,
     df             = df,
     group_means    = group_means,
     cluster_robust = cluster_robust,
+    alpha          = alpha,
     n              = n,
     quiet          = isTRUE(quiet),
     vintage        = .mb_vintage()

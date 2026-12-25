@@ -33,8 +33,8 @@
 #' @param cluster Optional vector identifying clusters for
 #'   cluster-robust standard errors (CR1 with finite-sample
 #'   correction `(G/(G-1)) * (N-1)/(N-K)`). Common choice: pass
-#'   `unit` to cluster at the unit level. If `NULL` (default),
-#'   conventional OLS SEs are returned.
+#'   `unit` to cluster at the unit level. No missing values. If `NULL`
+#'   (default), conventional OLS SEs are returned.
 #' @param quiet Logical. If `FALSE` (default), the print method
 #'   appends a one-line reminder that this is a fixed-treatment-
 #'   time event study and points to \pkg{fixest} (`sunab()`) or
@@ -126,16 +126,15 @@ mb_event_study <- function(y, unit, time, treatment_time,
   if (length(treated) != length(y)) {
     cli::cli_abort("{.arg treated} must be the same length as {.arg y}.")
   }
-  treated <- as.integer(as.logical(treated))
+  if (anyNA(unit)) cli::cli_abort("{.arg unit} contains {.val NA} values.")
+  treated <- as_binary(treated, arg = "treated")
   if (sum(treated == 0L) == 0L) {
     cli::cli_abort(
       "Need at least one never-treated control unit; otherwise event-time dummies are collinear with time fixed effects."
     )
   }
 
-  if (!is.null(cluster) && length(cluster) != length(y)) {
-    cli::cli_abort("{.arg cluster} must have length {.val {length(y)}}.")
-  }
+  if (!is.null(cluster)) cluster <- as_cluster(cluster, length(y))
 
   event_time <- time - treatment_time
   lo <- -max(leads, 1)
@@ -169,8 +168,9 @@ mb_event_study <- function(y, unit, time, treatment_time,
   D_event <- matrix(D_event, nrow = length(y))
   colnames(D_event) <- sprintf("k_%s", ks)
 
-  unit_f <- as.factor(unit)
-  time_f <- as.factor(time)
+  # factor() drops unused levels, which would give empty columns.
+  unit_f <- factor(unit)
+  time_f <- factor(time)
 
   X_unit <- stats::model.matrix(~ unit_f - 1)[, -1, drop = FALSE]
   X_time <- stats::model.matrix(~ time_f - 1)[, -1, drop = FALSE]
@@ -189,12 +189,9 @@ mb_event_study <- function(y, unit, time, treatment_time,
     sigma2 <- sum(resid^2) / max(n - k, 1L)
     vcov_b <- sigma2 * XtX_inv
   } else {
-    if (length(cluster) != n) {
-      cli::cli_abort("{.arg cluster} must have length {.val {n}}.")
-    }
-    g <- as.factor(cluster)
+    # Again here, because endpoints = "drop" can remove whole clusters.
+    g <- as_cluster(cluster, n)
     G <- nlevels(g)
-    if (G < 2L) cli::cli_abort("Need at least 2 clusters for cluster-robust SEs.")
     meat <- matrix(0, nrow = k, ncol = k)
     for (lvl in levels(g)) {
       idx <- which(g == lvl)
