@@ -56,19 +56,25 @@ export(mb_theory_of_change)
 export(mb_to_excel)
 export(mb_to_latex)
 export(mb_to_word)
-importFrom(cli,cli_abort)
-importFrom(cli,cli_alert_danger)
-importFrom(cli,cli_alert_success)
-importFrom(cli,cli_bullets)
-importFrom(cli,cli_h1)
-importFrom(cli,cli_h2)
-importFrom(cli,cli_inform)
-importFrom(cli,cli_text)
-importFrom(cli,cli_warn)
-importFrom(stats,model.matrix)
-importFrom(stats,pnorm)
-importFrom(stats,pt)
-importFrom(stats,qnorm)
-importFrom(stats,qt)
-importFrom(utils,packageVersion)
-importFrom(utils,read.csv)
+importFrom(cli,
+  cli_abort,
+  cli_alert_danger,
+  cli_alert_success,
+  cli_bullets,
+  cli_h1,
+  cli_h2,
+  cli_inform,
+  cli_text,
+  cli_warn
+)
+importFrom(stats,
+  model.matrix,
+  pnorm,
+  pt,
+  qnorm,
+  qt
+)
+importFrom(utils,
+  packageVersion,
+  read.csv
+)

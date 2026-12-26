@@ -4,8 +4,7 @@
 #   - Numeric levels 1-5 are direct from Sherman et al. (1997)
 #     Preventing Crime: What Works, What Doesn't, What's Promising.
 #   - Word labels (Weakest / Weak / Moderate / Strong / Strongest)
-#     follow What Works UK / Education Endowment Foundation
-#     convention and are not direct quotations from Sherman et al.
+#     are magentabook's own, not quotations from Sherman et al.
 #   - The "design_examples" and "typical_uses" columns are
 #     magentabook synthesis, intended as a practitioner reference.
 #

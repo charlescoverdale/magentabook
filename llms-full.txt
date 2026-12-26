@@ -225,7 +225,7 @@ mb_cmo(
 
 ## `mb_confidence()`
 
-**Structured Magenta Book confidence rating**
+**Structured confidence rating**
 
 Records a single confidence rating against the bundled rubric: high / medium / low, with explicit assessments of evidence strength, methodological quality, and generalisability, and a free-text rationale.
 
@@ -1007,7 +1007,7 @@ mb_sample_size(type = "proportion", p1 = 0.40, p2 = 0.50, power = 0.8)
 
 **Expose internal lookup tables**
 
-Returns one of the bundled lookup tables: the Maryland SMS rubric, the Magenta Book confidence rubric, the ICC reference table, or the evaluation question taxonomy.
+Returns one of the bundled lookup tables: the Maryland SMS rubric, the package's confidence rubric, the ICC reference table, or the evaluation question taxonomy.
 
 **Usage**
 
@@ -1067,7 +1067,7 @@ mb_sms_explain(4)
 
 **Score a study against the Maryland Scientific Methods Scale**
 
-Records an evidence rating against the 1-5 Maryland SMS, the What Works Network's standard for grading impact evidence.
+Records an evidence rating against the 1-5 Maryland SMS, a widely used scale for how well a study's design supports a causal claim.
 
 **Usage**
 

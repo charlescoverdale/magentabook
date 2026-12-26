@@ -27,7 +27,7 @@ mb_sms_explain(4)
 \seealso{
 \code{\link[=mb_sms_rate]{mb_sms_rate()}}.
 
-Other Maryland SMS: 
-\code{\link{mb_sms_rate}()}
+Other Maryland SMS:
+\code{\link[=mb_sms_rate]{mb_sms_rate()}}
 }
 \concept{Maryland SMS}

@@ -29,11 +29,11 @@ mb_cea(cost = 1e6, effect = 250, label = "Workshop programme")
 \seealso{
 \code{\link[=mb_icer]{mb_icer()}}, \code{\link[=mb_ceac]{mb_ceac()}}, \code{\link[=mb_inb]{mb_inb()}}.
 
-Other cost-effectiveness: 
-\code{\link{mb_ceac}()},
-\code{\link{mb_daly}()},
-\code{\link{mb_icer}()},
-\code{\link{mb_inb}()},
-\code{\link{mb_qaly}()}
+Other cost-effectiveness:
+\code{\link[=mb_ceac]{mb_ceac()}},
+\code{\link[=mb_daly]{mb_daly()}},
+\code{\link[=mb_icer]{mb_icer()}},
+\code{\link[=mb_inb]{mb_inb()}},
+\code{\link[=mb_qaly]{mb_qaly()}}
 }
 \concept{cost-effectiveness}

@@ -55,7 +55,7 @@ for use within an evaluation. Section A1.4 on contribution analysis.
 \seealso{
 \code{\link[=mb_cmo]{mb_cmo()}}.
 
-Other realist: 
-\code{\link{mb_cmo}()}
+Other realist:
+\code{\link[=mb_cmo]{mb_cmo()}}
 }
 \concept{realist}

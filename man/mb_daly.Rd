@@ -47,11 +47,11 @@ territories, 1990-2019. The Lancet 396.
 \seealso{
 \code{\link[=mb_qaly]{mb_qaly()}}.
 
-Other cost-effectiveness: 
-\code{\link{mb_cea}()},
-\code{\link{mb_ceac}()},
-\code{\link{mb_icer}()},
-\code{\link{mb_inb}()},
-\code{\link{mb_qaly}()}
+Other cost-effectiveness:
+\code{\link[=mb_cea]{mb_cea()}},
+\code{\link[=mb_ceac]{mb_ceac()}},
+\code{\link[=mb_icer]{mb_icer()}},
+\code{\link[=mb_inb]{mb_inb()}},
+\code{\link[=mb_qaly]{mb_qaly()}}
 }
 \concept{cost-effectiveness}

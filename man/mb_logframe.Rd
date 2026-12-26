@@ -49,8 +49,8 @@ mb_logframe(
 \seealso{
 \code{\link[=mb_theory_of_change]{mb_theory_of_change()}}.
 
-Other theory of change: 
-\code{\link{mb_assumptions}()},
-\code{\link{mb_theory_of_change}()}
+Other theory of change:
+\code{\link[=mb_assumptions]{mb_assumptions()}},
+\code{\link[=mb_theory_of_change]{mb_theory_of_change()}}
 }
 \concept{theory of change}

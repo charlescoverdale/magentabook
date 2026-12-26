@@ -47,9 +47,9 @@ mb_evaluation_report(toc = toc, name = "Skills uplift evaluation")
 \seealso{
 \code{\link[=mb_to_word]{mb_to_word()}}, \code{\link[=mb_to_excel]{mb_to_excel()}}, \code{\link[=mb_to_latex]{mb_to_latex()}}.
 
-Other reporting: 
-\code{\link{mb_to_excel}()},
-\code{\link{mb_to_latex}()},
-\code{\link{mb_to_word}()}
+Other reporting:
+\code{\link[=mb_to_excel]{mb_to_excel()}},
+\code{\link[=mb_to_latex]{mb_to_latex()}},
+\code{\link[=mb_to_word]{mb_to_word()}}
 }
 \concept{reporting}

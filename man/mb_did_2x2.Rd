@@ -78,8 +78,8 @@ for use within an evaluation. Section A2.7 on difference-in-difference.
 \seealso{
 \code{\link[=mb_its]{mb_its()}}, \code{\link[=mb_event_study]{mb_event_study()}}.
 
-Other estimators: 
-\code{\link{mb_event_study}()},
-\code{\link{mb_its}()}
+Other estimators:
+\code{\link[=mb_event_study]{mb_event_study()}},
+\code{\link[=mb_its]{mb_its()}}
 }
 \concept{estimators}

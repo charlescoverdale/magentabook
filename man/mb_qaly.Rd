@@ -54,11 +54,11 @@ NICE (2022). Guide to the methods of technology appraisal.
 \seealso{
 \code{\link[=mb_daly]{mb_daly()}}, \code{\link[=mb_cea]{mb_cea()}}.
 
-Other cost-effectiveness: 
-\code{\link{mb_cea}()},
-\code{\link{mb_ceac}()},
-\code{\link{mb_daly}()},
-\code{\link{mb_icer}()},
-\code{\link{mb_inb}()}
+Other cost-effectiveness:
+\code{\link[=mb_cea]{mb_cea()}},
+\code{\link[=mb_ceac]{mb_ceac()}},
+\code{\link[=mb_daly]{mb_daly()}},
+\code{\link[=mb_icer]{mb_icer()}},
+\code{\link[=mb_inb]{mb_inb()}}
 }
 \concept{cost-effectiveness}

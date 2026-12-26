@@ -85,11 +85,11 @@ Research (TIGER) annex.
 \seealso{
 \code{\link[=mb_mde]{mb_mde()}}, \code{\link[=mb_sample_size]{mb_sample_size()}}, \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
 
-Other power: 
-\code{\link{mb_cluster_design}()},
-\code{\link{mb_icc_reference}()},
-\code{\link{mb_mde}()},
-\code{\link{mb_sample_size}()},
-\code{\link{mb_stepped_wedge}()}
+Other power:
+\code{\link[=mb_cluster_design]{mb_cluster_design()}},
+\code{\link[=mb_icc_reference]{mb_icc_reference()}},
+\code{\link[=mb_mde]{mb_mde()}},
+\code{\link[=mb_sample_size]{mb_sample_size()}},
+\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}
 }
 \concept{power}

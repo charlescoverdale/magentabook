@@ -1,4 +1,4 @@
-#' Structured Magenta Book confidence rating
+#' Structured confidence rating
 #'
 #' Records a single confidence rating against the bundled rubric:
 #' high / medium / low, with explicit assessments of evidence
@@ -23,15 +23,12 @@
 #'   rating, and `vintage`.
 #'
 #' @details
-#' Magenta Book confidence ratings translate evidence into
-#' decision-grade summaries for ministers and senior officials. The
-#' bundled rubric (see [mb_schedule_table()] with table
+#' A confidence rating turns the evidence on a question into a summary for
+#' decision-makers. The bundled rubric (see [mb_schedule_table()] with table
 #' `"confidence"`) is *not a direct quotation from the Magenta
-#' Book*. It is a magentabook synthesis of cross-What-Works-Centre
-#' confidence-rating traditions: Education Endowment Foundation
-#' (5 padlocks), Early Intervention Foundation (Foundation
-#' Standards), College of Policing (1-5 scale), and the Justice
-#' Data Lab (red / amber / green). The three-level high / medium /
+#' Book*, nor from any What Works Centre, whose scales differ from it and
+#' from each other: the Education Endowment Foundation gives trials 0 to
+#' 5 padlocks, for example. The three-level high / medium /
 #' low structure is designed for HMG decision-grade reporting and
 #' aligns with the value-for-money framing of the Magenta Book
 #' (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3).
@@ -42,10 +39,8 @@
 #' and Annex A Section A3.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
 #'
-#' Education Endowment Foundation. Padlock evidence ratings.
-#'
-#' Early Intervention Foundation (2021). Foundation Standards of
-#' Evidence.
+#' Education Endowment Foundation (2019). Classifying the security of EEF
+#' findings.
 #'
 #' @family confidence
 #' @seealso [mb_confidence_summary()], [mb_sms_rate()].

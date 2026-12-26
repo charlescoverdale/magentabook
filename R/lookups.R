@@ -21,7 +21,7 @@ mb_data_versions <- function() {
 #' Expose internal lookup tables
 #'
 #' Returns one of the bundled lookup tables: the Maryland SMS
-#' rubric, the Magenta Book confidence rubric, the ICC reference
+#' rubric, the package's confidence rubric, the ICC reference
 #' table, or the evaluation question taxonomy.
 #'
 #' @param table Character scalar. One of `"sms"`, `"confidence"`,

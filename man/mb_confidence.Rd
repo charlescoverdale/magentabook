@@ -2,7 +2,7 @@
 % Please edit documentation in R/confidence.R
 \name{mb_confidence}
 \alias{mb_confidence}
-\title{Structured Magenta Book confidence rating}
+\title{Structured confidence rating}
 \usage{
 mb_confidence(
   rating = c("high", "medium", "low"),
@@ -44,15 +44,12 @@ strength, methodological quality, and generalisability, and a
 free-text rationale.
 }
 \details{
-Magenta Book confidence ratings translate evidence into
-decision-grade summaries for ministers and senior officials. The
-bundled rubric (see \code{\link[=mb_schedule_table]{mb_schedule_table()}} with table
+A confidence rating turns the evidence on a question into a summary for
+decision-makers. The bundled rubric (see \code{\link[=mb_schedule_table]{mb_schedule_table()}} with table
 \code{"confidence"}) is \emph{not a direct quotation from the Magenta
-Book}. It is a magentabook synthesis of cross-What-Works-Centre
-confidence-rating traditions: Education Endowment Foundation
-(5 padlocks), Early Intervention Foundation (Foundation
-Standards), College of Policing (1-5 scale), and the Justice
-Data Lab (red / amber / green). The three-level high / medium /
+Book}, nor from any What Works Centre, whose scales differ from it and
+from each other: the Education Endowment Foundation gives trials 0 to
+5 padlocks, for example. The three-level high / medium /
 low structure is designed for HMG decision-grade reporting and
 aligns with the value-for-money framing of the Magenta Book
 (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3).
@@ -73,15 +70,13 @@ on Evaluation. Chapter 3.6 on value for money evaluation methods
 and Annex A Section A3.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 
-Education Endowment Foundation. Padlock evidence ratings.
-
-Early Intervention Foundation (2021). Foundation Standards of
-Evidence.
+Education Endowment Foundation (2019). Classifying the security of EEF
+findings.
 }
 \seealso{
 \code{\link[=mb_confidence_summary]{mb_confidence_summary()}}, \code{\link[=mb_sms_rate]{mb_sms_rate()}}.
 
-Other confidence: 
-\code{\link{mb_confidence_summary}()}
+Other confidence:
+\code{\link[=mb_confidence_summary]{mb_confidence_summary()}}
 }
 \concept{confidence}

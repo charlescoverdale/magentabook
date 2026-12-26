@@ -52,11 +52,11 @@ mb_sample_size(type = "proportion", p1 = 0.40, p2 = 0.50, power = 0.8)
 \seealso{
 \code{\link[=mb_power]{mb_power()}}, \code{\link[=mb_mde]{mb_mde()}}, \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
 
-Other power: 
-\code{\link{mb_cluster_design}()},
-\code{\link{mb_icc_reference}()},
-\code{\link{mb_mde}()},
-\code{\link{mb_power}()},
-\code{\link{mb_stepped_wedge}()}
+Other power:
+\code{\link[=mb_cluster_design]{mb_cluster_design()}},
+\code{\link[=mb_icc_reference]{mb_icc_reference()}},
+\code{\link[=mb_mde]{mb_mde()}},
+\code{\link[=mb_power]{mb_power()}},
+\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}
 }
 \concept{power}

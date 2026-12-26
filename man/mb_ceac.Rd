@@ -45,11 +45,11 @@ curves. Health Economics 10(8). \url{doi:10.1002/hec.635}.
 \seealso{
 \code{\link[=mb_inb]{mb_inb()}}, \code{\link[=mb_icer]{mb_icer()}}.
 
-Other cost-effectiveness: 
-\code{\link{mb_cea}()},
-\code{\link{mb_daly}()},
-\code{\link{mb_icer}()},
-\code{\link{mb_inb}()},
-\code{\link{mb_qaly}()}
+Other cost-effectiveness:
+\code{\link[=mb_cea]{mb_cea()}},
+\code{\link[=mb_daly]{mb_daly()}},
+\code{\link[=mb_icer]{mb_icer()}},
+\code{\link[=mb_inb]{mb_inb()}},
+\code{\link[=mb_qaly]{mb_qaly()}}
 }
 \concept{cost-effectiveness}

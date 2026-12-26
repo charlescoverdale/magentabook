@@ -1,5 +1,21 @@
 # magentabook (development version)
 
+## Corrected claims about sources
+
+* The help and README no longer say that the Maryland scale is the What
+  Works Network's standard, or that the Education Endowment Foundation,
+  the College of Policing, the Early Intervention Foundation and the
+  Justice Data Lab use it. The first two have scales of their own. The
+  What Works Centre for Local Economic Growth does use an adjusted form.
+
+* `mb_confidence()`: the three-level rubric was written for this package.
+  It is not a synthesis of What Works Centre scales, and the Magenta Book
+  has no confidence ratings.
+
+* `mb_balance_table()`: the averaged-SD form is Austin's (2009). Stuart
+  (2010) divides by the treated group's SD. The Magenta Book does not
+  ask for a balance table.
+
 ## Bug fixes
 
 These came from an audit of every exported function against independent

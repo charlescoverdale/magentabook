@@ -67,8 +67,8 @@ series analysis.
 \seealso{
 \code{\link[=mb_did_2x2]{mb_did_2x2()}}, \code{\link[=mb_event_study]{mb_event_study()}}.
 
-Other estimators: 
-\code{\link{mb_did_2x2}()},
-\code{\link{mb_event_study}()}
+Other estimators:
+\code{\link[=mb_did_2x2]{mb_did_2x2()}},
+\code{\link[=mb_event_study]{mb_event_study()}}
 }
 \concept{estimators}

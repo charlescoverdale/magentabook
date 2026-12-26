@@ -62,11 +62,11 @@ Health Care Programmes (4th ed.). Oxford University Press.
 \seealso{
 \code{\link[=mb_cea]{mb_cea()}}, \code{\link[=mb_ceac]{mb_ceac()}}, \code{\link[=mb_inb]{mb_inb()}}.
 
-Other cost-effectiveness: 
-\code{\link{mb_cea}()},
-\code{\link{mb_ceac}()},
-\code{\link{mb_daly}()},
-\code{\link{mb_inb}()},
-\code{\link{mb_qaly}()}
+Other cost-effectiveness:
+\code{\link[=mb_cea]{mb_cea()}},
+\code{\link[=mb_ceac]{mb_ceac()}},
+\code{\link[=mb_daly]{mb_daly()}},
+\code{\link[=mb_inb]{mb_inb()}},
+\code{\link[=mb_qaly]{mb_qaly()}}
 }
 \concept{cost-effectiveness}

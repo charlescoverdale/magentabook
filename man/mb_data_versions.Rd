@@ -22,7 +22,7 @@ mb_data_versions()
 \seealso{
 \code{\link[=mb_schedule_table]{mb_schedule_table()}}.
 
-Other lookups: 
-\code{\link{mb_schedule_table}()}
+Other lookups:
+\code{\link[=mb_schedule_table]{mb_schedule_table()}}
 }
 \concept{lookups}

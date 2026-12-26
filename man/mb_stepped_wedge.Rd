@@ -95,11 +95,11 @@ trial: rationale, design, analysis, and reporting. BMJ 350.
 \seealso{
 \code{\link[=mb_cluster_design]{mb_cluster_design()}}, \code{\link[=mb_icc_reference]{mb_icc_reference()}}.
 
-Other power: 
-\code{\link{mb_cluster_design}()},
-\code{\link{mb_icc_reference}()},
-\code{\link{mb_mde}()},
-\code{\link{mb_power}()},
-\code{\link{mb_sample_size}()}
+Other power:
+\code{\link[=mb_cluster_design]{mb_cluster_design()}},
+\code{\link[=mb_icc_reference]{mb_icc_reference()}},
+\code{\link[=mb_mde]{mb_mde()}},
+\code{\link[=mb_power]{mb_power()}},
+\code{\link[=mb_sample_size]{mb_sample_size()}}
 }
 \concept{power}

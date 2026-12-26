@@ -36,7 +36,7 @@ mb_confidence_summary(c1, c2)
 \seealso{
 \code{\link[=mb_confidence]{mb_confidence()}}.
 
-Other confidence: 
-\code{\link{mb_confidence}()}
+Other confidence:
+\code{\link[=mb_confidence]{mb_confidence()}}
 }
 \concept{confidence}

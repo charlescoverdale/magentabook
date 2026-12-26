@@ -18,13 +18,9 @@ data_versions <- data.frame(
       "Numeric levels 1-5 are the original Maryland Scientific Methods Scale."
     ),
     paste(
-      "Synthesised from What Works Centre confidence-rating traditions:",
-      "Education Endowment Foundation (5 padlocks), Early Intervention",
-      "Foundation (Foundation Standards), College of Policing (1-5 scale),",
-      "and the Justice Data Lab (red / amber / green). Three-level high /",
-      "medium / low structure adopted to align with HM Treasury Magenta",
-      "Book (2026) Chapter 3.6 and Annex A Section A3 on value-for-money",
-      "evaluation methods."
+      "Written for magentabook. Three-level high / medium / low structure",
+      "chosen to fit HM Treasury Magenta Book (2026) Chapter 3.6 and",
+      "Annex A Section A3 on value-for-money evaluation methods."
     ),
     paste(
       "Hedges & Hedberg (2007) Table 2 for school attainment; Adams,",
@@ -43,13 +39,13 @@ data_versions <- data.frame(
   notes = c(
     paste(
       "Numeric levels 1-5 are direct from Sherman et al. (1997). Word",
-      "labels (Weakest / Weak / Moderate / Strong / Strongest) follow",
-      "What Works UK / Education Endowment Foundation convention.",
+      "labels (Weakest / Weak / Moderate / Strong / Strongest) are",
+      "magentabook's own.",
       "Design examples and typical-use columns are magentabook synthesis."
     ),
     paste(
-      "Not a direct quotation from the Magenta Book. magentabook",
-      "synthesis of cross-What-Works-Centre confidence-rating traditions.",
+      "Not a direct quotation from the Magenta Book, nor any What Works",
+      "Centre's scale.",
       "Three-level structure designed for Treasury / consultancy",
       "decision-grade reporting."
     ),

@@ -40,10 +40,10 @@ mb_stakeholders(
 \seealso{
 \code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}}.
 
-Other planning: 
-\code{\link{mb_balance_table}()},
-\code{\link{mb_counterfactual}()},
-\code{\link{mb_evaluation_plan}()},
-\code{\link{mb_questions}()}
+Other planning:
+\code{\link[=mb_balance_table]{mb_balance_table()}},
+\code{\link[=mb_counterfactual]{mb_counterfactual()}},
+\code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}},
+\code{\link[=mb_questions]{mb_questions()}}
 }
 \concept{planning}

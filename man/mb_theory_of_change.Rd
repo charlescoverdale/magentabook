@@ -82,8 +82,8 @@ on theory-based methods for impact evaluation.
 \seealso{
 \code{\link[=mb_logframe]{mb_logframe()}}, \code{\link[=mb_assumptions]{mb_assumptions()}}.
 
-Other theory of change: 
-\code{\link{mb_assumptions}()},
-\code{\link{mb_logframe}()}
+Other theory of change:
+\code{\link[=mb_assumptions]{mb_assumptions()}},
+\code{\link[=mb_logframe]{mb_logframe()}}
 }
 \concept{theory of change}

@@ -54,7 +54,7 @@ for use within an evaluation. Section A1.2 on realist evaluation.
 \seealso{
 \code{\link[=mb_contribution_claim]{mb_contribution_claim()}}.
 
-Other realist: 
-\code{\link{mb_contribution_claim}()}
+Other realist:
+\code{\link[=mb_contribution_claim]{mb_contribution_claim()}}
 }
 \concept{realist}

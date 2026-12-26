@@ -28,7 +28,6 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Imports:
     cli (>= 3.6.0),
     stats,
@@ -49,3 +48,4 @@ Config/testthat/edition: 3
 URL: https://github.com/charlescoverdale/magentabook
 BugReports: https://github.com/charlescoverdale/magentabook/issues
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0

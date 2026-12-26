@@ -58,11 +58,11 @@ mb_mde(n_per_group = 500, type = "proportion", baseline = 0.4)
 \seealso{
 \code{\link[=mb_power]{mb_power()}}, \code{\link[=mb_sample_size]{mb_sample_size()}}.
 
-Other power: 
-\code{\link{mb_cluster_design}()},
-\code{\link{mb_icc_reference}()},
-\code{\link{mb_power}()},
-\code{\link{mb_sample_size}()},
-\code{\link{mb_stepped_wedge}()}
+Other power:
+\code{\link[=mb_cluster_design]{mb_cluster_design()}},
+\code{\link[=mb_icc_reference]{mb_icc_reference()}},
+\code{\link[=mb_power]{mb_power()}},
+\code{\link[=mb_sample_size]{mb_sample_size()}},
+\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}
 }
 \concept{power}

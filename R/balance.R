@@ -38,25 +38,26 @@
 #' difference is
 #' \deqn{\text{SMD} = \frac{\bar X_T - \bar X_C}{\sqrt{(s_T^2 + s_C^2)/2}}.}
 #'
-#' This is the equal-weighted pooled-SD form recommended by Stuart
-#' (2010) and Austin (2009) for propensity-score balance
-#' diagnostics. It differs from Cohen's d, which uses the
+#' This is the equal-weighted pooled-SD form used by Austin (2009) for
+#' propensity-score balance diagnostics. Stuart (2010) divides by the
+#' treated group's SD instead. It differs from Cohen's d, which uses the
 #' degrees-of-freedom-weighted pooled SD
 #' \eqn{\sqrt{(s_T^2(n_T-1) + s_C^2(n_C-1))/(n_T+n_C-2)}}; the two
 #' agree when \eqn{n_T = n_C}. magentabook ships a cross-validation
 #' test against `cobalt::bal.tab` which uses the same averaged-SD
 #' form.
 #'
-#' Rules of thumb (Cohen 1988; Stuart 2010):
+#' Rules of thumb. There is no agreed cut-off: Austin (2009) reports 0.10
+#' as one that researchers have proposed, and Stuart (2010) gives 0.25,
+#' from Rubin (2001), as the limit for trusting regression adjustment.
 #' - `|SMD| < 0.10`: well balanced
 #' - `0.10 <= |SMD| < 0.25`: meaningful imbalance, consider
 #'   covariate adjustment
 #' - `|SMD| >= 0.25`: serious imbalance, matching or weighting
 #'   recommended
 #'
-#' Magenta Book impact evaluation guidance recommends a balance
-#' table for any quasi-experimental design and as a sense-check
-#' even for randomised designs.
+#' A balance table is useful for any quasi-experimental design, and as a
+#' check on how a randomised one turned out.
 #'
 #' @references
 #' Stuart, E. A. (2010). Matching methods for causal inference: A

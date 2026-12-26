@@ -18,7 +18,7 @@ The guidance covers four core areas:
 - **Quantitative methods**: power and minimum-detectable-effect calculations; randomised, quasi-experimental, and theory-based approaches.
 - **Economic evaluation**: cost per outcome, incremental cost-effectiveness ratios, acceptability curves, QALYs / DALYs.
 
-The Magenta Book is supplemented by sector-specific guidance (DESNZ, DfT, DHSC) and by the What Works Network's confidence-rating taxonomy.
+The Magenta Book is supplemented by annexes and by departments' own guidance.
 
 
 ## How is it used?
@@ -38,7 +38,7 @@ Today, this is mostly assembled in Word documents and spreadsheets, with sample-
 
 ## Why this package?
 
-No existing R or Python package implements the Magenta Book. UK evaluation practitioners hand-roll the same theory-of-change templates, sample-size formulas, and confidence rubrics every project. The arithmetic is simple but the framework is large, and the parameters change: the SMS rubric is a five-level table, ICCs vary by domain, the Magenta Book confidence rubric has three levels with explicit dimensions.
+No existing R or Python package implements the Magenta Book. UK evaluation practitioners hand-roll the same theory-of-change templates, sample-size formulas, and confidence rubrics every project. The arithmetic is simple but the framework is large, and the parameters change: the SMS rubric is a five-level table, ICCs vary by domain, the package's confidence rubric has three levels with explicit dimensions.
 
 `magentabook` solves three problems:
 
@@ -134,8 +134,8 @@ mb_data_versions()
 
 | Dataset | Source | Notes |
 |---|---|---|
-| Maryland SMS rubric | Sherman et al. (1997); not named in Magenta Book (2026) but widely used across UK What Works Centres (EEF, College of Policing, Justice Data Lab) | 1-5 rubric: design examples, causal inference, typical uses |
-| Confidence rubric | Synthesis across What Works Centre traditions | 3-level rubric: evidence strength, methodological quality, generalisability |
+| Maryland SMS rubric | Sherman et al. (1997); not named in Magenta Book (2026), but used in an adjusted form by the What Works Centre for Local Economic Growth | 1-5 rubric: design examples, causal inference, typical uses |
+| Confidence rubric | Written for this package | 3-level rubric: evidence strength, methodological quality, generalisability |
 | ICC reference values | Hedges & Hedberg (2007) for school attainment; Adams et al. (2004) for GP practices; the rest are illustrative | Low / central / high ICCs for planning, not adjusted for prior attainment |
 | Question taxonomy | Magenta Book (2026, Chapter 1.8 and Chapter 2) | 19 canonical evaluation questions tagged by type and method |
 
@@ -148,8 +148,8 @@ Decision-grade use depends on knowing what is a direct quotation and what is a r
 
 | Bundled item | Status | What is verbatim | What is magentabook synthesis |
 |---|---|---|---|
-| **Maryland SMS levels 1-5** | Verbatim numeric scale | The five-level structure is direct from Sherman et al. (1997) | Word labels (Weakest / Weak / Moderate / Strong / Strongest) follow What Works UK / EEF convention. The design-examples and typical-use columns are practitioner-oriented synthesis. |
-| **Magenta Book confidence rubric** | Synthesis | The three-level high / medium / low structure aligns with the value-for-money framing of the Magenta Book (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3) | The full rubric is *not* a direct quotation from the Magenta Book. It is synthesised from EEF (5 padlocks), Early Intervention Foundation (Foundation Standards), College of Policing (1-5 scale), and Justice Data Lab (red / amber / green) confidence traditions. |
+| **Maryland SMS levels 1-5** | Verbatim numeric scale | The five-level structure is direct from Sherman et al. (1997) | Word labels (Weakest / Weak / Moderate / Strong / Strongest) are magentabook's own. The design-examples and typical-use columns are practitioner-oriented synthesis. |
+| **Confidence rubric** | Synthesis | The three-level high / medium / low structure aligns with the value-for-money framing of the Magenta Book (HM Treasury, 2026, Chapter 3.6 and Annex A Section A3) | The full rubric is *not* a direct quotation from the Magenta Book. Nor is it any What Works Centre's scale: those differ from it and from each other. |
 | **ICC reference values** | Mixed | The rows flagged `"table_quote"` in `value_source`: school attainment (Hedges & Hedberg 2007, Table 2, US schools, not adjusted for prior attainment) and GP practice outcomes (Adams et al. 2004) | The other 11 rows, flagged `"illustrative"`, are planning values chosen for this package and not taken from a published source. Compute ICCs from baseline data before relying on either in a published power calculation. |
 | **Question taxonomy** | Verbatim structure | The four types (process, impact, economic, value-for-money) and their canonical questions are from Magenta Book (2026, Chapter 1.8 and Chapter 2) | Sub-types (e.g. "attribution", "fidelity") are conventional categories used across HMG evaluation practice. |
 

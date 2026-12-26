@@ -43,9 +43,9 @@ if (requireNamespace("officer", quietly = TRUE) &&
 \code{\link[=mb_evaluation_report]{mb_evaluation_report()}}, \code{\link[=mb_to_excel]{mb_to_excel()}},
 \code{\link[=mb_to_latex]{mb_to_latex()}}.
 
-Other reporting: 
-\code{\link{mb_evaluation_report}()},
-\code{\link{mb_to_excel}()},
-\code{\link{mb_to_latex}()}
+Other reporting:
+\code{\link[=mb_evaluation_report]{mb_evaluation_report()}},
+\code{\link[=mb_to_excel]{mb_to_excel()}},
+\code{\link[=mb_to_latex]{mb_to_latex()}}
 }
 \concept{reporting}

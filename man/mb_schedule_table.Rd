@@ -15,7 +15,7 @@ A data frame.
 }
 \description{
 Returns one of the bundled lookup tables: the Maryland SMS
-rubric, the Magenta Book confidence rubric, the ICC reference
+rubric, the package's confidence rubric, the ICC reference
 table, or the evaluation question taxonomy.
 }
 \examples{
@@ -27,7 +27,7 @@ mb_schedule_table("questions")
 \seealso{
 \code{\link[=mb_data_versions]{mb_data_versions()}}.
 
-Other lookups: 
-\code{\link{mb_data_versions}()}
+Other lookups:
+\code{\link[=mb_data_versions]{mb_data_versions()}}
 }
 \concept{lookups}

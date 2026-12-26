@@ -1,7 +1,7 @@
 #' Score a study against the Maryland Scientific Methods Scale
 #'
-#' Records an evidence rating against the 1-5 Maryland SMS, the
-#' What Works Network's standard for grading impact evidence.
+#' Records an evidence rating against the 1-5 Maryland SMS, a widely used
+#' scale for how well a study's design supports a causal claim.
 #'
 #' @param level Integer in `1:5`. The Maryland SMS level.
 #' @param study Character scalar. Reference for the study being
@@ -17,10 +17,10 @@
 #'
 #' @details
 #' The Maryland SMS, originally developed by Sherman et al. (1997)
-#' for crime-prevention research, is the foundation for evidence
-#' ratings used by the College of Policing What Works Centre,
-#' the Education Endowment Foundation, the Early Intervention
-#' Foundation, and others.
+#' for crime-prevention research, is used in an adjusted form by the What
+#' Works Centre for Local Economic Growth. Other centres have scales of
+#' their own: the Education Endowment Foundation rates trials from 0 to 5
+#' padlocks, and the College of Policing rates reviews with EMMIE.
 #'
 #' Level 1: cross-sectional or before-after with no comparison.
 #' Level 2: before-after with a non-equivalent comparison group.
@@ -31,8 +31,7 @@
 #'
 #' Provenance note: numeric levels 1-5 are direct from Sherman et
 #' al. (1997). The word labels (Weakest / Weak / Moderate / Strong
-#' / Strongest) follow What Works UK / Education Endowment
-#' Foundation convention and are not direct quotations from the
+#' / Strongest) are magentabook's own and are not quotations from the
 #' original report. The design-examples and typical-use columns of
 #' the bundled rubric are magentabook synthesis, intended as a
 #' practitioner reference rather than a verbatim reproduction.
@@ -45,13 +44,13 @@
 #'
 #' The Maryland Scientific Methods Scale is not named explicitly in
 #' the May 2026 republication of the Magenta Book, but the underlying
-#' hierarchy of evaluation rigour (Sherman et al., 1997) remains
-#' widely used across UK What Works Centres (Education Endowment
-#' Foundation, College of Policing, Justice Data Lab, Early
-#' Intervention Foundation) for rating quasi-experimental designs.
-#' The 2026 edition discusses general method selection in Chapter 3
+#' ranking of designs by rigour is common in UK evaluation. The 2026 edition discusses general method selection in Chapter 3
 #' on evaluation methods and in Annex A.
 #' <https://www.gov.uk/government/publications/the-magenta-book>.
+#'
+#' Mason, D., Nathan, M. and Overman, H. G. The What Works Centre for
+#' Local Economic Growth: some lessons from the first ten years.
+#' <https://discovery.ucl.ac.uk/id/eprint/10175150/>.
 #'
 #' @family Maryland SMS
 #' @seealso [mb_sms_explain()], [mb_confidence()].

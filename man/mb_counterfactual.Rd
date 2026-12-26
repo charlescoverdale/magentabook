@@ -48,10 +48,10 @@ in the absence of the intervention).
 \seealso{
 \code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}}.
 
-Other planning: 
-\code{\link{mb_balance_table}()},
-\code{\link{mb_evaluation_plan}()},
-\code{\link{mb_questions}()},
-\code{\link{mb_stakeholders}()}
+Other planning:
+\code{\link[=mb_balance_table]{mb_balance_table()}},
+\code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}},
+\code{\link[=mb_questions]{mb_questions()}},
+\code{\link[=mb_stakeholders]{mb_stakeholders()}}
 }
 \concept{planning}

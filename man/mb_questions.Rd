@@ -42,10 +42,10 @@ value for money); Chapter 2 on evaluation scoping.
 \seealso{
 \code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}}, \code{\link[=mb_schedule_table]{mb_schedule_table()}}.
 
-Other planning: 
-\code{\link{mb_balance_table}()},
-\code{\link{mb_counterfactual}()},
-\code{\link{mb_evaluation_plan}()},
-\code{\link{mb_stakeholders}()}
+Other planning:
+\code{\link[=mb_balance_table]{mb_balance_table()}},
+\code{\link[=mb_counterfactual]{mb_counterfactual()}},
+\code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}},
+\code{\link[=mb_stakeholders]{mb_stakeholders()}}
 }
 \concept{planning}

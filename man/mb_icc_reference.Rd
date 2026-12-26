@@ -69,11 +69,11 @@ correlation coefficients and sample size. Statistics in Medicine
 \seealso{
 \code{\link[=mb_cluster_design]{mb_cluster_design()}}, \code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}.
 
-Other power: 
-\code{\link{mb_cluster_design}()},
-\code{\link{mb_mde}()},
-\code{\link{mb_power}()},
-\code{\link{mb_sample_size}()},
-\code{\link{mb_stepped_wedge}()}
+Other power:
+\code{\link[=mb_cluster_design]{mb_cluster_design()}},
+\code{\link[=mb_mde]{mb_mde()}},
+\code{\link[=mb_power]{mb_power()}},
+\code{\link[=mb_sample_size]{mb_sample_size()}},
+\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}
 }
 \concept{power}
