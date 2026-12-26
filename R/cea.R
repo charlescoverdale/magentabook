@@ -266,7 +266,9 @@ mb_inb <- function(delta_cost, delta_effect, wtp) {
 #' Drummond, M. F. et al. (2015). Methods for the Economic
 #' Evaluation of Health Care Programmes (4th ed.). OUP.
 #'
-#' NICE (2022). Guide to the methods of technology appraisal.
+#' NICE (2022). NICE technology appraisal and highly specialised
+#' technologies guidance: the manual (PMG36).
+#' <https://www.nice.org.uk/process/pmg36>
 #'
 #' @family cost-effectiveness
 #' @seealso [mb_daly()], [mb_cea()].

@@ -16,6 +16,9 @@
   (2010) divides by the treated group's SD. The Magenta Book does not
   ask for a balance table.
 
+* `mb_qaly()` cites NICE's current manual (PMG36). The title it gave belongs
+  to the 2013 guide that the manual replaced.
+
 ## Bug fixes
 
 These came from an audit of every exported function against independent

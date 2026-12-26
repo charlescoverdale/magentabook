@@ -49,7 +49,9 @@ mb_qaly(utility = c(0.5, 0.7, 0.9), persons = 50)
 Drummond, M. F. et al. (2015). Methods for the Economic
 Evaluation of Health Care Programmes (4th ed.). OUP.
 
-NICE (2022). Guide to the methods of technology appraisal.
+NICE (2022). NICE technology appraisal and highly specialised
+technologies guidance: the manual (PMG36).
+\url{https://www.nice.org.uk/process/pmg36}
 }
 \seealso{
 \code{\link[=mb_daly]{mb_daly()}}, \code{\link[=mb_cea]{mb_cea()}}.
