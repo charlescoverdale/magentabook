@@ -1,278 +1,140 @@
 ---
-title: "Designing a Magenta Book evaluation"
+title: "Size a study, then compare the options"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Designing a Magenta Book evaluation}
+  %\VignetteIndexEntry{Size a study, then compare the options}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 3.5)
+```
+
+This guide follows one made-up programme from planning to results. A jobcentre
+programme offers extra help to people out of work. Without it, 30 percent find a
+job within a year. The question is whether the extra help raises that, and
+whether it is worth the money.
+
+```{r}
 library(magentabook)
 ```
 
-This vignette walks through the four canonical Magenta Book stages for a worked
-example: a hypothetical GBP 50m skills programme aimed at increasing employment
-among long-term unemployed claimants. We move from theory of change to evaluation
-plan to power calculation to confidence rating, all in one R session.
+## How many people?
 
-The package is aligned with the May 2026 republication of the
-[Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) and
-the accompanying Annex A on analytical methods. Coverage of new 2026 content
-(Test and Learn, value-for-money expansion, place-based evaluation, AI in
-evaluation, research transparency) is planned in subsequent releases.
-
-## Stage 1: theory of change
-
-The theory of change links inputs through to long-run impact. `mb_theory_of_change()`
-captures the five canonical Magenta Book levels plus assumptions and external
-factors.
+Suppose a rise from 30 to 35 percent is the smallest that would justify the
+programme. If each person were assigned at random:
 
 ```{r}
-toc <- mb_theory_of_change(
-  inputs     = c("GBP 50m grant", "12 FTE programme team",
-                 "Partnership with Jobcentre Plus"),
-  activities = c("Design training curriculum",
-                 "Deliver workshops in 50 sites",
-                 "Provide ongoing mentoring"),
-  outputs    = c("500 workshops delivered",
-                 "8000 attendees",
-                 "5000 completed mentoring blocks"),
-  outcomes   = c("Improved employability skills",
-                 "Increased job-search confidence",
-                 "Higher application rates"),
-  impact     = "Higher 12-month employment among long-term unemployed",
-  assumptions = c(
-    "Workshops cause skills uplift (not just selection of motivated attendees)",
-    "Skills uplift translates into application behaviour",
-    "Local labour markets absorb the additional applicants"
-  ),
-  external_factors = c(
-    "Macro labour market remains broadly stable",
-    "No competing employability programme launches in same areas"
-  ),
-  name = "Skills uplift programme"
-)
-toc
+n <- mb_sample_size(type = "proportion", p1 = 0.30, p2 = 0.35)
+n
 ```
 
-Pivoting to a logframe with indicators, means of verification, and risks:
+That is the number in each arm, for 80 percent power at the 5 percent level.
+
+## How many jobcentres?
+
+The programme changes how a whole jobcentre works, so jobcentres are assigned
+rather than people. People at the same jobcentre have similar chances, so each
+one adds less information. The intra-class correlation (ICC) measures how
+similar they are. Here it is assumed to be 0.04. A real study should estimate it
+from past data on the same outcome. `mb_icc_reference()` has published values
+for schools and GP practices, as a guide to size.
+
+`mb_cluster_design()` takes the effect in standard deviations. For two
+percentages that is Cohen's *h*:
 
 ```{r}
-mb_logframe(
-  toc,
-  indicators = list(
-    outputs  = c("Workshops delivered", "Attendees per workshop"),
-    outcomes = c("Skills score (post)", "Application count"),
-    impact   = "Employment rate at 12 months"
-  ),
-  mov = list(
-    outputs  = "Programme delivery log",
-    outcomes = c("Pre/post survey", "DWP admin data"),
-    impact   = "Linked HMRC PAYE records"
-  ),
-  risks = list(
-    outputs  = "Attendance below planned levels",
-    outcomes = "Self-report bias in skills score",
-    impact   = "Macro shock confounds the estimate"
-  )
-)
-```
-
-The high-criticality assumptions belong in a separate register:
-
-```{r}
-mb_assumptions(
-  level = c("activities", "outcomes", "impact"),
-  description = c(
-    "Workshops are well-attended",
-    "Skills uplift translates into job entry",
-    "Employment rise persists at 12 months"
-  ),
-  evidence = c(
-    "Pilot attendance was 80%",
-    "Indirect: similar programmes show 0.3 SD effect",
-    "Limited evidence on longer-run persistence"
-  ),
-  criticality = c("medium", "high", "high")
-)
-```
-
-## Stage 2: evaluation plan
-
-Tag the evaluation questions by Magenta Book type:
-
-```{r}
-qs <- mb_questions(
-  text = c(
-    "Did the programme cause higher 12-month employment",
-    "How large is the effect, and for whom",
-    "Was delivery faithful to the design",
-    "What was the cost per additional job"
-  ),
-  type     = c("impact", "impact", "process", "economic"),
-  priority = c("primary", "secondary", "secondary", "primary")
-)
-qs
-```
-
-Pin down the counterfactual:
-
-```{r}
-cf <- mb_counterfactual(
-  definition  = "Eligible non-applicants matched on age, prior unemployment duration, and region",
-  source      = "quasi-experimental",
-  credibility = "Moderate; selection on observables only, but rich admin covariates available"
-)
-cf
-```
-
-Map stakeholders for governance:
-
-```{r}
-mb_stakeholders(
-  name = c("HM Treasury", "DWP", "Local authorities", "What Works Centre"),
-  role = c("Funder", "Policy lead", "Delivery", "Synthesis"),
-  raci = c("A", "R", "C", "I"),
-  interest  = c(5, 5, 4, 3),
-  influence = c(5, 5, 3, 2)
-)
-```
-
-Bundle into a plan:
-
-```{r}
-plan <- mb_evaluation_plan(
-  scope = "GBP 50m programme, 50 sites, 2026-2029",
-  questions = qs,
-  methods = c(
-    impact   = "Difference-in-differences with matched comparison group",
-    process  = "Mixed-methods implementation review",
-    economic = "Cost per job, with QALY-adjusted variant"
-  ),
-  timing = c(baseline = "2026-Q1", midline = "2027-Q4", endline = "2029-Q2"),
-  governance = "Joint HMT / DWP steering group; peer review by What Works Centre",
-  budget = 1.5e6
-)
+h <- 2 * asin(sqrt(0.35)) - 2 * asin(sqrt(0.30))
+plan <- mb_cluster_design(individuals_per_cluster = 50, icc = 0.04, effect_size = h)
 plan
 ```
 
-## Stage 3: power and sample size
+The trial needs `r plan$clusters_per_arm` jobcentres in each arm, or
+`r format(plan$clusters_per_arm * 50, big.mark = ",")` people, against
+`r format(n, big.mark = ",")` if people were assigned one by one.
 
-The Magenta Book stresses that an evaluation is only worth running if it can
-detect effects of policy-relevant size. We size the study assuming a target
-detectable effect of 5 percentage points on the employment rate, baseline
-employment of 30 percent, and 80 percent power.
-
-Naive (individual-level) sample size:
+What if only 25 jobcentres in each arm can take part?
 
 ```{r}
-mb_sample_size(
-  type = "proportion", p1 = 0.30, p2 = 0.35,
-  power = 0.8, alpha = 0.05
-)
+small <- mb_cluster_design(individuals_per_cluster = 50, icc = 0.04,
+                           n_clusters = 25, effect_size = h)
+small$power
+
+# The smallest effect it can detect, turned back into percentage points
+100 * (sin(small$mde / 2 + asin(sqrt(0.30)))^2 - 0.30)
 ```
 
-But the programme is delivered in clusters (sites), so we need to inflate by
-the design effect. We assume a Jobcentre-level ICC of 0.04, the bundled value
-for job entry. It is illustrative, so a real study should estimate its own:
+With 25 in each arm, the trial would miss a true rise of 5 points more often than
+it found it. `r stopifnot(small$power < 0.5)`
+
+## What if every jobcentre gets it in the end?
+
+In a stepped-wedge trial, jobcentres start in turn and all finish with the
+programme. Here five start at each of four steps, and 50 new people are measured
+at each jobcentre in each of the five periods:
 
 ```{r}
-mb_icc_reference("employment")
-mb_cluster_design(individuals_per_cluster = 50, icc = 0.04, n_clusters = 25)
+sw <- mb_stepped_wedge(steps = 5, clusters_per_step = 5,
+                       individuals_per_cluster = 50, icc = 0.04)
+sw$n_total
+
+mde <- mb_mde(n_per_group = sw$n_total / sw$deff_sw / 2, type = "proportion",
+              baseline = 0.30)
+100 * mde
 ```
 
-The design effect is a meaningful uplift; we would need roughly that multiple
-of the naive N per arm. Alternatively, a stepped-wedge design could fit a
-staggered rollout, in which five sites start the programme at each of four
-steps:
+With 20 jobcentres it can detect a rise of `r round(100 * mde, 1)` points. That
+assumes that the programme works at once and by the same amount at every step.
+
+## What can the design show?
+
+Assigning jobcentres at random, all at once or in steps, puts the trial at the top
+of the Maryland Scientific Methods Scale:
 
 ```{r}
-mb_stepped_wedge(
-  steps = 5, clusters_per_step = 5,
-  individuals_per_cluster = 50, icc = 0.04
-)
+mb_sms_explain(5)
 ```
 
-What is the smallest effect we can detect with the planned design?
+## Is it worth the money?
+
+Suppose the trial finds that, for every 1,000 people, usual help costs GBP 0.8m
+and puts 300 into work, and the extra help costs GBP 1.1m and puts 350 into work:
 
 ```{r}
-mb_mde(
-  n_per_group = 600, type = "proportion",
-  baseline = 0.30, power = 0.8
-)
+result <- mb_icer(cost_a = 8e5, effect_a = 300, cost_b = 1.1e6, effect_b = 350,
+                  wtp = c(5000, 10000), label_a = "Usual help", label_b = "Extra help")
+result
 ```
 
-## Stage 4: rate the evidence
+Each extra job costs GBP `r format(result$icer, big.mark = ",")`. The programme
+is worth it if a job is valued at more than that. Costs and effects should cover
+the same years, in the same prices, discounted the same way.
 
-Once the evaluation has run, score it on the Maryland SMS:
+The trial's estimates are uncertain. With draws of the extra cost and the extra
+jobs, from a bootstrap or a model, `mb_ceac()` gives the chance that the
+programme is worth its cost, at each value of a job:
+
+```{r, fig.alt = "Line chart. The chance that the extra help is worth its cost rises from zero when a job is valued at nothing to about nine in ten at GBP 20,000."}
+set.seed(1)
+extra_cost <- rnorm(5000, mean = 300000, sd = 30000)
+extra_jobs <- rnorm(5000, mean = 50, sd = 25)
+curve <- mb_ceac(extra_cost, extra_jobs, wtp_grid = seq(0, 20000, by = 1000))
+plot(curve, type = "l", ylim = c(0, 1), las = 1,
+     xlab = "Value of one more person in work (GBP)",
+     ylab = "Chance it is worth the cost")
+```
+
+## Health effects
+
+For health programmes the effect is often counted in quality-adjusted life
+years. Two years at 0.6 and three at 0.8, for 100 people, discounted at 3.5
+percent a year:
 
 ```{r}
-sms <- mb_sms_rate(
-  level  = 4,
-  study  = "Smith et al. (2029) Skills uplift evaluation",
-  design = "Difference-in-differences with matched comparison",
-  notes  = "Parallel trends supported by 4 pre-period observations; cluster-robust SEs"
-)
-sms
+mb_qaly(utility = c(0.6, 0.6, 0.8, 0.8, 0.8), persons = 100, discount_rate = 0.035)
 ```
 
-Record a structured confidence rating:
-
-```{r}
-conf_main <- mb_confidence(
-  rating                 = "medium",
-  question               = "Did the programme raise 12-month employment",
-  evidence_strength      = "One Level 4 DiD (n = 12000); supportive Level 3 cohort study",
-  methodological_quality = "Adequate; parallel trends plausible; some attrition concerns",
-  generalisability       = "Established across 50 sites in two regions",
-  rationale              = "Effect direction consistent across two studies but limited replication outside the programme footprint"
-)
-conf_main
-
-conf_process <- mb_confidence(
-  rating                 = "high",
-  question               = "Was the programme implemented faithfully",
-  evidence_strength      = "Mixed-methods process evaluation; 50-site fidelity audit",
-  methodological_quality = "Strong; documented fidelity protocol with inter-rater reliability",
-  generalisability       = "All sites covered",
-  rationale              = "Comprehensive coverage; consistent fidelity scores"
-)
-
-mb_confidence_summary(conf_main, conf_process)
-```
-
-## Bringing it together
-
-A single `mb_report` object aggregates everything:
-
-```{r}
-report <- mb_evaluation_report(
-  plan       = plan,
-  toc        = toc,
-  sms        = sms,
-  confidence = list(conf_main, conf_process),
-  name       = "Skills uplift evaluation"
-)
-report
-```
-
-Export to LaTeX for a one-pager:
-
-```{r}
-cat(mb_to_latex(report, caption = "Skills uplift evaluation summary"))
-```
-
-Word and Excel exports are available via `mb_to_word()` and `mb_to_excel()`
-(both require optional packages: `officer` + `flextable`, and `openxlsx`
-respectively).
-
-## Reproducibility
-
-Every result object stamps the package vintage. Bundled rubric and reference
-tables expose their source via `mb_data_versions()`:
-
-```{r}
-mb_data_versions()
-```
+The rate depends on whose rules apply. The
+[greenbook](https://CRAN.R-project.org/package=greenbook) package has HM
+Treasury's rates and values.

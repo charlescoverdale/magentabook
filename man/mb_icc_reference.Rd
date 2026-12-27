@@ -2,49 +2,36 @@
 % Please edit documentation in R/power.R
 \name{mb_icc_reference}
 \alias{mb_icc_reference}
-\title{Reference intra-class correlation values}
+\title{Published intra-class correlations}
 \usage{
 mb_icc_reference(domain = NULL)
 }
 \arguments{
-\item{domain}{Optional character scalar. One of \code{"education"},
-\code{"health"}, \code{"employment"}, \code{"local_government"},
-\code{"criminal_justice"}, \code{"housing"}. If \code{NULL} (default),
-returns the entire reference table.}
+\item{domain}{Optional, \code{"education"} or \code{"health"}. Default is both.}
 }
 \value{
 A data frame with columns \code{domain}, \code{outcome},
-\code{unit_of_clustering}, \code{icc_low}, \code{icc_central}, \code{icc_high},
-\code{value_source}, \code{source}, \code{notes}.
+\code{unit_of_clustering}, \code{icc_low}, \code{icc_central}, \code{icc_high}, \code{source} and
+\code{notes}.
 }
 \description{
-Returns bundled reference ICC values for common UK policy
-domains and units of clustering. Use these for evaluation
-planning when domain-specific baseline data are not available.
+Three sets of published intra-class correlations (ICCs), as a starting point
+for \code{\link[=mb_cluster_design]{mb_cluster_design()}} and \code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}. Two are for US schools.
+An ICC estimated from your own baseline data is better.
 }
 \details{
-Values are for planning only. Compute ICCs from baseline data
-wherever you can before finalising a sample size.
+For the two school rows, the three values are the lowest, mean and highest
+of the reading ICCs by grade. They are not adjusted for prior attainment.
+Adjusting for a pretest usually lowers the ICC: in the same table it falls
+from between 0.20 and 0.27 to between 0.07 and 0.17 for kindergarten to
+grade 6.
 
-The \code{value_source} column says where each row comes from:
-\itemize{
-\item \code{"table_quote"}: taken from the published table or abstract named
-in \code{source}. The two school attainment rows use the lowest, mean
-and highest of the grade-level ICCs in the table. The GP practice
-clinical row uses the lower quartile, median and upper quartile.
-\item \code{"illustrative"}: a plausible planning value chosen for this
-package. It is not taken from a published source, so replace it
-with an estimate of your own.
-}
-
-The school attainment values are for US schools and are not adjusted
-for prior attainment. Adjusting for a pretest usually lowers the
-ICC: in the same table it falls from between 0.20 and 0.27 to between
-0.07 and 0.17 for kindergarten to grade 6.
+For GP practices, they are the lower quartile, median and upper quartile
+over 1,039 variables from 31 studies.
 }
 \examples{
 mb_icc_reference()
-mb_icc_reference("education")
+mb_icc_reference("health")$icc_central
 }
 \references{
 Hedges, L. V., Hedberg, E. C. (2007). Intraclass Correlation
@@ -59,16 +46,8 @@ Chinn, S., Campbell, M. J. (2004). Patterns of intra-cluster
 correlation from primary care research to inform study design and
 analysis. Journal of Clinical Epidemiology 57(8).
 \url{doi:10.1016/j.jclinepi.2003.12.013}.
-
-Campbell, M. K., Mollison, J., Grimshaw, J. M. (2001). Cluster
-trials in implementation research: estimation of intracluster
-correlation coefficients and sample size. Statistics in Medicine
-20(3).
-\doi{10.1002/1097-0258(20010215)20:3<391::AID-SIM800>3.0.CO;2-Z}.
 }
 \seealso{
-\code{\link[=mb_cluster_design]{mb_cluster_design()}}, \code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}.
-
 Other power:
 \code{\link[=mb_cluster_design]{mb_cluster_design()}},
 \code{\link[=mb_mde]{mb_mde()}},

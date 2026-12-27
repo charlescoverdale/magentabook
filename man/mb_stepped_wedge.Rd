@@ -7,12 +7,12 @@
 mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
 }
 \arguments{
-\item{steps}{Integer, 3 or more. Number of measurement periods (also
-called \code{T}). Includes the baseline, so clusters cross over at
-\code{T - 1} steps.}
+\item{steps}{Whole number, 3 or more. Number of measurement \emph{periods}
+(also called \code{T}). Includes the baseline, so clusters cross over at
+\code{T - 1} steps: with 5 periods, they cross at 4.}
 
-\item{clusters_per_step}{Numeric. Number of clusters that
-crossover at each step. The trial has \code{T - 1} times this many
+\item{clusters_per_step}{Whole number. Number of clusters that
+cross over at each step. The trial has \code{T - 1} times this many
 clusters.}
 
 \item{individuals_per_cluster}{Numeric. Individuals measured per
@@ -40,6 +40,11 @@ randomised trial relative to an individually-randomised parallel
 design with the same total observations.
 }
 \details{
+The trial is worth \code{n_total / deff_sw} independent observations, half in
+each arm. Pass that half to \code{\link[=mb_mde]{mb_mde()}} for the smallest effect the trial can
+detect, as in the example. It is a large-sample answer, so it is optimistic
+with few clusters.
+
 All comparisons hold the total number of observations fixed. Write
 \eqn{m} for the individuals per cluster per period, \eqn{\rho} for
 the ICC and \eqn{k = T - 1} for the number of steps.
@@ -69,12 +74,11 @@ same time, so the treatment effect cannot be separated from the
 change between periods.
 }
 \examples{
-mb_stepped_wedge(
-  steps = 5,
-  clusters_per_step = 4,
-  individuals_per_cluster = 20,
-  icc = 0.05
-)
+sw <- mb_stepped_wedge(steps = 5, clusters_per_step = 4,
+                       individuals_per_cluster = 20, icc = 0.05)
+sw
+# Smallest effect the trial can detect, in standard deviations
+mb_mde(n_per_group = sw$n_total / sw$deff_sw / 2)
 }
 \references{
 Hussey, M. A., Hughes, J. P. (2007). Design and analysis of
@@ -93,8 +97,6 @@ trial: rationale, design, analysis, and reporting. BMJ 350.
 \url{doi:10.1136/bmj.h391}.
 }
 \seealso{
-\code{\link[=mb_cluster_design]{mb_cluster_design()}}, \code{\link[=mb_icc_reference]{mb_icc_reference()}}.
-
 Other power:
 \code{\link[=mb_cluster_design]{mb_cluster_design()}},
 \code{\link[=mb_icc_reference]{mb_icc_reference()}},

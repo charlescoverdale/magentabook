@@ -1,9 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
-^CITATION\.cff$
 ^cran-comments\.md$
-^data-raw$
 ^\.github$
 ^\.gitignore$
 ^README\.Rmd$
@@ -11,5 +9,5 @@
 ^doc$
 ^Meta$
 ^llms-full\.txt$
-^\.[^/]+$
 ^llms\.txt$
+^\.[^/]+$

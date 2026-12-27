@@ -16,15 +16,16 @@ mb_sample_size(
 )
 }
 \arguments{
-\item{effect_size}{Numeric. The standardised effect size:
-Cohen's \code{d} for \code{type = "mean"}, or Cohen's \code{h} for
-\code{type = "proportion"} (computed automatically if \code{p1} and \code{p2}
-are supplied).}
+\item{effect_size}{Numeric. For \code{type = "mean"}, the difference in
+means, in the units of \code{sd}. With the default \code{sd = 1} this is
+Cohen's \code{d}. For \code{type = "proportion"}, Cohen's \code{h}, or leave it
+out and give \code{p1} and \code{p2}.}
 
-\item{sd}{Numeric. Standard deviation, used only for \code{type = "mean"}. Default \code{1}, in which case \code{effect_size} is interpreted
-in standard deviation units.}
+\item{sd}{Numeric. Common standard deviation, for \code{type = "mean"}
+only. Default \code{1}.}
 
-\item{power}{Numeric in \verb{(0, 1)}. Target power. Default \code{0.8}.}
+\item{power}{Numeric in \verb{(0, 1)}, larger than \code{alpha}. Target power.
+Default \code{0.8}.}
 
 \item{alpha}{Numeric in \verb{(0, 1)}. Significance level. Default
 \code{0.05}.}
@@ -33,13 +34,12 @@ in standard deviation units.}
 
 \item{type}{Character. \code{"mean"} (default) or \code{"proportion"}.}
 
-\item{p1, p2}{Optional numeric in \verb{(0, 1)}. If both supplied (with
-\code{type = "proportion"}), the function computes Cohen's \code{h} and
-ignores \code{effect_size}. Supplying either with \code{type = "mean"} is
-an error.}
+\item{p1, p2}{Optional numeric in \verb{(0, 1)}. The two proportions, for
+\code{type = "proportion"}. Give both, and not \code{effect_size}.}
 }
 \value{
-Integer scalar. Sample size per arm (rounded up).
+The smallest whole number per arm that reaches the target
+power, at least 2.
 }
 \description{
 Given a target effect size, power, and significance level,
@@ -50,8 +50,6 @@ mb_sample_size(effect_size = 0.3, power = 0.8)
 mb_sample_size(type = "proportion", p1 = 0.40, p2 = 0.50, power = 0.8)
 }
 \seealso{
-\code{\link[=mb_power]{mb_power()}}, \code{\link[=mb_mde]{mb_mde()}}, \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
-
 Other power:
 \code{\link[=mb_cluster_design]{mb_cluster_design()}},
 \code{\link[=mb_icc_reference]{mb_icc_reference()}},

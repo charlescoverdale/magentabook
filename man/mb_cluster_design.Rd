@@ -2,42 +2,75 @@
 % Please edit documentation in R/power.R
 \name{mb_cluster_design}
 \alias{mb_cluster_design}
-\title{Cluster-RCT design effect}
+\title{Size a parallel cluster randomised trial}
 \usage{
-mb_cluster_design(individuals_per_cluster, icc, n_clusters = NULL)
+mb_cluster_design(
+  individuals_per_cluster,
+  icc,
+  n_clusters = NULL,
+  effect_size = NULL,
+  power = 0.8,
+  alpha = 0.05
+)
 }
 \arguments{
 \item{individuals_per_cluster}{Numeric. Number of individuals
 sampled per cluster (\code{m}).}
 
 \item{icc}{Numeric in \verb{[0, 1]}. Intra-class correlation
-coefficient. Use \code{\link[=mb_icc_reference]{mb_icc_reference()}} for plausible values.}
+coefficient, best estimated from your own baseline data.}
 
-\item{n_clusters}{Optional numeric. Number of clusters per arm.
-If supplied, returns effective sample size per arm in addition
-to the design effect.}
+\item{n_clusters}{Optional whole number, 2 or more. Number of clusters
+per arm. With one per arm, the effect cannot be told from the cluster.}
+
+\item{effect_size}{Optional numeric. The effect in standard deviations
+of the individual outcome (Cohen's \code{d}). For two proportions use
+Cohen's \code{h}, \code{2 * asin(sqrt(p1)) - 2 * asin(sqrt(p2))}.}
+
+\item{power}{Numeric in \verb{(0, 1)}. Target power. Default \code{0.8}.}
+
+\item{alpha}{Numeric in \verb{(0, 1)}. Two-sided significance level.
+Default \code{0.05}.}
 }
 \value{
-A list with elements \code{deff} and (if \code{n_clusters}
-supplied) \code{n_total_per_arm} and \code{n_effective_per_arm}.
+A list with:
+\itemize{
+\item \code{deff}: the design effect.
+\item \code{n_total_per_arm}, \code{n_effective_per_arm}: individuals per arm, and
+the number of independent individuals they are worth, if \code{n_clusters}
+is given.
+\item \code{mde}: the smallest detectable effect in standard deviations, if
+\code{n_clusters} is given.
+\item \code{clusters_per_arm}: the clusters needed for the target power, if
+\code{effect_size} is given.
+\item \code{power}: the power of the design, if both are given.
+}
 }
 \description{
-Computes the design effect (DEFF) for a parallel cluster
-randomised trial: how much the variance of the treatment effect
-inflates relative to an individually-randomised design with the
-same total sample size, due to within-cluster correlation.
+Computes the design effect of a trial that assigns whole groups, such
+as schools or GP practices, and from it the effect the trial can detect,
+its power, or the number of clusters it needs.
 }
 \details{
 \deqn{\text{DEFF} = 1 + (m - 1) \, \rho}
 where \code{m} is the cluster size and \code{rho} is the ICC. The
-effective sample size for power is \code{n_total / DEFF}.
+effective sample size is \code{n_total / DEFF}.
 
-Standard reference values for \code{rho} across UK policy domains
-are bundled and accessible via \code{\link[=mb_icc_reference]{mb_icc_reference()}}.
+Power and the detectable effect allow for the number of clusters, which
+sets the degrees of freedom of the test: \eqn{2(k - 1)} for \eqn{k}
+clusters per arm. Passing \code{n_effective_per_arm} to \code{\link[=mb_mde]{mb_mde()}} or
+\code{\link[=mb_power]{mb_power()}} leaves that out and is too optimistic when clusters are few.
+A design that looks as though it has 80 percent power that way has about
+69 percent with 5 clusters per arm and 56 percent with 3.
+
+The clusters are taken to be the same size. Uneven clusters lower the
+power.
 }
 \examples{
-mb_cluster_design(individuals_per_cluster = 30, icc = 0.05)
+# What can 20 clusters of 30 per arm detect?
 mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, n_clusters = 20)
+# How many clusters does an effect of 0.3 need?
+mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3)
 }
 \references{
 Donner, A., Klar, N. (2000). Design and Analysis of Cluster
@@ -49,9 +82,6 @@ Educational Evaluation and Policy Analysis 29(1).
 \url{doi:10.3102/0162373707299706}.
 }
 \seealso{
-\code{\link[=mb_icc_reference]{mb_icc_reference()}}, \code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}},
-\code{\link[=mb_sample_size]{mb_sample_size()}}.
-
 Other power:
 \code{\link[=mb_icc_reference]{mb_icc_reference()}},
 \code{\link[=mb_mde]{mb_mde()}},

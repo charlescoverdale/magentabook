@@ -2,32 +2,45 @@
 % Please edit documentation in R/sms.R
 \name{mb_sms_explain}
 \alias{mb_sms_explain}
-\title{Explain the Maryland SMS rubric}
+\title{The Maryland Scientific Methods Scale}
 \usage{
 mb_sms_explain(level = NULL)
 }
 \arguments{
-\item{level}{Optional integer in \code{1:5}. If supplied, prints the
-rubric for that single level. If \code{NULL} (default), prints the
-full rubric.}
+\item{level}{Optional, 1 to 5. Default is all five.}
 }
 \value{
-Invisibly, the rubric data frame (filtered to \code{level} if
-supplied). Called for the side-effect of printing.
+Invisibly, a data frame with columns \code{level}, \code{definition} and
+\code{designs}.
 }
 \description{
-Prints the bundled Maryland SMS rubric. Use this when scoring
-studies, training reviewers, or presenting evidence ratings to
-stakeholders.
+Prints the five levels used to judge how far a study design can show cause
+and effect, with examples of the designs that can reach each.
+}
+\details{
+The levels follow the version used by the What Works Centre for Local
+Economic Growth (2016), in this package's words. They are the highest a
+design can reach: a study that carries out its design badly scores lower.
+
+The original scale of Sherman et al. (1997) differs. It puts a
+before-and-after study at Level 2, and some difference-in-differences studies
+at Level 4. Say which version you used.
+
+The 2016 guide names neither interrupted time series nor synthetic controls.
+By its definitions, a time series for the treated group alone is a
+before-and-after study (at most Level 2), and a synthetic control compares
+treated and untreated units before and after (Level 3).
 }
 \examples{
 mb_sms_explain()
-mb_sms_explain(4)
+mb_sms_explain(3)
 }
-\seealso{
-\code{\link[=mb_sms_rate]{mb_sms_rate()}}.
+\references{
+What Works Centre for Local Economic Growth (2016). Guide to scoring evidence
+using the Maryland Scientific Methods Scale. The levels are also at
+\url{https://whatworksgrowth.org/resource-library/the-maryland-scientific-methods-scale-sms/}.
 
-Other Maryland SMS:
-\code{\link[=mb_sms_rate]{mb_sms_rate()}}
+Sherman, L. W., Gottfredson, D. C., MacKenzie, D. L., Eck, J., Reuter, P.,
+Bushway, S. (1997). Preventing Crime: What Works, What Doesn't, What's
+Promising. Report to the US Congress. National Institute of Justice.
 }
-\concept{Maryland SMS}

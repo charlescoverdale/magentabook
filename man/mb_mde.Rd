@@ -15,12 +15,13 @@ mb_mde(
 )
 }
 \arguments{
-\item{n_per_group}{Numeric. Sample size per arm.}
+\item{n_per_group}{Numeric. Sample size per arm, more than 1.}
 
-\item{sd}{Numeric. Standard deviation, used only for \code{type = "mean"}. Default \code{1}, in which case \code{effect_size} is interpreted
-in standard deviation units.}
+\item{sd}{Numeric. Common standard deviation, for \code{type = "mean"}
+only. Default \code{1}.}
 
-\item{power}{Numeric in \verb{(0, 1)}. Target power. Default \code{0.8}.}
+\item{power}{Numeric in \verb{(0, 1)}, larger than \code{alpha}. Target power.
+Default \code{0.8}.}
 
 \item{alpha}{Numeric in \verb{(0, 1)}. Significance level. Default
 \code{0.05}.}
@@ -30,14 +31,14 @@ in standard deviation units.}
 \item{type}{Character. \code{"mean"} (default) or \code{"proportion"}.}
 
 \item{baseline}{Optional numeric in \verb{(0, 1)}. For
-\code{type = "proportion"}, the baseline proportion \code{p1} against
+\code{type = "proportion"}, the baseline proportion against
 which the MDE is calculated. The MDE is then returned in
 absolute proportion-point units, as an increase from the
 baseline. Supplying it with \code{type = "mean"} is an error.}
 }
 \value{
 Numeric scalar. The minimum detectable effect in the
-units implied by \code{type}: standard deviation units (\code{type = "mean"}, with \code{sd = 1}) or absolute proportion-point difference
+units implied by \code{type}: the units of \code{sd} (\code{type = "mean"}), absolute proportion-point difference
 (\code{type = "proportion"} with \code{baseline} supplied), or Cohen's \code{h}
 (\code{type = "proportion"} without \code{baseline}).
 }
@@ -50,14 +51,16 @@ can reliably detect.
 With a high baseline and a small sample, even an increase to 100
 percent can fall short of the target power. No detectable increase
 then exists and the function stops.
+
+For proportions near 0 or 1 the answer is loose at small samples. With
+100 per arm and a baseline of 1 percent, the detectable increase it
+gives has less than 80 percent power by a chi-squared or exact test.
 }
 \examples{
 mb_mde(n_per_group = 200)
 mb_mde(n_per_group = 500, type = "proportion", baseline = 0.4)
 }
 \seealso{
-\code{\link[=mb_power]{mb_power()}}, \code{\link[=mb_sample_size]{mb_sample_size()}}.
-
 Other power:
 \code{\link[=mb_cluster_design]{mb_cluster_design()}},
 \code{\link[=mb_icc_reference]{mb_icc_reference()}},

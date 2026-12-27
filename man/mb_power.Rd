@@ -16,15 +16,15 @@ mb_power(
 )
 }
 \arguments{
-\item{n_per_group}{Numeric. Sample size per arm.}
+\item{n_per_group}{Numeric. Sample size per arm, more than 1.}
 
-\item{effect_size}{Numeric. The standardised effect size:
-Cohen's \code{d} for \code{type = "mean"}, or Cohen's \code{h} for
-\code{type = "proportion"} (computed automatically if \code{p1} and \code{p2}
-are supplied).}
+\item{effect_size}{Numeric. For \code{type = "mean"}, the difference in
+means, in the units of \code{sd}. With the default \code{sd = 1} this is
+Cohen's \code{d}. For \code{type = "proportion"}, Cohen's \code{h}, or leave it
+out and give \code{p1} and \code{p2}.}
 
-\item{sd}{Numeric. Standard deviation, used only for \code{type = "mean"}. Default \code{1}, in which case \code{effect_size} is interpreted
-in standard deviation units.}
+\item{sd}{Numeric. Common standard deviation, for \code{type = "mean"}
+only. Default \code{1}.}
 
 \item{alpha}{Numeric in \verb{(0, 1)}. Significance level. Default
 \code{0.05}.}
@@ -33,36 +33,30 @@ in standard deviation units.}
 
 \item{type}{Character. \code{"mean"} (default) or \code{"proportion"}.}
 
-\item{p1, p2}{Optional numeric in \verb{(0, 1)}. If both supplied (with
-\code{type = "proportion"}), the function computes Cohen's \code{h} and
-ignores \code{effect_size}. Supplying either with \code{type = "mean"} is
-an error.}
+\item{p1, p2}{Optional numeric in \verb{(0, 1)}. The two proportions, for
+\code{type = "proportion"}. Give both, and not \code{effect_size}.}
 }
 \value{
 Numeric scalar in \verb{(0, 1)}: the power.
 }
 \description{
 Computes statistical power for a two-sample test of equal-sized
-arms, using the large-sample normal approximation. Supports tests
-of two means (with a common standard deviation) or two
-proportions (using Cohen's \code{h} arcsine effect size).
+arms: a t-test of two means with a common standard deviation, or a
+test of two proportions on Cohen's \code{h} arcsine scale.
 }
 \details{
-For two means, power is
-\deqn{1 - \Phi(z_{1-\alpha/s} - d\sqrt{n/2}) + \Phi(-z_{1-\alpha/s} - d\sqrt{n/2})}
-where \eqn{s} is \code{sides} and \eqn{d} is the standardised effect.
-For two proportions, the effect uses the arcsine variance-stabilising
-transform: \eqn{h = 2\arcsin\sqrt{p_1} - 2\arcsin\sqrt{p_2}}.
+For two means, power comes from the noncentral t distribution on
+\eqn{2n - 2} degrees of freedom, with noncentrality
+\eqn{d\sqrt{n/2}}, as in \code{\link[stats:power.t.test]{stats::power.t.test()}} with \code{strict = TRUE}.
 
-Approximation note: this implementation uses the large-sample
-normal approximation. The standard alternative (used by
-\pkg{pwr}::\code{\link[pwr]{pwr.t.test}}) uses the noncentral
-t-distribution. For typical evaluation sample sizes
-(\code{n_per_group >= 50}) the two agree to within 1-2 percentage
-points of power; for \code{n_per_group < 30} the discrepancy is
-larger and \pkg{pwr} should be preferred. magentabook ships
-equivalence tests against \pkg{pwr} (see
-\code{tests/testthat/test-pwr-equivalence.R}).
+For two proportions, it uses the normal distribution and the arcsine
+transform \eqn{h = 2\arcsin\sqrt{p_1} - 2\arcsin\sqrt{p_2}}, as in
+\code{pwr.2p.test()} in the \pkg{pwr} package. That is loose when events
+are rare: with fewer than about 5 expected events per arm, use an
+exact method.
+
+These functions are for trials that assign individuals. If whole
+groups are assigned, use \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
 }
 \examples{
 mb_power(n_per_group = 200, effect_size = 0.3)
@@ -72,19 +66,11 @@ mb_power(n_per_group = 500, type = "proportion", p1 = 0.40, p2 = 0.50)
 Cohen, J. (1988). Statistical Power Analysis for the
 Behavioral Sciences (2nd ed.). Lawrence Erlbaum.
 
-Champely, S. (2020). pwr: Basic Functions for Power Analysis.
-R package version 1.3-0.
-\url{https://CRAN.R-project.org/package=pwr}.
-
 HM Treasury (2026). The Magenta Book: Central Government Guidance
-on Evaluation. Chapter 3 on evaluation methods; further guidance
-on power analysis in the Transparency in Government Evaluation
-Research (TIGER) annex.
+on Evaluation. Section 3.5.1 on power calculations.
 \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
-\code{\link[=mb_mde]{mb_mde()}}, \code{\link[=mb_sample_size]{mb_sample_size()}}, \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
-
 Other power:
 \code{\link[=mb_cluster_design]{mb_cluster_design()}},
 \code{\link[=mb_icc_reference]{mb_icc_reference()}},

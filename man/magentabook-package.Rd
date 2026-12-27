@@ -4,56 +4,28 @@
 \name{magentabook-package}
 \alias{magentabook}
 \alias{magentabook-package}
-\title{magentabook: HM Treasury Magenta Book Policy Evaluation Primitives}
+\title{magentabook: size policy evaluations and compare cost-effectiveness}
 \description{
-Implements the framework set out in HM Treasury's Magenta Book
-(HM Treasury, 2026): theory of change, evaluation planning, power
-analysis, Maryland SMS ratings, structured confidence ratings,
-light-weight difference-in-differences and interrupted-time-series
-estimators, and cost-effectiveness analysis. Aligned with the May
-2026 republication of the Magenta Book. Coverage of new 2026
-content (Test and Learn, value-for-money expansion, place-based
-evaluation, AI in evaluation, research transparency) is planned in
-subsequent releases. Designed as the evaluation companion to the
-appraisal package \code{greenbook}.
+Ten functions for two calculations that come up when evaluating a policy
+under HM Treasury's Magenta Book. The package is not an official HM Treasury
+product.
 }
-\section{Function families}{
+\details{
+\strong{How big does the study need to be?} \code{\link[=mb_sample_size]{mb_sample_size()}}, \code{\link[=mb_mde]{mb_mde()}} and
+\code{\link[=mb_power]{mb_power()}} for trials that assign people; \code{\link[=mb_cluster_design]{mb_cluster_design()}} and
+\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}} for trials that assign schools, GP practices or other
+groups; \code{\link[=mb_icc_reference]{mb_icc_reference()}} for published intra-class correlations.
 
-\itemize{
-\item \strong{Theory of change}: \code{\link[=mb_theory_of_change]{mb_theory_of_change()}}, \code{\link[=mb_logframe]{mb_logframe()}},
-\code{\link[=mb_assumptions]{mb_assumptions()}}.
-\item \strong{Planning}: \code{\link[=mb_evaluation_plan]{mb_evaluation_plan()}}, \code{\link[=mb_questions]{mb_questions()}},
-\code{\link[=mb_counterfactual]{mb_counterfactual()}}, \code{\link[=mb_stakeholders]{mb_stakeholders()}}.
-\item \strong{Power and design}: \code{\link[=mb_power]{mb_power()}}, \code{\link[=mb_mde]{mb_mde()}},
-\code{\link[=mb_sample_size]{mb_sample_size()}}, \code{\link[=mb_cluster_design]{mb_cluster_design()}},
-\code{\link[=mb_stepped_wedge]{mb_stepped_wedge()}}, \code{\link[=mb_icc_reference]{mb_icc_reference()}}.
-\item \strong{Maryland SMS}: \code{\link[=mb_sms_rate]{mb_sms_rate()}}, \code{\link[=mb_sms_explain]{mb_sms_explain()}}.
-\item \strong{Confidence}: \code{\link[=mb_confidence]{mb_confidence()}}, \code{\link[=mb_confidence_summary]{mb_confidence_summary()}}.
-\item \strong{Estimators}: \code{\link[=mb_did_2x2]{mb_did_2x2()}}, \code{\link[=mb_its]{mb_its()}}, \code{\link[=mb_event_study]{mb_event_study()}}.
-\item \strong{Cost-effectiveness}: \code{\link[=mb_cea]{mb_cea()}}, \code{\link[=mb_icer]{mb_icer()}}, \code{\link[=mb_ceac]{mb_ceac()}},
-\code{\link[=mb_inb]{mb_inb()}}, \code{\link[=mb_qaly]{mb_qaly()}}, \code{\link[=mb_daly]{mb_daly()}}.
-\item \strong{Realist}: \code{\link[=mb_cmo]{mb_cmo()}}, \code{\link[=mb_contribution_claim]{mb_contribution_claim()}}.
-\item \strong{Reporting}: \code{\link[=mb_evaluation_report]{mb_evaluation_report()}}, \code{\link[=mb_to_word]{mb_to_word()}},
-\code{\link[=mb_to_excel]{mb_to_excel()}}, \code{\link[=mb_to_latex]{mb_to_latex()}}.
-\item \strong{Lookups}: \code{\link[=mb_data_versions]{mb_data_versions()}}, \code{\link[=mb_schedule_table]{mb_schedule_table()}}.
+\strong{Which option is better value?} \code{\link[=mb_icer]{mb_icer()}} compares two options,
+\code{\link[=mb_ceac]{mb_ceac()}} allows for uncertainty and \code{\link[=mb_qaly]{mb_qaly()}} adds up quality-adjusted
+life years.
+
+\code{\link[=mb_sms_explain]{mb_sms_explain()}} prints the five levels of the Maryland Scientific Methods
+Scale, for judging how far a study design can show cause and effect.
 }
-}
-
-\section{Reproducibility}{
-
-Bundled rubric and reference tables in \verb{inst/extdata/} carry
-vintage metadata accessible via \code{\link[=mb_data_versions]{mb_data_versions()}}. Every result
-object records the package version it was produced under.
-}
-
 \references{
-HM Treasury (2026). The Magenta Book: Central Government Guidance
-on Evaluation. London: Crown Copyright.
-\url{https://www.gov.uk/government/publications/the-magenta-book}.
-
-HM Treasury (2026). The Magenta Book: Annex A, Analytical methods
-for use within an evaluation.
-\url{https://www.gov.uk/government/publications/the-magenta-book}.
+HM Treasury (2026). The Magenta Book: Central Government Guidance on
+Evaluation. \url{https://www.gov.uk/government/publications/the-magenta-book}.
 }
 \seealso{
 Useful links:

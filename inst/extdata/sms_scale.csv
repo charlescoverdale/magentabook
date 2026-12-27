@@ -1,0 +1,6 @@
+"level","definition","designs"
+1,"The treated group is compared with an untreated group at one point in time, or with itself before the policy. No adjustment for other differences.","Simple cross-sectional comparison; simple before-and-after comparison"
+2,"As Level 1, with adequate control variables or matching to adjust for differences between groups or over time.","Cross-sectional regression; propensity score matching on one period; before-and-after with controls"
+3,"The treated group is compared before and after, and with a comparison group argued and shown to be similar. Unobserved differences are still likely.","Difference-in-differences; panel fixed effects; matching combined with difference-in-differences"
+4,"Treatment was as good as random, so the groups can credibly be said to differ only in exposure to it.","Instrumental variables; regression discontinuity"
+5,"Treatment was assigned at random, and the groups are shown to be comparable.","Randomised controlled trial"
