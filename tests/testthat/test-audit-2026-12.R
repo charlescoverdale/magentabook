@@ -227,7 +227,7 @@ test_that("sd must be positive", {
 test_that("the Maryland scale example matches the bundled rubric", {
   rubric <- mb_schedule_table("sms")
   did <- rubric$level[grepl("ifference-in-difference", rubric$design_examples)]
-  rd <- tools::Rd_db("magentabook")[["mb_sms_rate.Rd"]]
+  rd <- help_db("magentabook")[["mb_sms_rate.Rd"]]
   example <- capture.output(tools::Rd2ex(rd))
   level <- as.integer(gsub("\\D", "", grep("level +=", example, value = TRUE)))
   expect_equal(level, did)
