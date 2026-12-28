@@ -25,11 +25,12 @@ was not declared.
 These faults are in version 0.1.1:
 
 * `mb_event_study()` was wrong whenever the data ran beyond the `leads` and
-  `lags` window. With 10 of 20 units treated and a true effect of 1, it gave 0.57.
+  `lags` window. With 12 periods, treatment from period 6 and a true effect of 1,
+  it gave 0.50.
 * `mb_did_2x2()`, `mb_event_study()` and `mb_its()` gave standard errors that were
   too small in common cases: few clusters, or outcomes correlated over time.
-  With one treated cluster out of 20, `mb_did_2x2()` found an effect that was
-  not there 65 percent of the time.
+  In a simulation with one treated cluster out of 20, `mb_did_2x2()` found an
+  effect that was not there 65 percent of the time.
 * `mb_balance_table()` reported a covariate that separates the two groups
   completely as balanced.
 
@@ -45,13 +46,15 @@ These faults are in version 0.1.1:
   interrupted time series at Level 4, and matching at Level 3. The levels now
   follow the version of the scale used by the What Works Centre for Local
   Economic Growth (2016). It puts difference-in-differences at 3 and matching on
-  one period at 2. It does not name interrupted time series, which by its
-  definitions is at most 2.
+  one period at 2. It counts a time series for the treated group alone as a
+  before-and-after study, at most 2.
 
 * `mb_icc_reference()` keeps only the three rows with a published source, and
   gives the published figures. Primary school attainment was 0.15 and is now
-  0.245; secondary was 0.13 and is now 0.196; GP practice outcomes were 0.05 and
-  are now 0.010. No source was found for the other 11 rows.
+  0.245; secondary was 0.13 and is now 0.196; the health row was 0.05 and is now
+  0.010. That row was called `clinical_outcome` and is now `patient_measures`,
+  because its source covers more than clinical outcomes. No source was found for
+  the other 11 rows.
 
 * `mb_power()`, `mb_mde()` and `mb_sample_size()` use the t distribution for two
   means, not the normal approximation. Sample sizes rise by up to two in each

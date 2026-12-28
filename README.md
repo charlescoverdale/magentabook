@@ -39,8 +39,9 @@ Two of its questions need arithmetic:
 
 The Magenta Book says what to calculate, and leaves the formulas to you.
 Teams often type them into a spreadsheet for each project, and a mistake
-in one is hard to see. `magentabook` has ten functions for them, each
-tested against other software or the underlying model.
+in one is hard to see. `magentabook` has ten functions for the job. Each
+calculation is tested against other software, the model behind it, or an
+answer worked out by hand.
 
 It is not an official HM Treasury product.
 
@@ -57,8 +58,8 @@ in depth. Use them when one part is your whole job.
 
 `magentabook` is for the evaluator who needs a sound answer to several
 of these in an afternoon. It has one style throughout, uses only base R,
-and includes published figures for how alike people in the same school
-or surgery are, with their sources.
+and includes published figures for how alike people in the same school,
+or in primary care, are, with their sources.
 
 ## Installation
 
@@ -180,7 +181,7 @@ to be before we could be confident?
 | `mb_power()` | The chance of detecting a given effect |
 | `mb_cluster_design()` | The same, when whole schools, surgeries or towns are assigned |
 | `mb_stepped_wedge()` | The same, when places start one after another |
-| `mb_icc_reference()` | Published figures for how alike people in one school or surgery are |
+| `mb_icc_reference()` | Published figures for how alike people in one school, or in primary care, are |
 
 ### Value for money
 

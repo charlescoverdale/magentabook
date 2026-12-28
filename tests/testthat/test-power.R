@@ -130,7 +130,7 @@ test_that("ICCs are the published ones", {
   expect_equal(icc("attainment_primary"),   round(c(min(k6), mean(k6), max(k6)), 3))
   expect_equal(icc("attainment_secondary"), round(c(min(g12), mean(g12), max(g12)), 3))
   # Adams et al. (2004), abstract: median 0.010, interquartile range 0 to 0.032
-  expect_equal(icc("clinical_outcome"), c(0, 0.010, 0.032))
+  expect_equal(icc("patient_measures"), c(0, 0.010, 0.032))
   expect_equal(nrow(mb_icc_reference()), 3)
   expect_equal(nrow(mb_icc_reference("health")), 1)
   expect_error(mb_icc_reference("housing"), "education")

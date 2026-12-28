@@ -26,10 +26,11 @@ The original scale of Sherman et al. (1997) differs. It puts a
 before-and-after study at Level 2, and some difference-in-differences studies
 at Level 4. Say which version you used.
 
-The 2016 guide names neither interrupted time series nor synthetic controls.
-By its definitions, a time series for the treated group alone is a
-before-and-after study (at most Level 2), and a synthetic control compares
-treated and untreated units before and after (Level 3).
+The 2016 guide counts a time series for the treated group alone as a
+before-and-after study, at most Level 2. That covers most interrupted time
+series, a term it does not use. Nor does it name synthetic controls. They
+compare treated and untreated units before and after, which by its
+definitions is Level 3.
 }
 \examples{
 mb_sms_explain()

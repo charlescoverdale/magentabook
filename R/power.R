@@ -456,8 +456,9 @@ mb_stepped_wedge <- function(steps,
 #' from between 0.20 and 0.27 to between 0.07 and 0.17 for kindergarten to
 #' grade 6.
 #'
-#' For GP practices, they are the lower quartile, median and upper quartile
-#' over 1,039 variables from 31 studies.
+#' For primary care, they are the lower quartile, median and upper quartile
+#' over 1,039 variables from 31 studies, not only clinical outcomes. The clusters
+#' are groups of patients in primary care, such as a GP practice.
 #'
 #' @references
 #' Hedges, L. V., Hedberg, E. C. (2007). Intraclass Correlation
