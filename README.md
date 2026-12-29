@@ -10,38 +10,33 @@ downloads](https://cranlogs.r-pkg.org/badges/magentabook)](https://CRAN.R-projec
 [![Total
 Downloads](https://cranlogs.r-pkg.org/badges/grand-total/magentabook)](https://CRAN.R-project.org/package=magentabook)
 [![R-CMD-check](https://github.com/charlescoverdale/magentabook/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/charlescoverdale/magentabook/actions/workflows/R-CMD-check.yaml)
+[![Lifecycle:
+stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![License:
 MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-**magentabook** does two calculations that come up when evaluating a
-policy: how big the study needs to be, and which option was better
-value.
+Work out how large an evaluation needs to be, and compare the
+cost-effectiveness of policies, in R.
 
 ## What is the Magenta Book?
 
 The [Magenta
 Book](https://www.gov.uk/government/publications/the-magenta-book) is HM
-Treasury’s guidance on evaluation: finding out whether a policy worked,
-how, and whether it was worth the money. It is the partner of the Green
-Book, which covers the decision to go ahead in the first place. The
-current edition came out in May 2026.
+Treasury’s guidance on evaluation, which means finding out whether a
+policy worked, how, and whether it was worth the money. It goes with the
+Green Book, which covers the decision to go ahead. The current edition
+came out in May 2026.
 
-Two of its questions need arithmetic:
+`magentabook` has ten functions, for two calculations:
 
-- **Is the study big enough?** The Magenta Book asks evaluators to work
-  out how likely their study is to detect the effect they hope for, and
-  to publish the answer. A study that is too small can miss a policy
-  that works, or find an effect that isn’t there. This gets harder when
-  a policy reaches whole schools, surgeries or towns at once, because
-  people in the same place are alike.
-- **Was it value for money?** Two programmes with the same kind of
-  outcome can be compared by what each extra unit of outcome costs.
+- Sample size and power: how many people a study needs to be likely to
+  detect an effect of a given size. It covers studies where whole
+  schools, surgeries or towns get the policy at once
+- Cost-effectiveness: the cost of each extra unit of outcome, for
+  policies with the same kind of outcome
 
-The Magenta Book says what to calculate, and leaves the formulas to you.
-Teams often type them into a spreadsheet for each project, and a mistake
-in one is hard to see. `magentabook` has ten functions for the job. Each
-calculation is tested against other software, the model behind it, or an
-answer worked out by hand.
+Each calculation is tested against other software, the model behind it,
+or an answer worked out by hand.
 
 It is not an official HM Treasury product.
 
@@ -157,16 +152,12 @@ set.seed(1)
 extra_cost   <- rnorm(5000, mean = 500000, sd = 100000)
 extra_effect <- rnorm(5000, mean = 100, sd = 25)
 curve <- mb_ceac(extra_cost, extra_effect, wtp_grid = seq(0, 10000, by = 250))
-
-par(mar = c(4.5, 4.5, 2.5, 1), las = 1, bty = "l")
-plot(curve$wtp / 1000, 100 * curve$prob_cost_effective, type = "l", lwd = 2, col = "#1f4e79",
-     xlim = c(0, 10), ylim = c(0, 100), xaxs = "i", yaxs = "i",
-     xlab = "Value of each extra child helped (GBP thousand)", ylab = "Per cent of draws")
-abline(h = 50, lty = 3, col = "grey50")
-title("How often the enhanced programme is worth its cost", adj = 0, font.main = 1)
 ```
 
 <img src="man/figures/README-ceac-1.png" alt="Line chart. The chance that the enhanced programme is worth its cost rises from near zero when each extra child helped is valued at nothing to over 90 per cent at GBP 10,000, and passes one half at about GBP 5,000."  />
+
+<sub>The code for the charts on this page is in
+[README.Rmd](https://github.com/charlescoverdale/magentabook/blob/main/README.Rmd).</sub>
 
 This is called a cost-effectiveness acceptability curve. It answers the
 question a finance director will ask: how high would our valuation need
