@@ -88,7 +88,7 @@ mde <- mb_cluster_design(individuals_per_cluster = 30, icc = 0.245, n_clusters =
 round(mde, 2)
 ```
 
-Only an effect of `r round(mde, 2)` standard deviations or more, over twice what you hoped for. It is better to know that before the study than after it.
+Only an effect of `r round(mde, 2)` standard deviations or more has an 80 per cent chance of being found, and that is over twice what you hoped for. The effect you hoped for would be found `r round(100 * mb_cluster_design(30, 0.245, n_clusters = 10, effect_size = 0.3)$power)` per cent of the time. It is better to know that before the study than after it.
 
 ```{r, include = FALSE}
 stopifnot(mde > 0.6)
@@ -144,7 +144,7 @@ This is called a cost-effectiveness acceptability curve. It answers the question
 | `mb_mde()` | The smallest effect a study of a given size can detect |
 | `mb_power()` | The chance of detecting a given effect |
 | `mb_cluster_design()` | The same, when whole schools, surgeries or towns are assigned |
-| `mb_stepped_wedge()` | The same, when places start one after another |
+| `mb_stepped_wedge()` | How much larger a study must be when places start one after another. Its help shows how to turn that into the smallest effect it can detect |
 | `mb_icc_reference()` | Published figures for how alike people in one school, or in primary care, are |
 
 ### Value for money
@@ -163,9 +163,16 @@ This is called a cost-effectiveness acceptability curve. It answers the question
 
 ### Good to know
 
+```{r, include = FALSE}
+# Hedges and Hedberg (2007), the example with a pretest at both levels
+before <- mb_cluster_design(20, 0.239, effect_size = 0.25)
+after  <- mb_cluster_design(20, 0.239, effect_size = 0.25, r2_cluster = 0.79, r2_individual = 0.64)
+```
+
 - **An effect size is in standard deviations** of the outcome, unless you ask for proportions.
-- **ICCs differ a lot** between outcomes and countries. The table has three rows, because only three could be traced to a published source. Use your own estimate if you have one.
-- **Earlier results help.** Adjusting for pupils' earlier results can cut the ICC, and with it the number of schools.
+- **ICCs differ a lot** between outcomes and countries. The table has only three rows, and two of them are for reading tests in American schools. Use your own estimate if you have one.
+- **Earlier results help a lot.** If pupils sat a test before the programme, enter the share of the variance it explains as `r2_cluster` and `r2_individual`. In a published example that cuts the schools needed from `r before$clusters_per_arm` in each group to `r after$clusters_per_arm`. Do not enter an adjusted ICC instead: it leaves out most of the gain.
+- **Allow for people who drop out, and for places of different sizes.** Both make a study weaker, and the help for `mb_cluster_design()` says by how much.
 - **Results are checked** against `power.t.test()`, the pwr and swCRTdesign packages, simulation, and published tables.
 
 ## Academic references

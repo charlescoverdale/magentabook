@@ -61,7 +61,9 @@ mb_cluster_design(
   n_clusters = NULL,
   effect_size = NULL,
   power = 0.8,
-  alpha = 0.05
+  alpha = 0.05,
+  r2_cluster = 0,
+  r2_individual = 0
 )
 ```
 
@@ -73,12 +75,13 @@ mb_cluster_design(
 - `effect_size`: Optional numeric. The effect in standard deviations of the individual outcome (Cohen's `d`). For two proportions use Cohen's `h`, `2 * asin(sqrt(p1)) - 2 * asin(sqrt(p2))`.
 - `power`: Numeric in (0, 1). Target power. Default `0.8`.
 - `alpha`: Numeric in (0, 1). Two-sided significance level. Default `0.05`.
+- `r2_cluster, r2_individual`: Numbers from 0 to below 1. The share of the variance that earlier results, such as a test before the programme, explain: between clusters, and between people in the same cluster. Default `0`, for an analysis without them.
 
 **Returns**
 
 A list with:
 
-- `deff`: the design effect.
+- `deff`: the design effect, before any adjustment for earlier results.
 - `n_total_per_arm`, `n_effective_per_arm`: individuals per arm, and the number of independent individuals they are worth, if `n_clusters` is given.
 - `mde`: the smallest detectable effect in standard deviations, if `n_clusters` is given.
 - `clusters_per_arm`: the clusters needed for the target power, if `effect_size` is given.
@@ -91,6 +94,9 @@ A list with:
 mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, n_clusters = 20)
 # How many clusters does an effect of 0.3 need?
 mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3)
+# The same, when earlier results explain half of the variance at both levels
+mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3,
+                  r2_cluster = 0.5, r2_individual = 0.5)
 ```
 
 ---
@@ -378,7 +384,7 @@ mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
 
 **Arguments**
 
-- `steps`: Whole number, 3 or more. Number of measurement periods (also called `T`). Includes the baseline, so clusters cross over at `T - 1` steps: with 5 periods, they cross at 4.
+- `steps`: Whole number, 3 or more. The number of measurement periods (also called `T`), not the number of steps, whatever the name says. It includes the baseline, so clusters cross over at `T - 1` steps: if they start at four different times, enter 5.
 - `clusters_per_step`: Whole number. Number of clusters that cross over at each step. The trial has `T - 1` times this many clusters.
 - `individuals_per_cluster`: Numeric. Individuals measured per cluster per period.
 - `icc`: Numeric in [0, 1]. Intra-class correlation coefficient.

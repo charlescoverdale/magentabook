@@ -21,10 +21,11 @@ An ICC estimated from your own baseline data is better.
 }
 \details{
 For the two school rows, the three values are the lowest, mean and highest
-of the reading ICCs by grade. They are not adjusted for prior attainment.
-Adjusting for a pretest usually lowers the ICC: in the same table it falls
-from between 0.20 and 0.27 to between 0.07 and 0.17 for kindergarten to
-grade 6.
+of the reading ICCs by grade. They are not adjusted for prior attainment. If
+you will adjust for a pretest, keep these and enter the share of the variance
+that it explains as \code{r2_cluster} and \code{r2_individual} in \code{\link[=mb_cluster_design]{mb_cluster_design()}}.
+The paper gives those shares by grade. Do not enter an adjusted ICC: it leaves
+out most of the gain.
 
 For primary care, they are the lower quartile, median and upper quartile
 over 1,039 variables from 31 studies, not only clinical outcomes. The clusters

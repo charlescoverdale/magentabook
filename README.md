@@ -123,8 +123,10 @@ round(mde, 2)
 #> [1] 0.69
 ```
 
-Only an effect of 0.69 standard deviations or more, over twice what you
-hoped for. It is better to know that before the study than after it.
+Only an effect of 0.69 standard deviations or more has an 80 per cent
+chance of being found, and that is over twice what you hoped for. The
+effect you hoped for would be found 23 per cent of the time. It is
+better to know that before the study than after it.
 
 ### 4. Was the better programme worth the extra money?
 
@@ -180,7 +182,7 @@ to be before we could be confident?
 | `mb_mde()` | The smallest effect a study of a given size can detect |
 | `mb_power()` | The chance of detecting a given effect |
 | `mb_cluster_design()` | The same, when whole schools, surgeries or towns are assigned |
-| `mb_stepped_wedge()` | The same, when places start one after another |
+| `mb_stepped_wedge()` | How much larger a study must be when places start one after another. Its help shows how to turn that into the smallest effect it can detect |
 | `mb_icc_reference()` | Published figures for how alike people in one school, or in primary care, are |
 
 ### Value for money
@@ -202,10 +204,16 @@ to be before we could be confident?
 - **An effect size is in standard deviations** of the outcome, unless
   you ask for proportions.
 - **ICCs differ a lot** between outcomes and countries. The table has
-  three rows, because only three could be traced to a published source.
-  Use your own estimate if you have one.
-- **Earlier results help.** Adjusting for pupils’ earlier results can
-  cut the ICC, and with it the number of schools.
+  only three rows, and two of them are for reading tests in American
+  schools. Use your own estimate if you have one.
+- **Earlier results help a lot.** If pupils sat a test before the
+  programme, enter the share of the variance it explains as `r2_cluster`
+  and `r2_individual`. In a published example that cuts the schools
+  needed from 71 in each group to 18. Do not enter an adjusted ICC
+  instead: it leaves out most of the gain.
+- **Allow for people who drop out, and for places of different sizes.**
+  Both make a study weaker, and the help for `mb_cluster_design()` says
+  by how much.
 - **Results are checked** against `power.t.test()`, the pwr and
   swCRTdesign packages, simulation, and published tables.
 

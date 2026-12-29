@@ -8,22 +8,23 @@ Version: 0.1.1.9000. License: MIT.
 
 ## Functions
 
-- [`mb_ceac()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_ceac.Rd): Cost-effectiveness acceptability curve
-- [`mb_cluster_design()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_cluster_design.Rd): Size a parallel cluster randomised trial
-- [`mb_icc_reference()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_icc_reference.Rd): Published intra-class correlations
-- [`mb_icer()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_icer.Rd): Compare two options on cost and effect
-- [`mb_mde()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_mde.Rd): Minimum detectable effect (MDE)
-- [`mb_power()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_power.Rd): Power for a two-sample test
-- [`mb_qaly()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_qaly.Rd): Quality-adjusted life years
-- [`mb_sample_size()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_sample_size.Rd): Required sample size for a target power
-- [`mb_sms_explain()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_sms_explain.Rd): The Maryland Scientific Methods Scale
-- [`mb_stepped_wedge()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_stepped_wedge.Rd): Stepped-wedge design effect
+- [`mb_ceac()`](https://charlescoverdale.github.io/magentabook/reference/mb_ceac.html): Cost-effectiveness acceptability curve
+- [`mb_cluster_design()`](https://charlescoverdale.github.io/magentabook/reference/mb_cluster_design.html): Size a parallel cluster randomised trial
+- [`mb_icc_reference()`](https://charlescoverdale.github.io/magentabook/reference/mb_icc_reference.html): Published intra-class correlations
+- [`mb_icer()`](https://charlescoverdale.github.io/magentabook/reference/mb_icer.html): Compare two options on cost and effect
+- [`mb_mde()`](https://charlescoverdale.github.io/magentabook/reference/mb_mde.html): Minimum detectable effect (MDE)
+- [`mb_power()`](https://charlescoverdale.github.io/magentabook/reference/mb_power.html): Power for a two-sample test
+- [`mb_qaly()`](https://charlescoverdale.github.io/magentabook/reference/mb_qaly.html): Quality-adjusted life years
+- [`mb_sample_size()`](https://charlescoverdale.github.io/magentabook/reference/mb_sample_size.html): Required sample size for a target power
+- [`mb_sms_explain()`](https://charlescoverdale.github.io/magentabook/reference/mb_sms_explain.html): The Maryland Scientific Methods Scale
+- [`mb_stepped_wedge()`](https://charlescoverdale.github.io/magentabook/reference/mb_stepped_wedge.html): Stepped-wedge design effect
 
 ## Guides
 
-- [Size a study, then compare the options](https://github.com/charlescoverdale/magentabook/blob/main/vignettes/magentabook.Rmd)
+- [Size a study, then compare the options](https://charlescoverdale.github.io/magentabook/articles/magentabook.html)
 
 ## Documentation
 
+- [Full reference](https://charlescoverdale.github.io/magentabook/reference/)
 - [GitHub](https://github.com/charlescoverdale/magentabook)
 - [CRAN](https://CRAN.R-project.org/package=magentabook)

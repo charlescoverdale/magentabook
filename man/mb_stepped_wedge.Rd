@@ -7,9 +7,10 @@
 mb_stepped_wedge(steps, clusters_per_step, individuals_per_cluster, icc)
 }
 \arguments{
-\item{steps}{Whole number, 3 or more. Number of measurement \emph{periods}
-(also called \code{T}). Includes the baseline, so clusters cross over at
-\code{T - 1} steps: with 5 periods, they cross at 4.}
+\item{steps}{Whole number, 3 or more. \strong{The number of measurement periods}
+(also called \code{T}), not the number of steps, whatever the name says. It
+includes the baseline, so clusters cross over at \code{T - 1} steps: if they
+start at four different times, enter 5.}
 
 \item{clusters_per_step}{Whole number. Number of clusters that
 cross over at each step. The trial has \code{T - 1} times this many

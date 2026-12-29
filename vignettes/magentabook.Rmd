@@ -68,11 +68,17 @@ small$power
 With 25 in each arm, the trial would miss a true rise of 5 points more often than
 it found it. `r stopifnot(small$power < 0.5)`
 
+Three things can change these numbers. People drop out: 50 is the number measured at
+the end, so if one in five is lost, start with 63. Jobcentres differ in size, which
+makes the trial weaker. And records of past work make it stronger, if they are in the
+analysis. The help for `mb_cluster_design()` shows how to allow for each.
+
 ## What if every jobcentre gets it in the end?
 
 In a stepped-wedge trial, jobcentres start in turn and all finish with the
 programme. Here five start at each of four steps, and 50 new people are measured
-at each jobcentre in each of the five periods:
+at each jobcentre in each of the five periods. Despite its name, `steps` takes the
+number of periods, one more than the number of steps:
 
 ```{r}
 sw <- mb_stepped_wedge(steps = 5, clusters_per_step = 5,
@@ -84,8 +90,11 @@ mde <- mb_mde(n_per_group = sw$n_total / sw$deff_sw / 2, type = "proportion",
 100 * mde
 ```
 
-With 20 jobcentres it can detect a rise of `r round(100 * mde, 1)` points. That
-assumes that the programme works at once and by the same amount at every step.
+With 20 jobcentres it can detect a rise of `r round(100 * mde, 1)` points. That is the
+hopeful answer. It assumes that the programme works at once and by the same amount at
+every step. It also assumes that people at one jobcentre are as alike a year apart as
+they are in the same month. If they are less alike, the trial can detect less: use the
+swCRTdesign package for that.
 
 ## What can the design show?
 

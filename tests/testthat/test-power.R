@@ -75,6 +75,38 @@ test_that("a cluster trial with few clusters has the power it has in simulation"
   expect_equal(mean(p < 0.05), 0.8, tolerance = 0.03)
 })
 
+test_that("a pretest gives the power in Hedges and Hedberg's worked examples", {
+  # Working paper WP-06-12, page 31: no covariate, power 0.53
+  expect_equal(mb_cluster_design(20, 0.228, n_clusters = 10, effect_size = 0.5)$power, 0.53, tolerance = 0.015)
+  # Pages 32 and 33: eta squared of 0.210 between schools and 0.360 within, 17 degrees of freedom, power 0.55
+  with <- mb_cluster_design(20, 0.239, n_clusters = 10, effect_size = 0.25, r2_cluster = 0.79, r2_individual = 0.64)
+  expect_equal(round(with$power, 2), 0.55)
+  expect_equal(with$n_effective_per_arm, 200 / 1.2778, tolerance = 1e-4)  # their variance inflation factor
+  without <- mb_cluster_design(20, 0.239, n_clusters = 10, effect_size = 0.25)
+  expect_equal(round(without$power, 2), 0.17)
+  expect_equal(c(with$clusters_per_arm, without$clusters_per_arm), c(18, 71))
+  expect_equal(with$deff, without$deff)
+})
+
+test_that("a pretest gives the power it has in simulation", {
+  skip_on_cran()
+  set.seed(2)
+  k <- 8; m <- 20; icc <- 0.2; r2b <- 0.7; r2w <- 0.5
+  effect <- mb_cluster_design(m, icc, n_clusters = k, r2_cluster = r2b, r2_individual = r2w)$mde
+  arm <- rep(0:1, each = k)
+  p <- replicate(4000, {
+    # Cluster means of the pretest and the outcome. The pupils' own pretests are
+    # taken out within schools first, so only what they leave adds noise
+    pre <- rnorm(2 * k)
+    y <- effect * arm + sqrt(icc) * (sqrt(r2b) * pre + sqrt(1 - r2b) * rnorm(2 * k)) +
+      rnorm(2 * k, sd = sqrt((1 - r2w) * (1 - icc) / m))
+    summary(lm(y ~ arm + pre))$coefficients["arm", 4]
+  })
+  expect_equal(mean(p < 0.05), 0.8, tolerance = 0.04)
+  expect_error(mb_cluster_design(20, 0.2, r2_cluster = 79), "`r2_cluster`")
+  expect_error(mb_cluster_design(20, 0.2, r2_individual = 1), "`r2_individual`")
+})
+
 test_that("the design effect and what it does to the sample", {
   z <- mb_cluster_design(30, 0.05, n_clusters = 20)
   expect_equal(z$deff, 2.45)

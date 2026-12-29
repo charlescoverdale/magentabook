@@ -9,6 +9,9 @@
 #'   `designs`.
 #'
 #' @details
+#' The Magenta Book does not use this scale. It is here because it is a common way in
+#' the UK to say how strong a design is.
+#'
 #' The levels follow the version used by the What Works Centre for Local
 #' Economic Growth (2016), in this package's words. They are the highest a
 #' design can reach: a study that carries out its design badly scores lower.

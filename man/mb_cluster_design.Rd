@@ -10,7 +10,9 @@ mb_cluster_design(
   n_clusters = NULL,
   effect_size = NULL,
   power = 0.8,
-  alpha = 0.05
+  alpha = 0.05,
+  r2_cluster = 0,
+  r2_individual = 0
 )
 }
 \arguments{
@@ -31,11 +33,16 @@ Cohen's \code{h}, \code{2 * asin(sqrt(p1)) - 2 * asin(sqrt(p2))}.}
 
 \item{alpha}{Numeric in \verb{(0, 1)}. Two-sided significance level.
 Default \code{0.05}.}
+
+\item{r2_cluster, r2_individual}{Numbers from 0 to below 1. The share of the
+variance that earlier results, such as a test before the programme,
+explain: between clusters, and between people in the same cluster.
+Default \code{0}, for an analysis without them.}
 }
 \value{
 A list with:
 \itemize{
-\item \code{deff}: the design effect.
+\item \code{deff}: the design effect, before any adjustment for earlier results.
 \item \code{n_total_per_arm}, \code{n_effective_per_arm}: individuals per arm, and
 the number of independent individuals they are worth, if \code{n_clusters}
 is given.
@@ -63,14 +70,38 @@ clusters per arm. Passing \code{n_effective_per_arm} to \code{\link[=mb_mde]{mb_
 A design that looks as though it has 80 percent power that way has about
 69 percent with 5 clusters per arm and 56 percent with 3.
 
-The clusters are taken to be the same size. Uneven clusters lower the
-power.
+\strong{Earlier results.} Knowing how people did before the programme makes a
+trial much stronger. Enter the share of the variance they explain, and keep
+\code{icc} and \code{effect_size} as they were without that adjustment. Do not enter an
+adjusted ICC instead: that leaves out most of the gain. The variance of the
+difference between arms, in standard deviations, is
+\deqn{\frac{2}{k} \left( (1 - R^2_B) \rho + \frac{(1 - R^2_W)(1 - \rho)}{m} \right)}
+(Hedges and Hedberg 2007, whose \eqn{\eta^2} is \eqn{1 - R^2}). Adjusting for
+an average of the cluster costs one degree of freedom. Their example has 10
+schools per arm, 20 pupils each, an ICC of 0.239, an effect of 0.25, and a
+pretest that explains 79 percent of the variance between schools and 64
+percent of that within them. Its power is 0.55, against 0.17 without the
+pretest. For 80 percent power it needs 18 schools per arm, not 71.
+
+\strong{Clusters of different sizes.} The clusters are taken to be the same size.
+If they are not, the design effect is about
+\eqn{1 + ((cv^2 + 1) \bar{m} - 1) \rho}, where \eqn{\bar{m}} is the average size
+and \eqn{cv} the standard deviation of the sizes divided by that average
+(Rutterford, Copas and Eldridge 2015, equation 17), and a little less for most
+analyses of individuals. With an average of 50, an ICC of 0.04 and a \eqn{cv}
+of 0.65 it is 3.8, not 3.0.
+
+\strong{Drop-out.} \code{individuals_per_cluster} is the number who are measured at the
+end. Divide it by the share you expect to keep to get the number to recruit.
 }
 \examples{
 # What can 20 clusters of 30 per arm detect?
 mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, n_clusters = 20)
 # How many clusters does an effect of 0.3 need?
 mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3)
+# The same, when earlier results explain half of the variance at both levels
+mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3,
+                  r2_cluster = 0.5, r2_individual = 0.5)
 }
 \references{
 Donner, A., Klar, N. (2000). Design and Analysis of Cluster
@@ -79,7 +110,13 @@ Randomization Trials in Health Research. Arnold.
 Hedges, L. V., Hedberg, E. C. (2007). Intraclass Correlation
 Values for Planning Group-Randomized Trials in Education.
 Educational Evaluation and Policy Analysis 29(1).
-\url{doi:10.3102/0162373707299706}.
+\url{doi:10.3102/0162373707299706}. The formula and the example are on pages 28
+and 32 to 34 of the working paper version (Institute for Policy Research,
+Northwestern University, WP-06-12).
+
+Rutterford, C., Copas, A., Eldridge, S. (2015). Methods for sample size
+determination in cluster randomized trials. International Journal of
+Epidemiology 44(3). \url{doi:10.1093/ije/dyv113}.
 }
 \seealso{
 Other power:

@@ -246,9 +246,13 @@ mb_sample_size <- function(effect_size = NULL,
 #' @param power Numeric in `(0, 1)`. Target power. Default `0.8`.
 #' @param alpha Numeric in `(0, 1)`. Two-sided significance level.
 #'   Default `0.05`.
+#' @param r2_cluster,r2_individual Numbers from 0 to below 1. The share of the
+#'   variance that earlier results, such as a test before the programme,
+#'   explain: between clusters, and between people in the same cluster.
+#'   Default `0`, for an analysis without them.
 #'
 #' @return A list with:
-#' - `deff`: the design effect.
+#' - `deff`: the design effect, before any adjustment for earlier results.
 #' - `n_total_per_arm`, `n_effective_per_arm`: individuals per arm, and
 #'   the number of independent individuals they are worth, if `n_clusters`
 #'   is given.
@@ -270,8 +274,29 @@ mb_sample_size <- function(effect_size = NULL,
 #' A design that looks as though it has 80 percent power that way has about
 #' 69 percent with 5 clusters per arm and 56 percent with 3.
 #'
-#' The clusters are taken to be the same size. Uneven clusters lower the
-#' power.
+#' **Earlier results.** Knowing how people did before the programme makes a
+#' trial much stronger. Enter the share of the variance they explain, and keep
+#' `icc` and `effect_size` as they were without that adjustment. Do not enter an
+#' adjusted ICC instead: that leaves out most of the gain. The variance of the
+#' difference between arms, in standard deviations, is
+#' \deqn{\frac{2}{k} \left( (1 - R^2_B) \rho + \frac{(1 - R^2_W)(1 - \rho)}{m} \right)}
+#' (Hedges and Hedberg 2007, whose \eqn{\eta^2} is \eqn{1 - R^2}). Adjusting for
+#' an average of the cluster costs one degree of freedom. Their example has 10
+#' schools per arm, 20 pupils each, an ICC of 0.239, an effect of 0.25, and a
+#' pretest that explains 79 percent of the variance between schools and 64
+#' percent of that within them. Its power is 0.55, against 0.17 without the
+#' pretest. For 80 percent power it needs 18 schools per arm, not 71.
+#'
+#' **Clusters of different sizes.** The clusters are taken to be the same size.
+#' If they are not, the design effect is about
+#' \eqn{1 + ((cv^2 + 1) \bar{m} - 1) \rho}, where \eqn{\bar{m}} is the average size
+#' and \eqn{cv} the standard deviation of the sizes divided by that average
+#' (Rutterford, Copas and Eldridge 2015, equation 17), and a little less for most
+#' analyses of individuals. With an average of 50, an ICC of 0.04 and a \eqn{cv}
+#' of 0.65 it is 3.8, not 3.0.
+#'
+#' **Drop-out.** `individuals_per_cluster` is the number who are measured at the
+#' end. Divide it by the share you expect to keep to get the number to recruit.
 #'
 #' @references
 #' Donner, A., Klar, N. (2000). Design and Analysis of Cluster
@@ -280,7 +305,13 @@ mb_sample_size <- function(effect_size = NULL,
 #' Hedges, L. V., Hedberg, E. C. (2007). Intraclass Correlation
 #' Values for Planning Group-Randomized Trials in Education.
 #' Educational Evaluation and Policy Analysis 29(1).
-#' <doi:10.3102/0162373707299706>.
+#' <doi:10.3102/0162373707299706>. The formula and the example are on pages 28
+#' and 32 to 34 of the working paper version (Institute for Policy Research,
+#' Northwestern University, WP-06-12).
+#'
+#' Rutterford, C., Copas, A., Eldridge, S. (2015). Methods for sample size
+#' determination in cluster randomized trials. International Journal of
+#' Epidemiology 44(3). <doi:10.1093/ije/dyv113>.
 #'
 #' @family power
 #'
@@ -290,10 +321,16 @@ mb_sample_size <- function(effect_size = NULL,
 #' mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, n_clusters = 20)
 #' # How many clusters does an effect of 0.3 need?
 #' mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3)
+#' # The same, when earlier results explain half of the variance at both levels
+#' mb_cluster_design(individuals_per_cluster = 30, icc = 0.05, effect_size = 0.3,
+#'                   r2_cluster = 0.5, r2_individual = 0.5)
 mb_cluster_design <- function(individuals_per_cluster, icc, n_clusters = NULL,
-                              effect_size = NULL, power = 0.8, alpha = 0.05) {
+                              effect_size = NULL, power = 0.8, alpha = 0.05,
+                              r2_cluster = 0, r2_individual = 0) {
   check_number(individuals_per_cluster, "individuals_per_cluster", from = 1)
   check_number(icc, "icc", from = 0, to = 1)
+  check_number(r2_cluster, "r2_cluster", from = 0, below = 1)
+  check_number(r2_individual, "r2_individual", from = 0, below = 1)
   check_test(alpha, NULL, power)
   if (!is.null(n_clusters)) check_number(n_clusters, "n_clusters", from = 2, whole = TRUE)
   if (!is.null(effect_size)) {
@@ -302,22 +339,28 @@ mb_cluster_design <- function(individuals_per_cluster, icc, n_clusters = NULL,
   }
   m <- individuals_per_cluster
   deff <- 1 + (m - 1) * icc
-  # Standard error of the difference between arms of k clusters, in SDs
-  se <- function(k) sqrt(2 * deff / (k * m))
+  # Variance of one cluster's mean after the adjustment, in SDs squared. It is
+  # deff / m when nothing is adjusted for
+  v <- (1 - r2_cluster) * icc + (1 - r2_individual) * (1 - icc) / m
+  # Standard error of the difference between arms of k clusters
+  se <- function(k) sqrt(2 * v / k)
+  # Adjusting for a cluster's average takes one degree of freedom
+  used <- if (r2_cluster > 0) 1 else 0
+  df <- function(k) 2 * (k - 1) - used
   out <- list(deff = deff)
   if (!is.null(n_clusters)) {
     k <- n_clusters
     out$n_total_per_arm     <- k * m
-    out$n_effective_per_arm <- k * m / deff
-    out$mde <- needed_ncp(power, 2 * (k - 1), alpha, 2) * se(k)
+    out$n_effective_per_arm <- k / v
+    out$mde <- needed_ncp(power, df(k), alpha, 2) * se(k)
   }
   if (!is.null(effect_size)) {
     d <- abs(effect_size)
-    k <- max(2, ceiling(2 * deff / m * (needed_ncp(power, Inf, alpha, 2) / d)^2))
-    while (test_power(d / se(k), 2 * (k - 1), alpha, 2) < power) k <- k + 1
+    k <- max(2, ceiling(2 * v * (needed_ncp(power, Inf, alpha, 2) / d)^2))
+    while (test_power(d / se(k), df(k), alpha, 2) < power) k <- k + 1
     out$clusters_per_arm <- k
     if (!is.null(n_clusters)) {
-      out$power <- test_power(d / se(n_clusters), 2 * (n_clusters - 1), alpha, 2)
+      out$power <- test_power(d / se(n_clusters), df(n_clusters), alpha, 2)
     }
   }
   out
@@ -329,9 +372,10 @@ mb_cluster_design <- function(individuals_per_cluster, icc, n_clusters = NULL,
 #' randomised trial relative to an individually-randomised parallel
 #' design with the same total observations.
 #'
-#' @param steps Whole number, 3 or more. Number of measurement *periods*
-#'   (also called `T`). Includes the baseline, so clusters cross over at
-#'   `T - 1` steps: with 5 periods, they cross at 4.
+#' @param steps Whole number, 3 or more. **The number of measurement periods**
+#'   (also called `T`), not the number of steps, whatever the name says. It
+#'   includes the baseline, so clusters cross over at `T - 1` steps: if they
+#'   start at four different times, enter 5.
 #' @param clusters_per_step Whole number. Number of clusters that
 #'   cross over at each step. The trial has `T - 1` times this many
 #'   clusters.
@@ -451,10 +495,11 @@ mb_stepped_wedge <- function(steps,
 #'
 #' @details
 #' For the two school rows, the three values are the lowest, mean and highest
-#' of the reading ICCs by grade. They are not adjusted for prior attainment.
-#' Adjusting for a pretest usually lowers the ICC: in the same table it falls
-#' from between 0.20 and 0.27 to between 0.07 and 0.17 for kindergarten to
-#' grade 6.
+#' of the reading ICCs by grade. They are not adjusted for prior attainment. If
+#' you will adjust for a pretest, keep these and enter the share of the variance
+#' that it explains as `r2_cluster` and `r2_individual` in [mb_cluster_design()].
+#' The paper gives those shares by grade. Do not enter an adjusted ICC: it leaves
+#' out most of the gain.
 #'
 #' For primary care, they are the lower quartile, median and upper quartile
 #' over 1,039 variables from 31 studies, not only clinical outcomes. The clusters

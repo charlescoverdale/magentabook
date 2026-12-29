@@ -34,6 +34,14 @@ These faults are in version 0.1.1:
 * `mb_balance_table()` reported a covariate that separates the two groups
   completely as balanced.
 
+## New
+
+* `mb_cluster_design()` takes `r2_cluster` and `r2_individual`: the share of the
+  variance that earlier results explain. The help used to send you to an adjusted ICC,
+  which leaves out most of the gain. In the example in Hedges and Hedberg (2007) that
+  asked for 54 schools per arm, where 18 are enough.
+* The help says how much weaker a trial gets when clusters differ in size.
+
 ## Corrections: results change
 
 * `mb_stepped_wedge()` now returns the exact design effect for the Hussey and
