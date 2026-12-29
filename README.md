@@ -49,12 +49,13 @@ people one by one,
 trials that start in one place after another, and
 [BCEA](https://CRAN.R-project.org/package=BCEA) and
 [hesim](https://CRAN.R-project.org/package=hesim) cover health economics
-in depth. Use them when one part is your whole job.
+in depth.
 
-`magentabook` is for the evaluator who needs a sound answer to several
-of these in an afternoon. It has one style throughout, uses only base R,
-and includes published figures for how alike people in the same school,
-or in primary care, are, with their sources.
+We built `magentabook` to put the everyday calculations of an evaluation
+in one place. Its ten functions work in the same way and use only base
+R. It also has published figures, with their sources, for how alike
+people in the same school or in primary care are, which you need to size
+a study.
 
 ## Installation
 
