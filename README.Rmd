@@ -41,14 +41,15 @@ We built `magentabook` to put the everyday calculations of an evaluation in one 
 ## Installation
 
 ```r
-install.packages("magentabook")
-
-# Or install the development version from GitHub
+# The version this page describes
 # install.packages("devtools")
 devtools::install_github("charlescoverdale/magentabook")
+
+# The version on CRAN
+install.packages("magentabook")
 ```
 
-This page describes the development version. The version on CRAN, 0.1.1, has 35 functions and some errors: the [change log](https://github.com/charlescoverdale/magentabook/blob/main/NEWS.md) lists them.
+The examples on this page need the version on GitHub. The one on CRAN, 0.1.1, has 35 functions and some errors: the [change log](https://github.com/charlescoverdale/magentabook/blob/main/NEWS.md) lists them.
 
 ## Examples
 
