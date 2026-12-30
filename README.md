@@ -27,7 +27,7 @@ policy worked, how, and whether it was worth the money. It goes with the
 Green Book, which covers the decision to go ahead. The current edition
 came out in May 2026.
 
-`magentabook` has ten functions, for two calculations:
+`magentabook` has nine functions, for two calculations:
 
 - Sample size and power: how many people a study needs to be likely to
   detect an effect of a given size. It covers studies where whole
@@ -52,7 +52,7 @@ trials that start in one place after another, and
 in depth.
 
 We built `magentabook` to put the everyday calculations of an evaluation
-in one place. Its ten functions work in the same way and use only base
+in one place. Its nine functions work in the same way and use only base
 R. It also has published figures, with their sources, for how alike
 people in the same school or in primary care are, which you need to size
 a study.
@@ -184,12 +184,6 @@ to be before we could be confident?
 | `mb_icer()` | Cost of each extra unit of outcome, and net benefit    |
 | `mb_ceac()` | How often an option is worth its cost, over many draws |
 | `mb_qaly()` | Quality-adjusted life years                            |
-
-### Strength of the evidence
-
-| Function | What it gives |
-|----|----|
-| `mb_sms_explain()` | The five levels of the Maryland Scientific Methods Scale, and the designs that reach each |
 
 ### Good to know
 

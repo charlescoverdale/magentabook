@@ -341,35 +341,6 @@ mb_sample_size(type = "proportion", p1 = 0.40, p2 = 0.50, power = 0.8)
 
 ---
 
-## `mb_sms_explain()`
-
-**The Maryland Scientific Methods Scale**
-
-Prints the five levels used to judge how far a study design can show cause and effect, with examples of the designs that can reach each.
-
-**Usage**
-
-```r
-mb_sms_explain(level = NULL)
-```
-
-**Arguments**
-
-- `level`: Optional, 1 to 5. Default is all five.
-
-**Returns**
-
-Invisibly, a data frame with columns `level`, `definition` and `designs`.
-
-**Example**
-
-```r
-mb_sms_explain()
-mb_sms_explain(3)
-```
-
----
-
 ## `mb_stepped_wedge()`
 
 **Stepped-wedge design effect**

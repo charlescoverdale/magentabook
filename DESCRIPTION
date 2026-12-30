@@ -15,7 +15,7 @@ Description: Calculations for evaluating a policy under HM Treasury's
     cost-effectiveness ratio, net benefit, acceptability curve following
     Fenwick, Claxton and Sculpher (2001) <doi:10.1002/hec.635>, and
     quality-adjusted life years. Also gives published intra-class
-    correlations and the levels of the Maryland Scientific Methods Scale.
+    correlations.
 Depends: R (>= 4.1.0)
 License: MIT + file LICENSE
 Encoding: UTF-8

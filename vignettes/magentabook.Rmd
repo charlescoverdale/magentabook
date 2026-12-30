@@ -96,15 +96,6 @@ every step. It also assumes that people at one jobcentre are as alike a year apa
 they are in the same month. If they are less alike, the trial can detect less: use the
 swCRTdesign package for that.
 
-## What can the design show?
-
-Assigning jobcentres at random, all at once or in steps, lets the trial reach the
-top of the Maryland Scientific Methods Scale, if it is carried out well:
-
-```{r}
-mb_sms_explain(5)
-```
-
 ## Is it worth the money?
 
 Suppose the trial finds that, for every 1,000 people, usual help costs GBP 0.8m

@@ -23,7 +23,7 @@ Work out how large an evaluation needs to be, and compare the cost-effectiveness
 
 The [Magenta Book](https://www.gov.uk/government/publications/the-magenta-book) is HM Treasury's guidance on evaluation, which means finding out whether a policy worked, how, and whether it was worth the money. It goes with the Green Book, which covers the decision to go ahead. The current edition came out in May 2026.
 
-`magentabook` has ten functions, for two calculations:
+`magentabook` has nine functions, for two calculations:
 
 - Sample size and power: how many people a study needs to be likely to detect an effect of a given size. It covers studies where whole schools, surgeries or towns get the policy at once
 - Cost-effectiveness: the cost of each extra unit of outcome, for policies with the same kind of outcome
@@ -36,7 +36,7 @@ It is not an official HM Treasury product.
 
 R has good packages for each part. [pwr](https://CRAN.R-project.org/package=pwr) sizes studies that assign people one by one, [swCRTdesign](https://CRAN.R-project.org/package=swCRTdesign) covers trials that start in one place after another, and [BCEA](https://CRAN.R-project.org/package=BCEA) and [hesim](https://CRAN.R-project.org/package=hesim) cover health economics in depth.
 
-We built `magentabook` to put the everyday calculations of an evaluation in one place. Its ten functions work in the same way and use only base R. It also has published figures, with their sources, for how alike people in the same school or in primary care are, which you need to size a study.
+We built `magentabook` to put the everyday calculations of an evaluation in one place. Its nine functions work in the same way and use only base R. It also has published figures, with their sources, for how alike people in the same school or in primary care are, which you need to size a study.
 
 ## Installation
 
@@ -170,12 +170,6 @@ This is called a cost-effectiveness acceptability curve. It answers the question
 | `mb_icer()` | Cost of each extra unit of outcome, and net benefit |
 | `mb_ceac()` | How often an option is worth its cost, over many draws |
 | `mb_qaly()` | Quality-adjusted life years |
-
-### Strength of the evidence
-
-| Function | What it gives |
-|---|---|
-| `mb_sms_explain()` | The five levels of the Maryland Scientific Methods Scale, and the designs that reach each |
 
 ### Good to know
 

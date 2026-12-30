@@ -1,6 +1,6 @@
 # magentabook
 
-> Calculations for evaluating a policy under HM Treasury's 'Magenta Book' (HM Treasury, 2026) (https://www.gov.uk/government/publications/the-magenta-book). Sizes a study: power, sample size and minimum detectable effect for trials that assign people, for trials that assign whole groups, and for stepped-wedge trials following Hussey and Hughes (2007) <doi:10.1016/j.cct.2006.05.007> and Woertman et al. (2013) <doi:10.1016/j.jclinepi.2013.01.009>. Compares options: incremental cost-effectiveness ratio, net benefit, acceptability curve following Fenwick, Claxton and Sculpher (2001) <doi:10.1002/hec.635>, and quality-adjusted life years. Also gives published intra-class correlations and the levels of the Maryland Scientific Methods Scale. Install with `install.packages("magentabook")`.
+> Calculations for evaluating a policy under HM Treasury's 'Magenta Book' (HM Treasury, 2026) (https://www.gov.uk/government/publications/the-magenta-book). Sizes a study: power, sample size and minimum detectable effect for trials that assign people, for trials that assign whole groups, and for stepped-wedge trials following Hussey and Hughes (2007) <doi:10.1016/j.cct.2006.05.007> and Woertman et al. (2013) <doi:10.1016/j.jclinepi.2013.01.009>. Compares options: incremental cost-effectiveness ratio, net benefit, acceptability curve following Fenwick, Claxton and Sculpher (2001) <doi:10.1002/hec.635>, and quality-adjusted life years. Also gives published intra-class correlations. Install with `install.packages("magentabook")`.
 
 Full API reference (for agents): https://raw.githubusercontent.com/charlescoverdale/magentabook/main/llms-full.txt
 
@@ -16,7 +16,6 @@ Version: 0.1.1.9000. License: MIT.
 - [`mb_power()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_power.Rd): Power for a two-sample test
 - [`mb_qaly()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_qaly.Rd): Quality-adjusted life years
 - [`mb_sample_size()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_sample_size.Rd): Required sample size for a target power
-- [`mb_sms_explain()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_sms_explain.Rd): The Maryland Scientific Methods Scale
 - [`mb_stepped_wedge()`](https://github.com/charlescoverdale/magentabook/blob/main/man/mb_stepped_wedge.Rd): Stepped-wedge design effect
 
 ## Guides

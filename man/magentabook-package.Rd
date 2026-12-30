@@ -6,7 +6,7 @@
 \alias{magentabook-package}
 \title{magentabook: size policy evaluations and compare cost-effectiveness}
 \description{
-Ten functions for two calculations that come up when evaluating a policy
+Nine functions for two calculations that come up when evaluating a policy
 under HM Treasury's Magenta Book. The package is not an official HM Treasury
 product.
 }
@@ -19,9 +19,6 @@ groups; \code{\link[=mb_icc_reference]{mb_icc_reference()}} for published intra-
 \strong{Which option is better value?} \code{\link[=mb_icer]{mb_icer()}} compares two options,
 \code{\link[=mb_ceac]{mb_ceac()}} allows for uncertainty and \code{\link[=mb_qaly]{mb_qaly()}} adds up quality-adjusted
 life years.
-
-\code{\link[=mb_sms_explain]{mb_sms_explain()}} prints the five levels of the Maryland Scientific Methods
-Scale, for judging how far a study design can show cause and effect.
 }
 \references{
 HM Treasury (2026). The Magenta Book: Central Government Guidance on

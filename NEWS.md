@@ -1,6 +1,6 @@
 # magentabook (development version)
 
-## Cut to ten functions
+## Cut to nine functions
 
 The package had 35 functions. It now does two things: size a study, and compare options on cost and
 effect. The rest is gone. Some of it stored text and printed it back. Some gave
@@ -11,7 +11,8 @@ more thoroughly.
 |---|---|
 | `mb_inb()` | `mb_icer(wtp = )`, which returns `net_benefit` |
 | `mb_cea()`, `mb_daly()` | Cost divided by effect; years lost plus years lived with disability |
-| `mb_sms_rate()`, `mb_schedule_table()`, `mb_data_versions()` | `mb_sms_explain()`, `mb_icc_reference()` |
+| `mb_sms_explain()`, `mb_sms_rate()` | The Magenta Book does not use the Maryland scale. The What Works Centre for Local Economic Growth (2016) sets out its levels |
+| `mb_schedule_table()`, `mb_data_versions()` | `mb_icc_reference()` |
 | `mb_did_2x2()`, `mb_event_study()` | The fixest or did package |
 | `mb_its()` | `lm()` or `nlme::gls()`, with errors that allow for correlation over time |
 | `mb_balance_table()` | The cobalt package |
@@ -31,6 +32,11 @@ These faults are in version 0.1.1:
   too small in common cases: few clusters, or outcomes correlated over time.
   In a simulation with one treated cluster out of 20, `mb_did_2x2()` found an
   effect that was not there 65 percent of the time.
+* `mb_sms_explain()` had designs at the wrong level: difference-in-differences and
+  interrupted time series at Level 4, and matching at Level 3. The What Works Centre
+  for Local Economic Growth (2016) puts difference-in-differences at 3 and matching on
+  one period at 2. It counts a time series for the treated group alone as a
+  before-and-after study, at most 2.
 * `mb_balance_table()` reported a covariate that separates the two groups
   completely as balanced.
 
@@ -51,13 +57,6 @@ These faults are in version 0.1.1:
   cluster per period and an ICC of 0.05, `deff_sw` was 1.77 and is now 2.86.
   **Recheck any sample size taken from it.** `n_total` now counts every cluster,
   and at least 3 periods are needed.
-
-* `mb_sms_explain()` had designs at the wrong level: difference-in-differences and
-  interrupted time series at Level 4, and matching at Level 3. The levels now
-  follow the version of the scale used by the What Works Centre for Local
-  Economic Growth (2016). It puts difference-in-differences at 3 and matching on
-  one period at 2. It counts a time series for the treated group alone as a
-  before-and-after study, at most 2.
 
 * `mb_icc_reference()` keeps only the three rows with a published source, and
   gives the published figures. Primary school attainment was 0.15 and is now
