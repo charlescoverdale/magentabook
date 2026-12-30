@@ -83,6 +83,12 @@ pretest that explains 79 percent of the variance between schools and 64
 percent of that within them. Its power is 0.55, against 0.17 without the
 pretest. For 80 percent power it needs 18 schools per arm, not 71.
 
+With few clusters this is too optimistic. The two arms will differ a little on the
+earlier results by chance, and correcting for that adds to the variance, which the
+formula leaves out. In simulations of their example, designs that should have 80
+percent power had 67 percent with 2 clusters per arm, 73 with 4, 75 with 5, 77 with 8
+and 79 with 18. Add a cluster or two per arm if you have fewer than about 10.
+
 \strong{Clusters of different sizes.} The clusters are taken to be the same size.
 If they are not, the design effect is about
 \eqn{1 + ((cv^2 + 1) \bar{m} - 1) \rho}, where \eqn{\bar{m}} is the average size

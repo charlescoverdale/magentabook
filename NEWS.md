@@ -40,6 +40,8 @@ These faults are in version 0.1.1:
   variance that earlier results explain. The help used to send you to an adjusted ICC,
   which leaves out most of the gain. In the example in Hedges and Hedberg (2007) that
   asked for 54 schools per arm, where 18 are enough.
+  The help says how far to trust it with fewer than about 10 clusters per arm, where
+  the formula is too optimistic: 67 percent power in place of 80 with 2 per arm.
 * The help says how much weaker a trial gets when clusters differ in size.
 
 ## Corrections: results change
